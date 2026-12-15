@@ -704,3 +704,5 @@ can be compared with that value. The `locate_subpixel` column uses
 0.01 px. High Point Density uses the same value. The VIC-2D column uses
 its 2682 valid points for every row. The `dictk` columns use all 2862
 points for $x$ and 11024 Gauss points for $E_{11}$.
+
+Continue to [Kernel Size Selection](./kernel_size_selection.md).

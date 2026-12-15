@@ -22,6 +22,7 @@ from dictk.plot import (
     BoxAnnotation,
     PointAnnotation,
     element_strain_plot,
+    kernel_size_error_plot,
     phase_correlation_quadrant_plot,
     point_displacement_plot,
     point_grid_boxes_plot,
@@ -1223,3 +1224,37 @@ def test_point_grid_boxes_plot_empty_points_writes_file(tmp_path: Path):
     )
     assert path.exists()
     assert path.stat().st_size > 0
+
+
+def test_kernel_size_error_plot_writes_file(tmp_path: Path):
+    path = tmp_path / "kernel_size.png"
+    kernel_size_error_plot(
+        kernel_widths=(3, 5, 7),
+        error_rates={"A": (0.9, 0.1, 0.0), "B": (0.8, 0.2, 0.0)},
+        recommended={"A": 7},
+        path=path,
+    )
+    assert path.exists()
+    assert path.stat().st_size > 0
+
+
+@pytest.mark.parametrize(
+    "overrides, match",
+    [
+        (dict(error_rates={"A": (0.9, 0.1)}), "error rates for"),
+        (dict(recommended={"Z": 5}), "unknown labels"),
+    ],
+)
+def test_kernel_size_error_plot_invalid_arguments_raise(
+    tmp_path: Path, overrides, match
+):
+    kwargs = (
+        dict(
+            kernel_widths=(3, 5, 7),
+            error_rates={"A": (0.9, 0.1, 0.0)},
+            path=tmp_path / "kernel_size.png",
+        )
+        | overrides
+    )
+    with pytest.raises(ValueError, match=match):
+        kernel_size_error_plot(**kwargs)

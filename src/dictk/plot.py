@@ -1945,3 +1945,68 @@ def element_strain_plot(
     # generally smaller, content bounding box.
     plt.savefig(path, dpi=dpi)
     plt.close(fig)
+
+
+def kernel_size_error_plot(
+    *,
+    kernel_widths: Sequence[int],
+    error_rates: dict[str, Sequence[float]],
+    path: Path,
+    recommended: dict[str, int] | None = None,
+    title: str = "Cross correlation error rate",
+    dpi: int = 300,
+) -> None:
+    """Save each image's kernel-size error rate curve, as
+    [`dictk.kernel_size.error_rate_sweep`](./kernel_size.html#error_rate_sweep)
+    returns it.
+
+    Args:
+        kernel_widths: The kernel widths tried, in pixels, shared by
+            every curve.
+        error_rates: Each curve's error rates, keyed by its legend
+            label, each in the order of `kernel_widths`.
+        path: The output file path; matplotlib's savefig infers the
+            format from the extension.
+        recommended: Optional recommended kernel width per label, as
+            [`dictk.kernel_size.kernel_size_recommend`](./kernel_size.html#kernel_size_recommend)
+            returns it. Each draws a dashed vertical line in its curve's
+            color. Default `None` draws none.
+        title: The figure title. Default `"Cross correlation error
+            rate"`.
+        dpi: Resolution of the saved figure. Default `300`.
+
+    Raises:
+        ValueError: If any curve's length differs from `kernel_widths`,
+            or `recommended` names a label not in `error_rates`.
+    """
+    for label, rates in error_rates.items():
+        if len(rates) != len(kernel_widths):
+            raise ValueError(
+                f"{label!r} has {len(rates)} error rates for "
+                f"{len(kernel_widths)} kernel widths"
+            )
+    recommended = recommended or {}
+    unknown = set(recommended) - set(error_rates)
+    if unknown:
+        raise ValueError(f"recommended names unknown labels {sorted(unknown)}")
+
+    fig, axis = plt.subplots(figsize=(6.4, 4.8), constrained_layout=True)
+    for label, rates in error_rates.items():
+        (line,) = axis.plot(kernel_widths, rates, marker="o", label=label)
+        if label in recommended:
+            axis.axvline(
+                recommended[label],
+                color=line.get_color(),
+                linestyle="--",
+                linewidth=1.0,
+                label=f"{label}: {recommended[label]} px recommended",
+            )
+    axis.set_xlabel("Kernel side length (pixels)")
+    axis.set_ylabel("Error rate")
+    axis.set_title(title)
+    axis.set_xlim(0, max(kernel_widths) + 1)
+    axis.set_ylim(0, 1.0)
+    axis.grid()
+    axis.legend()
+    fig.savefig(path, dpi=dpi)
+    plt.close(fig)
