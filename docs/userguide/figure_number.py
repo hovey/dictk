@@ -1,5 +1,5 @@
-"""mdbook preprocessor: number every `<figure>`, and every labeled display
-equation, by section and page order.
+"""mdbook preprocessor: number every `<figure>`, every captioned table,
+and every labeled display equation, by section and page order.
 
 Each figure's caption gains a label such as "Figure 9.2-1:": the page's
 section number from `SUMMARY.md`, then the figure's order on that page.
@@ -25,6 +25,17 @@ href="#eq-name">Equation</a>` resolve the same way figure references do,
 to "Equation 9.2-1". A display block without a label stays unnumbered.
 This preprocessor must run before `katex`, so KaTeX sees `\\tag`.
 
+Tables: a line that starts with `Table:`, written directly above a
+table, becomes that table's caption, labeled such as "Table 9.2-1:".
+An optional `{#tab-name}` at the line's end sets the caption's `id`;
+without one, the caption gains an `id` such as `table-9.2-1`. Tables
+count separately from figures and equations. A table without a
+`Table:` line stays unnumbered. `Table:` lines inside fenced code
+blocks are left unchanged. `[Table](#tab-name)` and `<a
+href="#tab-name">Table</a>` resolve the same way figure references do,
+to "Table 9.2-1". This preprocessor runs after `cmdrun`, so a script
+can print a `Table:` line above the table it prints.
+
 mdbook calls this script twice: once as `figure_number.py supports
 <renderer>`, which exits 0 for every renderer, and once with the
 `[context, book]` JSON on stdin, expecting the edited book on stdout.
@@ -39,13 +50,17 @@ FIGURE = re.compile(r"<figure(?P<attributes>[^>]*)>(?P<body>.*?)</figure>", re.S
 CAPTION = re.compile(r"<figcaption>(?P<space>\s*)(?:Figure:\s*)?")
 IDENTIFIER = re.compile(r'\bid="(?P<id>[^"]+)"')
 REFERENCE = re.compile(
-    r"\[(?P<kind>Figure|Equation)\]\((?P<target>[^)#\s]*#(?P<id>[^)\s]+))\)"
+    r"\[(?P<kind>Figure|Equation|Table)\]\((?P<target>[^)#\s]*#(?P<id>[^)\s]+))\)"
 )
 REFERENCE_HTML = re.compile(
-    r'<a href="(?P<target>[^"#\s]*#(?P<id>[^"\s]+))">(?P<kind>Figure|Equation)</a>'
+    r'<a href="(?P<target>[^"#\s]*#(?P<id>[^"\s]+))">(?P<kind>Figure|Equation|Table)</a>'
 )
 DISPLAY = re.compile(r"\$\$(?P<body>.*?)\$\$", re.S)
 EQUATION_LABEL = re.compile(r"\\label\{(?P<id>[^}]+)\}")
+TABLE_CAPTION = re.compile(
+    r"^Table:[ \t]*(?P<text>.*?)(?:[ \t]*\{#(?P<id>[^}\s]+)\})?[ \t]*$"
+)
+FENCE = re.compile(r"^[ \t]*(```|~~~)")
 
 
 def figures_number(*, content: str, section: str, labels: dict[str, str]) -> str:
@@ -98,11 +113,37 @@ def equations_number(*, content: str, section: str, labels: dict[str, str]) -> s
     return DISPLAY.sub(tag, content)
 
 
+def tables_number(*, content: str, section: str, labels: dict[str, str]) -> str:
+    """`content` with every `Table:` line outside fenced code replaced by
+    a caption labeled "Table {section}-{n}:", counting from 1 in page
+    order. Records each table's `id` and label, such as "9.2-1", in
+    `labels`."""
+    count = 0
+    fenced = False
+    lines = content.split("\n")
+    for index, line in enumerate(lines):
+        if FENCE.match(line):
+            fenced = not fenced
+            continue
+        caption = None if fenced else TABLE_CAPTION.match(line)
+        if caption is None:
+            continue
+        count += 1
+        name = f"{section}-{count}"
+        identifier = caption["id"] or f"table-{name}"
+        labels[identifier] = name
+        lines[index] = (
+            f'<div class="table-caption" id="{identifier}">\n\n'
+            f"**Table {name}:** {caption['text']}\n\n</div>\n"
+        )
+    return "\n".join(lines)
+
+
 def references_resolve(*, content: str, labels: dict[str, str], path: str) -> str:
-    """`content` with every `[Figure](...#id)` or `[Equation](...#id)`
-    link's text, and every `<a href="...#id">Figure</a>` or
-    `<a href="...#id">Equation</a>` link's text, replaced by that
-    figure's or equation's label. `path` names the page in any
+    """`content` with every `[Figure](...#id)`, `[Equation](...#id)`,
+    or `[Table](...#id)` link's text, and every `<a
+    href="...#id">Figure</a>`, `Equation`, or `Table` link's text,
+    replaced by that figure's, equation's, or table's label. `path` names the page in any
     warning."""
 
     def name(match: re.Match) -> str | None:
@@ -144,9 +185,9 @@ def chapters_walk(*, sections: list) -> Iterator[dict]:
 
 
 def sections_number(*, sections: list) -> None:
-    """Number every figure and labeled equation in `sections`, then
-    resolve every reference, in place. Two passes, so a page can cite a
-    figure or equation on a later page."""
+    """Number every figure, captioned table, and labeled equation in
+    `sections`, then resolve every reference, in place. Two passes, so a
+    page can cite a figure, table, or equation on a later page."""
     labels: dict[str, str] = {}
     for chapter in chapters_walk(sections=sections):
         if chapter["number"]:
@@ -155,6 +196,9 @@ def sections_number(*, sections: list) -> None:
                 content=chapter["content"], section=section, labels=labels
             )
             chapter["content"] = equations_number(
+                content=chapter["content"], section=section, labels=labels
+            )
+            chapter["content"] = tables_number(
                 content=chapter["content"], section=section, labels=labels
             )
     for chapter in chapters_walk(sections=sections):
