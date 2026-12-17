@@ -35,6 +35,14 @@ BATCH_SIZE: Final = 1_000
 # its end value, so 51 is not included. Each width is
 # `2 * kernel_margin + 1` for kernel_margin 1 through 24.
 DEFAULT_KERNEL_WIDTHS: Final = tuple(range(3, 51, 2))
+# Relative margin by which a kernel's true position must outscore every
+# other position. A binary speckle gives exact score ties at small
+# kernels: a 3 px kernel on a 0/255 pattern ties at 296 of 300 positions
+# tried. The FFT's rounding error, near 1e-15 of the peak, then picks
+# the winner, and that rounding differs between CPUs. Counting a score
+# within this margin as a tie, and a tie as a miss, gives the same
+# rates on every platform.
+TIE_TOLERANCE: Final = 1e-9
 
 
 def error_rate_sweep(
@@ -51,8 +59,10 @@ def error_rate_sweep(
     For each width, cuts `count` square kernels at uniformly random
     positions inside a `search_width` by `search_height` search area at
     the center of `image`. Each kernel is found by plain cross
-    correlation over the whole search area. A kernel misses when the
-    correlation peak is not at the position it was cut from. See this
+    correlation over the whole search area. A kernel misses when any
+    other position scores at least as high as the position it was cut
+    from, within a relative `TIE_TOLERANCE`. A tie is a miss, because
+    the correlation cannot tell the two positions apart. See this
     module's docstring for the method and why it is not a ZNCC.
 
     Args:
@@ -149,8 +159,13 @@ def _kernel_width_error_rate(
             area_spectrum * np.conj(np.fft.rfft2(kernels)),
             s=(search_height, search_width),
         )[:, :span_y, :span_x]
-        peak = surface.reshape(len(row), -1).argmax(axis=1)
-        misses += np.count_nonzero((peak // span_x != row) | (peak % span_x != column))
+        batch = np.arange(len(row))
+        true_score = surface[batch, row, column]
+        surface[batch, row, column] = -np.inf
+        best_other = surface.reshape(len(row), -1).max(axis=1)
+        misses += np.count_nonzero(
+            best_other >= true_score - TIE_TOLERANCE * np.abs(true_score)
+        )
     return misses / count
 
 

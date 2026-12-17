@@ -56,9 +56,18 @@ def test_error_rate_sweep_ignores_brightness_and_contrast():
     np.testing.assert_array_equal(plain, shifted)
 
 
+def test_error_rate_sweep_counts_a_tie_as_a_miss():
+    # A 4 px period repeats every kernel elsewhere in the search area,
+    # so each true position only ties for the peak.
+    rows, columns = np.indices((100, 100))
+    image = ((rows % 4 < 2) ^ (columns % 4 < 2)).astype(np.float64)
+    rates = error_rate_sweep(**_sweep_kwargs(image=image, kernel_widths=(3, 7)))
+    np.testing.assert_array_equal(rates, [1.0, 1.0])
+
+
 def test_error_rate_sweep_matches_brute_force_search():
     # A direct sum-of-products search over every shift agrees with the
-    # FFT correlation's misses.
+    # FFT correlation's misses. A tie with another shift is a miss.
     image = rosta(width=40, height=40, density=0.4).astype(np.float64)
     width, count = 5, 50
     rate = error_rate_sweep(
@@ -80,8 +89,9 @@ def test_error_rate_sweep_matches_brute_force_search():
     for row, column in zip(rows, columns):
         kernel = area[row : row + width, column : column + width]
         scores = (windows * kernel).sum(axis=(2, 3))
-        peak = np.unravel_index(scores.argmax(), scores.shape)
-        misses += peak != (row, column)
+        true_score = scores[row, column]
+        scores[row, column] = -np.inf
+        misses += scores.max() >= true_score
     assert rate == misses / count
 
 
