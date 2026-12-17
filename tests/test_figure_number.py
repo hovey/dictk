@@ -184,3 +184,85 @@ def test_references_resolve_equation_links():
     assert resolved == (
         'see [Equation 9.4-3](#eq-a) and <a href="#eq-a">Equation 9.4-3</a>.'
     )
+
+
+def test_tables_number_requires_keyword_arguments():
+    with pytest.raises(TypeError):
+        figure_number.tables_number("", "1", {})  # type: ignore[misc]
+
+
+def test_tables_number_labels_in_page_order():
+    content = (
+        "Table: First.\n\n| a |\n|---|\n| 1 |\n\nTable: Second.\n\n| b |\n|---|\n| 2 |"
+    )
+    numbered = figure_number.tables_number(content=content, section="9.4", labels={})
+    assert '<div class="table-caption" id="table-9.4-1">' in numbered
+    assert "**Table 9.4-1:** First." in numbered
+    assert '<div class="table-caption" id="table-9.4-2">' in numbered
+    assert "**Table 9.4-2:** Second." in numbered
+    assert "Table:" not in numbered
+
+
+def test_tables_number_caption_is_separate_markdown_block():
+    numbered = figure_number.tables_number(
+        content="Table: Uses `code`.\n| a |", section="3", labels={}
+    )
+    assert numbered == (
+        '<div class="table-caption" id="table-3-1">\n\n'
+        "**Table 3-1:** Uses `code`.\n\n</div>\n\n| a |"
+    )
+
+
+def test_tables_number_uses_given_id_and_records_label():
+    labels = {}
+    numbered = figure_number.tables_number(
+        content="Table: Rates by width. {#tab-rates}", section="9.4", labels=labels
+    )
+    assert '<div class="table-caption" id="tab-rates">' in numbered
+    assert "**Table 9.4-1:** Rates by width.\n" in numbered
+    assert "{#" not in numbered
+    assert labels == {"tab-rates": "9.4-1"}
+
+
+def test_tables_number_skips_fenced_code():
+    content = "```markdown\nTable: Example.\n```\n\nTable: Real."
+    numbered = figure_number.tables_number(content=content, section="14", labels={})
+    assert "```markdown\nTable: Example.\n```" in numbered
+    assert "**Table 14-1:** Real." in numbered
+    assert "Table 14-2" not in numbered
+
+
+def test_tables_number_ignores_table_word_mid_line():
+    content = "See Table: not a caption.\n | Table: neither."
+    numbered = figure_number.tables_number(content=content, section="1", labels={})
+    assert numbered == content
+
+
+def test_tables_count_separately_from_figures_and_equations():
+    sections = [
+        _chapter(
+            number=[2],
+            content=(
+                "<figure><figcaption>F.</figcaption></figure>\n\n"
+                "$$x \\label{eq-x}$$\n\nTable: T.\n\n| a |"
+            ),
+        )
+    ]
+    figure_number.sections_number(sections=sections)
+    content = sections[0]["Chapter"]["content"]
+    assert "Figure 2-1" in content
+    assert "\\tag{2-1}" in content
+    assert "**Table 2-1:** T." in content
+
+
+def test_references_resolve_table_links_across_pages():
+    sections = [
+        _chapter(number=[1], content="see [Table](../b.md#tab-late)."),
+        _chapter(number=[2], content="Table: Late. {#tab-late}\n\n| a |"),
+    ]
+    figure_number.sections_number(sections=sections)
+    assert sections[0]["Chapter"]["content"] == "see [Table 2-1](../b.md#tab-late)."
+    resolved = figure_number.references_resolve(
+        content='<a href="#tab-late">Table</a>', labels={"tab-late": "2-1"}, path="p"
+    )
+    assert resolved == '<a href="#tab-late">Table 2-1</a>'

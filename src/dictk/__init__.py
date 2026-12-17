@@ -44,6 +44,7 @@ __all__ = [
     "element",
     "grid",
     "image",
+    "kernel_size",
     "plot",
     "strain_window",
     "translation",

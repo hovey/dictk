@@ -49,8 +49,100 @@ uv sync --all-extras --dev
 ```
 
 This creates a `.venv` and installs `dictk` plus its dev dependencies
-(`pytest`, `pytest-cov`, `ruff`). Run commands inside that environment with
-the `uv run` prefix, e.g. `uv run pytest`.
+(`pytest`, `pytest-cov`, `ruff`, `pdoc`, `genbadge`, `pylint`). Run commands
+inside that environment with the `uv run` prefix, e.g. `uv run pytest`.
+
+A `.venv` works on one operating system only. Its `python` is a symlink to an
+absolute path on the machine that built it, and its compiled packages target
+that machine's operating system. If a second operating system runs `uv sync`
+or `uv run` on the same checkout, uv rebuilds `.venv` for that system, and the
+first machine's environment breaks.
+
+`dictk` installs in editable mode, so one environment serves every branch.
+Switching branches needs no reinstall. Rerun `uv sync --all-extras --dev` only
+when `pyproject.toml` or `uv.lock` differs between the branches.
+
+### Using `uv` in a Linux container on a shared checkout
+
+Some setups run a Linux container or virtual machine that mounts the same
+`dictk` checkout as a macOS or Windows host. The container needs its own
+environment, and that environment must leave the host's `.venv` alone. This
+recipe keeps everything the container needs in one gitignored directory,
+`.linux/`, inside the checkout:
+
+```text
+dictk/
+├── .venv/      # the host's environment, unchanged
+└── .linux/     # the container's uv, Python, and environment
+    ├── bin/uv
+    ├── python/
+    └── venv/
+```
+
+The container's Python lives in the checkout as well, not in the container's
+home directory. A container's home and `/tmp` are often temporary, while the
+shared mount persists. A venv whose interpreter disappears breaks the same
+way a host `.venv` does.
+
+The recipe also works without direct internet access. It needs only a PyPI
+mirror and a `conda` configured to reach conda-forge. `uv python install`
+downloads interpreters from GitHub, so `conda` supplies Python 3.11 instead.
+`uv sync --frozen` downloads from the URLs recorded in `uv.lock`, so the
+recipe exports the lock's pins and hashes and installs them through the
+mirror. The installed versions match `uv.lock` exactly, and every package is
+checked against its lock hash.
+
+Run the following inside the container, from the repository root. Replace
+`<your-pypi-mirror>` with your PyPI mirror's simple index URL, or use
+`https://pypi.org/simple/` with direct internet access. If `pip` already
+installs packages in your container, `pip config list` shows the mirror it
+uses. Set `PYPI_MIRROR` to its `global.index-url`. If it also lists a
+`global.trusted-host`, use that value for `<mirror-host>`.
+
+```bash
+export PYPI_MIRROR="<your-pypi-mirror>"
+# For a mirror served over plain HTTP, also set both of these to its host name:
+# export PIP_TRUSTED_HOST=<mirror-host> UV_INSECURE_HOST=<mirror-host>
+
+export LINUX_ENV="$PWD/.linux"
+export UV_PROJECT_ENVIRONMENT="$LINUX_ENV/venv"
+export UV_CACHE_DIR="$LINUX_ENV/cache"
+export UV_PYTHON_DOWNLOADS=never
+export UV_DEFAULT_INDEX="$PYPI_MIRROR"
+export CONDA_PKGS_DIRS="$LINUX_ENV/cache/conda"
+
+# 1. uv, from the mirror
+python3 -m pip install --target "$LINUX_ENV/cache/uv-wheel" --index-url "$PYPI_MIRROR" uv
+mkdir -p "$LINUX_ENV/bin"
+cp "$LINUX_ENV/cache/uv-wheel/bin/uv" "$LINUX_ENV/cache/uv-wheel/bin/uvx" "$LINUX_ENV/bin/"
+
+# 2. Python 3.11, from conda-forge, matching .python-version
+conda create -y -p "$LINUX_ENV/python" python=3.11
+
+# 3. The environment: the pins and hashes from uv.lock, then dictk itself
+UV="$LINUX_ENV/bin/uv"
+"$UV" venv --python "$LINUX_ENV/python/bin/python3.11" "$LINUX_ENV/venv"
+"$UV" export --frozen --extra dev --no-emit-project -o "$LINUX_ENV/requirements-dev.txt"
+"$UV" pip sync --require-hashes --python "$LINUX_ENV/venv/bin/python" "$LINUX_ENV/requirements-dev.txt"
+"$UV" pip install --python "$LINUX_ENV/venv/bin/python" --no-deps -e .
+
+# 4. Remove the download cache, which is not needed at run time
+rm -rf "$LINUX_ENV/cache"
+```
+
+Check the environment:
+
+```bash
+.linux/venv/bin/python -m pytest -q
+.linux/venv/bin/ruff check .
+.linux/venv/bin/ruff format --check .
+```
+
+Inside the container, call the tools in `.linux/venv/bin/` directly. Never run
+a bare `uv sync` or `uv run` there. Without `UV_PROJECT_ENVIRONMENT`, either
+command rebuilds the host's `.venv` for Linux. The environment follows
+branches the same way the host's does. Rerun step 3 only when `pyproject.toml`
+or `uv.lock` changes. To start over, delete `.linux/` and run the recipe again.
 
 ### Using `venv` and `pip` (alternative)
 
