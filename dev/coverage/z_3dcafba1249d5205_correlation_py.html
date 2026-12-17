@@ -65,7 +65,7 @@
             <a id="nextFileLink" class="nav" href="z_3dcafba1249d5205_discontinuity_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.15.2">coverage.py v7.15.2</a>,
-            created at 2026-10-30 00:04 +0000
+            created at 2026-12-17 22:05 +0000
         </p>
         <aside class="hidden">
             <button type="button" class="button_next_chunk" data-shortcut="j"></button>
@@ -385,7 +385,7 @@
     <p class="pln"><span class="n"><a id="t303" href="#t303">303</a></span><span class="t">    <span class="str">"""Optionally taper `kernel` and `search` toward zero at their own edges.</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t304" href="#t304">304</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t305" href="#t305">305</a></span><span class="t"><span class="str">    Shared by `phase_correlation` and</span>&nbsp;</span><span class="r"></span></p>
-    <p class="pln"><span class="n"><a id="t306" href="#t306">306</a></span><span class="t"><span class="str">    [`dictk.translation.locate`](../translation.html#locate) -- the two</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t306" href="#t306">306</a></span><span class="t"><span class="str">    [`dictk.translation.locate`](./translation.html#locate) -- the two</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t307" href="#t307">307</a></span><span class="t"><span class="str">    functions that compare `kernel` against `search` via an FFT-based</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t308" href="#t308">308</a></span><span class="t"><span class="str">    technique, where windowing (if used at all) must happen before that</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t309" href="#t309">309</a></span><span class="t"><span class="str">    comparison, not after.</span>&nbsp;</span><span class="r"></span></p>
@@ -440,7 +440,7 @@
     <p class="pln"><span class="n"><a id="t358" href="#t358">358</a></span><span class="t"><span class="str">            directions, not just up to `kernel_margin_width`/</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t359" href="#t359">359</a></span><span class="t"><span class="str">            `kernel_margin_height` past `search_center` in the positive</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t360" href="#t360">360</a></span><span class="t"><span class="str">            direction. See [Recoverable Displacement</span>&nbsp;</span><span class="r"></span></p>
-    <p class="pln"><span class="n"><a id="t361" href="#t361">361</a></span><span class="t"><span class="str">            Range](../getting_started/recoverable_displacement_range.html)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t361" href="#t361">361</a></span><span class="t"><span class="str">            Range](../../getting_started/recoverable_displacement_range.html)</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t362" href="#t362">362</a></span><span class="t"><span class="str">            for why.</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t363" href="#t363">363</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t364" href="#t364">364</a></span><span class="t"><span class="str">    Returns:</span>&nbsp;</span><span class="r"></span></p>
@@ -502,7 +502,7 @@
     <p class="pln"><span class="n"><a id="t420" href="#t420">420</a></span><span class="t"><span class="str">    normalizes once, globally, per frequency, over the whole padded</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t421" href="#t421">421</a></span><span class="t"><span class="str">    extent -- it just lands in the same "robust to both" category.</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t422" href="#t422">422</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
-    <p class="pln"><span class="n"><a id="t423" href="#t423">423</a></span><span class="t"><span class="str">    This is exactly what [`dictk.translation.locate`](../translation.html#locate)</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t423" href="#t423">423</a></span><span class="t"><span class="str">    This is exactly what [`dictk.translation.locate`](./translation.html#locate)</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t424" href="#t424">424</a></span><span class="t"><span class="str">    computes internally via `skimage.registration.phase_cross_correlation`</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t425" href="#t425">425</a></span><span class="t"><span class="str">    (`normalization="phase"`), reproduced here to expose the full surface</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t426" href="#t426">426</a></span><span class="t"><span class="str">    for visualization -- `phase_cross_correlation` itself only returns the</span>&nbsp;</span><span class="r"></span></p>
@@ -517,7 +517,7 @@
     <p class="pln"><span class="n"><a id="t435" href="#t435">435</a></span><span class="t"><span class="str">    small, comfortably-within-bounds displacements this book's examples</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t436" href="#t436">436</a></span><span class="t"><span class="str">    use, the two still agree once each is interpreted in its own</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t437" href="#t437">437</a></span><span class="t"><span class="str">    convention -- see [Recoverable Displacement</span>&nbsp;</span><span class="r"></span></p>
-    <p class="pln"><span class="n"><a id="t438" href="#t438">438</a></span><span class="t"><span class="str">    Range](../getting_started/recoverable_displacement_range.html) for why the</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t438" href="#t438">438</a></span><span class="t"><span class="str">    Range](../../getting_started/recoverable_displacement_range.html) for why the</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t439" href="#t439">439</a></span><span class="t"><span class="str">    conventions diverge once a displacement isn't small.</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t440" href="#t440">440</a></span><span class="t">&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t441" href="#t441">441</a></span><span class="t"><span class="str">    See Kuglin CD, Hines DC. "The phase correlation image alignment</span>&nbsp;</span><span class="r"></span></p>
@@ -544,7 +544,7 @@
     <p class="pln"><span class="n"><a id="t462" href="#t462">462</a></span><span class="t"><span class="str">            explicitly wants this function's surface to agree with</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t463" href="#t463">463</a></span><span class="t"><span class="str">            `locate`'s answer past the range where the two conventions</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t464" href="#t464">464</a></span><span class="t"><span class="str">            diverge (see [Recoverable Displacement</span>&nbsp;</span><span class="r"></span></p>
-    <p class="pln"><span class="n"><a id="t465" href="#t465">465</a></span><span class="t"><span class="str">            Range](../getting_started/recoverable_displacement_range.html)).</span>&nbsp;</span><span class="r"></span></p>
+    <p class="pln"><span class="n"><a id="t465" href="#t465">465</a></span><span class="t"><span class="str">            Range](../../getting_started/recoverable_displacement_range.html)).</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t466" href="#t466">466</a></span><span class="t"><span class="str">            The raw `argmax` convention documented below only holds for</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t467" href="#t467">467</a></span><span class="t"><span class="str">            the default; with `centered=True`, the true match position is</span>&nbsp;</span><span class="r"></span></p>
     <p class="pln"><span class="n"><a id="t468" href="#t468">468</a></span><span class="t"><span class="str">            the raw `argmax` plus `_kernel_pad`'s own returned</span>&nbsp;</span><span class="r"></span></p>
@@ -584,7 +584,7 @@
             <a class="nav" href="z_3dcafba1249d5205_discontinuity_py.html">&#xbb; next</a>
             &nbsp; &nbsp; &nbsp;
             <a class="nav" href="https://coverage.readthedocs.io/en/7.15.2">coverage.py v7.15.2</a>,
-            created at 2026-10-30 00:04 +0000
+            created at 2026-12-17 22:05 +0000
         </p>
     </div>
 </footer>

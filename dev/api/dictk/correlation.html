@@ -410,7 +410,7 @@
 </span><span id="L-303"><a href="#L-303"><span class="linenos">303</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Optionally taper `kernel` and `search` toward zero at their own edges.</span>
 </span><span id="L-304"><a href="#L-304"><span class="linenos">304</span></a>
 </span><span id="L-305"><a href="#L-305"><span class="linenos">305</span></a><span class="sd">    Shared by `phase_correlation` and</span>
-</span><span id="L-306"><a href="#L-306"><span class="linenos">306</span></a><span class="sd">    [`dictk.translation.locate`](../translation.html#locate) -- the two</span>
+</span><span id="L-306"><a href="#L-306"><span class="linenos">306</span></a><span class="sd">    [`dictk.translation.locate`](./translation.html#locate) -- the two</span>
 </span><span id="L-307"><a href="#L-307"><span class="linenos">307</span></a><span class="sd">    functions that compare `kernel` against `search` via an FFT-based</span>
 </span><span id="L-308"><a href="#L-308"><span class="linenos">308</span></a><span class="sd">    technique, where windowing (if used at all) must happen before that</span>
 </span><span id="L-309"><a href="#L-309"><span class="linenos">309</span></a><span class="sd">    comparison, not after.</span>
@@ -465,7 +465,7 @@
 </span><span id="L-358"><a href="#L-358"><span class="linenos">358</span></a><span class="sd">            directions, not just up to `kernel_margin_width`/</span>
 </span><span id="L-359"><a href="#L-359"><span class="linenos">359</span></a><span class="sd">            `kernel_margin_height` past `search_center` in the positive</span>
 </span><span id="L-360"><a href="#L-360"><span class="linenos">360</span></a><span class="sd">            direction. See [Recoverable Displacement</span>
-</span><span id="L-361"><a href="#L-361"><span class="linenos">361</span></a><span class="sd">            Range](../getting_started/recoverable_displacement_range.html)</span>
+</span><span id="L-361"><a href="#L-361"><span class="linenos">361</span></a><span class="sd">            Range](../../getting_started/recoverable_displacement_range.html)</span>
 </span><span id="L-362"><a href="#L-362"><span class="linenos">362</span></a><span class="sd">            for why.</span>
 </span><span id="L-363"><a href="#L-363"><span class="linenos">363</span></a>
 </span><span id="L-364"><a href="#L-364"><span class="linenos">364</span></a><span class="sd">    Returns:</span>
@@ -527,7 +527,7 @@
 </span><span id="L-420"><a href="#L-420"><span class="linenos">420</span></a><span class="sd">    normalizes once, globally, per frequency, over the whole padded</span>
 </span><span id="L-421"><a href="#L-421"><span class="linenos">421</span></a><span class="sd">    extent -- it just lands in the same &quot;robust to both&quot; category.</span>
 </span><span id="L-422"><a href="#L-422"><span class="linenos">422</span></a>
-</span><span id="L-423"><a href="#L-423"><span class="linenos">423</span></a><span class="sd">    This is exactly what [`dictk.translation.locate`](../translation.html#locate)</span>
+</span><span id="L-423"><a href="#L-423"><span class="linenos">423</span></a><span class="sd">    This is exactly what [`dictk.translation.locate`](./translation.html#locate)</span>
 </span><span id="L-424"><a href="#L-424"><span class="linenos">424</span></a><span class="sd">    computes internally via `skimage.registration.phase_cross_correlation`</span>
 </span><span id="L-425"><a href="#L-425"><span class="linenos">425</span></a><span class="sd">    (`normalization=&quot;phase&quot;`), reproduced here to expose the full surface</span>
 </span><span id="L-426"><a href="#L-426"><span class="linenos">426</span></a><span class="sd">    for visualization -- `phase_cross_correlation` itself only returns the</span>
@@ -542,7 +542,7 @@
 </span><span id="L-435"><a href="#L-435"><span class="linenos">435</span></a><span class="sd">    small, comfortably-within-bounds displacements this book&#39;s examples</span>
 </span><span id="L-436"><a href="#L-436"><span class="linenos">436</span></a><span class="sd">    use, the two still agree once each is interpreted in its own</span>
 </span><span id="L-437"><a href="#L-437"><span class="linenos">437</span></a><span class="sd">    convention -- see [Recoverable Displacement</span>
-</span><span id="L-438"><a href="#L-438"><span class="linenos">438</span></a><span class="sd">    Range](../getting_started/recoverable_displacement_range.html) for why the</span>
+</span><span id="L-438"><a href="#L-438"><span class="linenos">438</span></a><span class="sd">    Range](../../getting_started/recoverable_displacement_range.html) for why the</span>
 </span><span id="L-439"><a href="#L-439"><span class="linenos">439</span></a><span class="sd">    conventions diverge once a displacement isn&#39;t small.</span>
 </span><span id="L-440"><a href="#L-440"><span class="linenos">440</span></a>
 </span><span id="L-441"><a href="#L-441"><span class="linenos">441</span></a><span class="sd">    See Kuglin CD, Hines DC. &quot;The phase correlation image alignment</span>
@@ -569,7 +569,7 @@
 </span><span id="L-462"><a href="#L-462"><span class="linenos">462</span></a><span class="sd">            explicitly wants this function&#39;s surface to agree with</span>
 </span><span id="L-463"><a href="#L-463"><span class="linenos">463</span></a><span class="sd">            `locate`&#39;s answer past the range where the two conventions</span>
 </span><span id="L-464"><a href="#L-464"><span class="linenos">464</span></a><span class="sd">            diverge (see [Recoverable Displacement</span>
-</span><span id="L-465"><a href="#L-465"><span class="linenos">465</span></a><span class="sd">            Range](../getting_started/recoverable_displacement_range.html)).</span>
+</span><span id="L-465"><a href="#L-465"><span class="linenos">465</span></a><span class="sd">            Range](../../getting_started/recoverable_displacement_range.html)).</span>
 </span><span id="L-466"><a href="#L-466"><span class="linenos">466</span></a><span class="sd">            The raw `argmax` convention documented below only holds for</span>
 </span><span id="L-467"><a href="#L-467"><span class="linenos">467</span></a><span class="sd">            the default; with `centered=True`, the true match position is</span>
 </span><span id="L-468"><a href="#L-468"><span class="linenos">468</span></a><span class="sd">            the raw `argmax` plus `_kernel_pad`&#39;s own returned</span>
@@ -1206,7 +1206,7 @@ matching</a>."
 </span><span id="phase_correlation-421"><a href="#phase_correlation-421"><span class="linenos">421</span></a><span class="sd">    normalizes once, globally, per frequency, over the whole padded</span>
 </span><span id="phase_correlation-422"><a href="#phase_correlation-422"><span class="linenos">422</span></a><span class="sd">    extent -- it just lands in the same &quot;robust to both&quot; category.</span>
 </span><span id="phase_correlation-423"><a href="#phase_correlation-423"><span class="linenos">423</span></a>
-</span><span id="phase_correlation-424"><a href="#phase_correlation-424"><span class="linenos">424</span></a><span class="sd">    This is exactly what [`dictk.translation.locate`](../translation.html#locate)</span>
+</span><span id="phase_correlation-424"><a href="#phase_correlation-424"><span class="linenos">424</span></a><span class="sd">    This is exactly what [`dictk.translation.locate`](./translation.html#locate)</span>
 </span><span id="phase_correlation-425"><a href="#phase_correlation-425"><span class="linenos">425</span></a><span class="sd">    computes internally via `skimage.registration.phase_cross_correlation`</span>
 </span><span id="phase_correlation-426"><a href="#phase_correlation-426"><span class="linenos">426</span></a><span class="sd">    (`normalization=&quot;phase&quot;`), reproduced here to expose the full surface</span>
 </span><span id="phase_correlation-427"><a href="#phase_correlation-427"><span class="linenos">427</span></a><span class="sd">    for visualization -- `phase_cross_correlation` itself only returns the</span>
@@ -1221,7 +1221,7 @@ matching</a>."
 </span><span id="phase_correlation-436"><a href="#phase_correlation-436"><span class="linenos">436</span></a><span class="sd">    small, comfortably-within-bounds displacements this book&#39;s examples</span>
 </span><span id="phase_correlation-437"><a href="#phase_correlation-437"><span class="linenos">437</span></a><span class="sd">    use, the two still agree once each is interpreted in its own</span>
 </span><span id="phase_correlation-438"><a href="#phase_correlation-438"><span class="linenos">438</span></a><span class="sd">    convention -- see [Recoverable Displacement</span>
-</span><span id="phase_correlation-439"><a href="#phase_correlation-439"><span class="linenos">439</span></a><span class="sd">    Range](../getting_started/recoverable_displacement_range.html) for why the</span>
+</span><span id="phase_correlation-439"><a href="#phase_correlation-439"><span class="linenos">439</span></a><span class="sd">    Range](../../getting_started/recoverable_displacement_range.html) for why the</span>
 </span><span id="phase_correlation-440"><a href="#phase_correlation-440"><span class="linenos">440</span></a><span class="sd">    conventions diverge once a displacement isn&#39;t small.</span>
 </span><span id="phase_correlation-441"><a href="#phase_correlation-441"><span class="linenos">441</span></a>
 </span><span id="phase_correlation-442"><a href="#phase_correlation-442"><span class="linenos">442</span></a><span class="sd">    See Kuglin CD, Hines DC. &quot;The phase correlation image alignment</span>
@@ -1248,7 +1248,7 @@ matching</a>."
 </span><span id="phase_correlation-463"><a href="#phase_correlation-463"><span class="linenos">463</span></a><span class="sd">            explicitly wants this function&#39;s surface to agree with</span>
 </span><span id="phase_correlation-464"><a href="#phase_correlation-464"><span class="linenos">464</span></a><span class="sd">            `locate`&#39;s answer past the range where the two conventions</span>
 </span><span id="phase_correlation-465"><a href="#phase_correlation-465"><span class="linenos">465</span></a><span class="sd">            diverge (see [Recoverable Displacement</span>
-</span><span id="phase_correlation-466"><a href="#phase_correlation-466"><span class="linenos">466</span></a><span class="sd">            Range](../getting_started/recoverable_displacement_range.html)).</span>
+</span><span id="phase_correlation-466"><a href="#phase_correlation-466"><span class="linenos">466</span></a><span class="sd">            Range](../../getting_started/recoverable_displacement_range.html)).</span>
 </span><span id="phase_correlation-467"><a href="#phase_correlation-467"><span class="linenos">467</span></a><span class="sd">            The raw `argmax` convention documented below only holds for</span>
 </span><span id="phase_correlation-468"><a href="#phase_correlation-468"><span class="linenos">468</span></a><span class="sd">            the default; with `centered=True`, the true match position is</span>
 </span><span id="phase_correlation-469"><a href="#phase_correlation-469"><span class="linenos">469</span></a><span class="sd">            the raw `argmax` plus `_kernel_pad`&#39;s own returned</span>
@@ -1310,7 +1310,7 @@ local mean/variance at every candidate window as it slides; this
 normalizes once, globally, per frequency, over the whole padded
 extent -- it just lands in the same "robust to both" category.</p>
 
-<p>This is exactly what <a href="../translation.html#locate"><code><a href="translation.html#locate">dictk.translation.locate</a></code></a>
+<p>This is exactly what <a href="./translation.html#locate"><code><a href="translation.html#locate">dictk.translation.locate</a></code></a>
 computes internally via <code>skimage.registration.phase_cross_correlation</code>
 (<code>normalization="phase"</code>), reproduced here to expose the full surface
 for visualization -- <code>phase_cross_correlation</code> itself only returns the
@@ -1324,7 +1324,7 @@ raw <code>argmax</code> is always in <code>[0, search.shape)</code>, matching th
 offset-within-<code>search</code> convention <code><a href="#cc">cc</a></code>/<code><a href="#ncc">ncc</a></code>/<code><a href="#zcc">zcc</a></code>/<code><a href="#zncc">zncc</a></code> use. For the
 small, comfortably-within-bounds displacements this book's examples
 use, the two still agree once each is interpreted in its own
-convention -- see <a href="../getting_started/recoverable_displacement_range.html">Recoverable Displacement
+convention -- see <a href="../../getting_started/recoverable_displacement_range.html">Recoverable Displacement
 Range</a> for why the
 conventions diverge once a displacement isn't small.</p>
 
@@ -1353,7 +1353,7 @@ does internally. <code>True</code> centers <code>kernel</code>'s content instead
 matching <code>locate</code>'s own convention exactly, for a caller that
 explicitly wants this function's surface to agree with
 <code>locate</code>'s answer past the range where the two conventions
-diverge (see <a href="../getting_started/recoverable_displacement_range.html">Recoverable Displacement
+diverge (see <a href="../../getting_started/recoverable_displacement_range.html">Recoverable Displacement
 Range</a>).
 The raw <code>argmax</code> convention documented below only holds for
 the default; with <code>centered=True</code>, the true match position is

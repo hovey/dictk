@@ -193,14 +193,14 @@ ceiling to design for, not a target to reach.</p>
 <p><strong>Four directions worth exploring</strong>, in the order we'll likely take
 them:</p>
 <ol>
-<li><strong>GPU implementations.</strong> <a href="./parallelization.html">Parallelization</a>
+<li><strong>GPU implementations.</strong> <a href="../parallelization/parallelization.html">Parallelization</a>
 only covers CPU-bound threads and processes so far. GPU work is
 still explicitly deferred until a documented CPU bottleneck exists
 (see the parallelism roadmap referenced there) — this note doesn't
 change that. It's on the list for when that bottleneck shows up.</li>
 <li><strong>Dynamic search-window sizing.</strong> Every worked example so far uses a
 fixed, generously-sized search area per point.
-<a href="./parallelization.html#measuring-the-trade-space">Parallelization</a>'s
+<a href="../parallelization/parallelization.html#measuring-the-trade-space">Parallelization</a>'s
 own measurements found that per-correlation size, not point count
 alone, is the dominant cost lever. A search window only as large as
 it needs to be — sized from a prior displacement estimate rather
@@ -266,7 +266,7 @@ the right next step here, not something this fix already covered.</p>
 <p>Noted, not being pursued right now:</p>
 <ul>
 <li><strong>Heaviside DIC and XFEM: DIC-detection half resolved, FEA/XFEM
-half still open.</strong> <a href="./discontinuity_localization.html">Discontinuity
+half still open.</strong> <a href="../discontinuity/discontinuity_localization.html">Discontinuity
 Localization</a> closed the half this
 item originally asked for: <code>dictk.discontinuity.locate</code> finds a
 straddling window's two-peak signature on its own, on both synthetic
@@ -279,7 +279,7 @@ defaults to <code>windowing=None</code>. That covers <code>translation.locate</c
 <code>grid.locate</code>, <code>grid.locate_subpixel</code>, and the seed stage of
 <code>grid.locate_warp</code>. <code>grid.locate_warp_propagated</code> has no <code>windowing</code>
 parameter, and its seed search never windows. No page in this book
-passes <code>windowing</code> to any of them. On <a href="./kernel_warping.html">Kernel
+passes <code>windowing</code> to any of them. On <a href="../prediction_improvement/kernel_warping.html">Kernel
 Warping</a>'s own setup, Hann windowing shifts the
 results by at most 0.015 px. That setup tracks 2862 points on
 <code>astronaut0.png</code> under a 2% stretch, with <code>kernel_margin=13</code> and
@@ -296,12 +296,12 @@ yet found the cause. Still open: explain that gap, and decide whether
 <li><strong>Strain-window bias on a strain gradient.</strong> Every strain-window
 test so far uses a uniform 2% stretch. Its third derivative <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′′′</span></span></span></span></span></span></span></span></span></span></span></span> is
 zero, so a curved strain field never biases the fitted slope.
-<a href="./strain_window.html#frequency-response">Frequency Response</a> measures
+<a href="../postprocessing/strain_window.html#frequency-response">Frequency Response</a> measures
 the window's bias on a sine wave only. A synthetic field with a known
 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7519em;"></span><span class="mord"><span class="mord mathnormal">u</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′′′</span></span></span></span></span></span></span></span></span></span></span></span> would measure the bias from curvature. It would
 also locate the window size that minimizes the mean squared error,
 variance plus squared bias.</li>
-<li><strong>Seed propagation under a strain gradient.</strong> <a href="./seed_propagation.html">Seed
+<li><strong>Seed propagation under a strain gradient.</strong> <a href="../prediction_improvement/seed_propagation.html">Seed
 Propagation</a> tested <code>locate_warp_propagated</code>
 only under one uniform stretch and shear, where a neighbor's gradient
 terms match each point's exactly. A strain gradient would make each
@@ -314,7 +314,7 @@ and two kernel sizes. <code>astronaut0</code> tracks the same case to within
 0.01 px. The cause is not known. A repeating speckle pattern would
 give phase correlation several equal peaks.</li>
 <li><strong>A faint streak passes the ZNSSD gate.</strong> On the real crack pair,
-<a href="./discontinuity_detection.html#a-real-crack">Detection</a> found a streak
+<a href="../discontinuity/discontinuity_detection.html#a-real-crack">Detection</a> found a streak
 parallel to the crack, 155 to 185 px to its lower left. Across it, u
 rises 2.06 px and v rises 1.62 px. Between neighboring bands on
 either side, u changes by at most 0.39 px and v by at most 0.36 px.
@@ -364,7 +364,7 @@ Revisited</a> found the
 concrete trigger this Postponed item's own wording anticipated: at
 <code>factor_x = 1.02</code>, only points whose <code>x</code> is a multiple of 50 land on
 an integer pixel in the deformed configuration. A denser grid mostly
-doesn't. New <a href="./subpixel_accuracy.html">Subpixel
+doesn't. New <a href="../prediction_improvement/subpixel_accuracy.html">Subpixel
 Accuracy</a> page: <code>dictk.translation.locate_subpixel</code>
 and <code>dictk.grid.locate_subpixel</code>, exposing
 <code>phase_cross_correlation</code>'s own <code>upsample_factor</code> — separate functions
@@ -381,9 +381,9 @@ child, 9.1; a second child, 9.2 High Point Density, picking the same
 subpixel tooling up at real density, is the planned next step, not
 started yet.</p>
 <h2 id="2026-08-24"><a class="header" href="#2026-08-24">2026-08-24</a></h2>
-<p><strong>9.2 High Point Density, shipped.</strong> New page, <a href="./high_point_density.html">High Point
+<p><strong>9.2 High Point Density, shipped.</strong> New page, <a href="../prediction_improvement/high_point_density.html">High Point
 Density</a>, closes the 9.1/9.2 pair under
-<a href="./parallelization.html">Parallelization</a>. It pushes <code>grid.locate_subpixel</code>
+<a href="../parallelization/parallelization.html">Parallelization</a>. It pushes <code>grid.locate_subpixel</code>
 to VIC-2D's own point density: 2862 points, 5px spacing, 2756 elements.
 No new library code — it composes entirely from already-shipped
 functions, the same way <a href="./simple_stretch.html#simple-stretch-revisited">Simple Stretch
@@ -401,7 +401,7 @@ strain-window averaging as the standard remedy but doesn't implement
 it — that stays open.</p>
 <h2 id="2026-08-25"><a class="header" href="#2026-08-25">2026-08-25</a></h2>
 <p><strong>High Point Density retuned to VIC-2D's real geometry, plus a
-quantization finding.</strong> <a href="./high_point_density.html">High Point Density</a>'s
+quantization finding.</strong> <a href="../prediction_improvement/high_point_density.html">High Point Density</a>'s
 tracking call used a much larger kernel/search area than VIC-2D's own
 <code>25 x 25</code> px subset — leftover from earlier pages, never tuned to
 match. <code>kernel_margin = 12</code> (the closest whole-pixel match) was tried
@@ -457,10 +457,10 @@ edge with no gaps, where circles — even sized to just touch — leave
 small diamond-shaped gaps at their own tangent points; mesh lines add
 clutter without information at this density. 348 tests (343 + 5 new).</p>
 <h2 id="2026-08-26"><a class="header" href="#2026-08-26">2026-08-26</a></h2>
-<p><a href="../getting_started/high_point_density.html">High Point Density</a>'s own
+<p><a href="../prediction_improvement/high_point_density.html">High Point Density</a>'s own
 closing gap — how <code>dictk</code>'s tracking time scales as point count grows,
 across sequential, threaded, and multi-process execution — is answered
-by a new page, <a href="../getting_started/timing_at_scale.html">Timing at
+by a new page, <a href="../parallelization/timing_at_scale.html">Timing at
 Scale</a> (Parallelization's new
 <code>9.3</code> child). It set out looking for this M1 Pro machine's genuine RAM
 ceiling: grow a pure-<code>rosta</code> reference image (no <code>astronaut</code>, avoiding
@@ -490,8 +490,8 @@ tests (unchanged — docs-only, plus a new standalone benchmark script,
 same precedent as <code>parallelization_bench.py</code>).</p>
 <h2 id="2026-09-01"><a class="header" href="#2026-09-01">2026-09-01</a></h2>
 <p><strong>9.4 Parallelism with PyTorch, shipped.</strong> New page,
-<a href="./parallelism_pytorch.html">Parallelism with PyTorch</a>, Parallelization's
-fourth child. It reruns <a href="./timing_at_scale.html">Timing at Scale</a>'s own
+<a href="../parallelization/parallelism_pytorch.html">Parallelism with PyTorch</a>, Parallelization's
+fourth child. It reruns <a href="../parallelization/timing_at_scale.html">Timing at Scale</a>'s own
 ladder — same image sizes, same point grids, same 26x26 kernel, same
 per-size search areas, same machine — on a batched PyTorch correlation
 instead of one <code>grid.locate_subpixel</code> call per point. Docs-only plus a
@@ -510,7 +510,7 @@ silicon, which <code>hdic</code>'s own correlation module refused to do via a ha
 <code>RuntimeError("...does not run on macOS")</code> that was simply false; and it
 refines peaks to subpixel, which that implementation never did. The FFT
 gap stays open, and is now the named next step.</p>
-<p><strong>A real prerequisite fix to 9.3.</strong> <a href="./timing_at_scale.html#finding-the-ceiling">Timing at
+<p><strong>A real prerequisite fix to 9.3.</strong> <a href="../parallelization/timing_at_scale.html#finding-the-ceiling">Timing at
 Scale</a> stated <code>kernel_margin=13</code>
 and said <code>search_margin</code> varies per tier, but never gave pixel
 dimensions. Adding them surfaced something that page never said: the
@@ -679,7 +679,7 @@ half of its bias on the quintic-spline image.</p>
 Heaviside-DIC kernel (the paper's subset) as a rigid-body translation
 plus a first gradient, the same six-parameter affine warp <code>dictk.warp</code>
 solves for, plus a jump times a Heaviside function.
-<a href="./discontinuities.html#relation-to-heaviside-dic">Discontinuities</a> now
+<a href="../discontinuity/discontinuities.html#relation-to-heaviside-dic">Discontinuities</a> now
 lays out that relation. The Postponed Heaviside item above now has
 a foundation. Its remaining pieces are the jump vector and the line's
 distance and angle from the kernel center.</p>
@@ -720,7 +720,7 @@ current when they were written.</p>
 <p><strong>Strain window ships.</strong> New module <code>dictk.strain_window</code>
 (<code>displacement_gradients</code>, <code>log_strains</code>, <code>std_factors</code>) fits <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">u</span></span></span></span> and
 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span></span></span></span> over each point's window and truncates the window at the grid
-boundary. <a href="./strain_window.html">Strain Window</a> now measures it on Kernel
+boundary. <a href="../postprocessing/strain_window.html">Strain Window</a> now measures it on Kernel
 Warping's 2862 tracked positions. A 15x15 window gives 39 microstrain
 at the 1560 interior points, against Q4's 1161. Across all 2862
 points, it gives 91 microstrain.</p>
@@ -735,7 +735,7 @@ truncated window passes up to 52.3%.</p>
 <p>The Strain window item leaves Postponed. A new Postponed item tests the
 window's bias on a strain gradient. 441 tests (425 + 16).</p>
 <h2 id="2026-10-28"><a class="header" href="#2026-10-28">2026-10-28</a></h2>
-<p><strong>Seed Propagation starts with a baseline.</strong> New page <a href="./seed_propagation.html">Seed
+<p><strong>Seed Propagation starts with a baseline.</strong> New page <a href="../prediction_improvement/seed_propagation.html">Seed
 Propagation</a> (9.4) works on the Postponed
 deformation-aware seed item above. Its first section sweeps stretch
 from 0% to 30% and shear from 0 to 0.30 at 30 random points on
@@ -752,14 +752,14 @@ was 0.56 px. No Strain Window result came from a failed seed.</p>
 10.1. Prediction Improvement improves where each tracked point lands.
 Strain Window keeps the tracked positions fixed and changes how strain
 is computed from them. A new intro page,
-<a href="./postprocessing.html">Postprocessing</a>, frames the chapter. Seed
+<a href="../postprocessing/postprocessing.html">Postprocessing</a>, frames the chapter. Seed
 Propagation takes 9.4. Discontinuities moves from 10 to 11,
 Parallelization from 11 to 12, Path Forward from 12 to 13, and
 Contributing from 13 to 14. Dated entries above keep the numbers that
 were current when they were written.</p>
 <p><strong>ZNSSD flags every miss.</strong> <code>warp._refine</code> now also returns its final
 ZNSSD and iteration count. <code>warp.fit</code> and <code>grid.locate_warp</code> are
-unchanged. Seed Propagation's new <a href="./seed_propagation.html#detecting-a-miss">Detecting a
+unchanged. Seed Propagation's new <a href="../prediction_improvement/seed_propagation.html#detecting-a-miss">Detecting a
 Miss</a> section reruns the 1470
 sweep fits. Correct fits reach a ZNSSD of at most 0.0995, and misses
 reach at least 0.6952. Any threshold between the two flags all 972
@@ -767,7 +767,7 @@ misses and none of the 498 correct fits. The iteration count
 misclassifies 5 fits, and ZNSSD flags every miss it catches. That
 result covers one image and one 27x27 kernel. 444 tests (441 + 3).</p>
 <p><strong>A seed with the right shape removes every miss.</strong> <code>warp._refine</code> now
-starts from a full 3x3 warp, not a whole-pixel point. <a href="./seed_propagation.html#where-the-seed-breaks">Where the Seed
+starts from a full 3x3 warp, not a whole-pixel point. <a href="../prediction_improvement/seed_propagation.html#where-the-seed-breaks">Where the Seed
 Breaks</a> now reruns the 1470 sweep fits from the true stretch and shear,
 with the translation rounded to whole pixels. The rigid seed gave 972
 misses. This seed gives 0, up to a 30% stretch with a 0.30 shear, with
@@ -807,7 +807,7 @@ onward, for a 0.002 px drop in <code>grid.locate</code>'s x-error standard
 deviation. The Postponed item now records both runs and asks why the
 second one fails. No code changed. Tests are unchanged at 463.</p>
 <p><strong>Detection ships, and Discontinuities reorders.</strong> New page
-<a href="./discontinuity_detection.html">Detection</a> (11.3) maps the ZNSSD that
+<a href="../discontinuity/discontinuity_detection.html">Detection</a> (11.3) maps the ZNSSD that
 <code>grid.locate_warp_propagated</code> returns for each point across a crack. On
 the synthetic crack with a 4 px offset, the gate rejects 162 of 215
 straddling points. No accepted point lands more than 1 px off, while
@@ -826,7 +826,7 @@ unchanged at 463.</p>
 
                     <nav class="nav-wrapper" aria-label="Page navigation">
                         <!-- Mobile navigation buttons -->
-                            <a rel="prev" href="../getting_started/parallelism_pytorch.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                            <a rel="prev" href="../parallelization/parallelism_pytorch.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                                 <i class="fa fa-angle-left"></i>
                             </a>
 
@@ -840,7 +840,7 @@ unchanged at 463.</p>
             </div>
 
             <nav class="nav-wide-wrapper" aria-label="Page navigation">
-                    <a rel="prev" href="../getting_started/parallelism_pytorch.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                    <a rel="prev" href="../parallelization/parallelism_pytorch.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
                         <i class="fa fa-angle-left"></i>
                     </a>
 

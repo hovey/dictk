@@ -1,0 +1,602 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Slip Example - dictk User Guide</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Digital Image Correlation Toolkit">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../favicon.svg">
+        <link rel="shortcut icon" href="../favicon.png">
+        <link rel="stylesheet" href="../css/variables.css">
+        <link rel="stylesheet" href="../css/general.css">
+        <link rel="stylesheet" href="../css/chrome.css">
+        <link rel="stylesheet" href="../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../docs/userguide/theme/custom.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">dictk User Guide</h1>
+
+                    <div class="right-buttons">
+                        <a href="../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/hovey/dictk" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="slip-example"><a class="header" href="#slip-example">Slip Example</a></h1>
+<p><a href="./discontinuity_detection.html">Detection</a> and
+<a href="./discontinuity_localization.html">Localization</a> worked on a synthetic
+crack and on one real crack image pair. This page introduces a second
+real data set. It is a sequence of three images of one surface, labeled
+t0, t1, and t2. In t2, a horizontal band crosses the image near row 700.</p>
+<h2 id="data-download"><a class="header" href="#data-download">Data Download</a></h2>
+<p>The three images below are real 1704x1500 8-bit grayscale micrographs.</p>
+<div class="table-wrapper"><table><thead><tr><th>File</th><th>Description</th><th>Size</th><th>SHA-256</th></tr></thead><tbody>
+<tr><td><a href="slip_example_t0.tiff">slip_example_t0.tiff</a></td><td>Reference configuration t0</td><td>2496 KB</td><td>a9b17a...</td></tr>
+<tr><td><a href="slip_example_t1.tiff">slip_example_t1.tiff</a></td><td>Current configuration t1</td><td>2496 KB</td><td>bf8848...</td></tr>
+<tr><td><a href="slip_example_t2.tiff">slip_example_t2.tiff</a></td><td>Current configuration t2</td><td>2496 KB</td><td>6806be...</td></tr>
+</tbody></table>
+</div>
+<pre><code class="language-python">from dictk.image import read, write
+
+for t in ["t0", "t1", "t2"]:
+    write(
+        arr=read(path=f"slip_example_{t}.tiff"),
+        path=f"slip_example_{t}_preview.png",
+    )
+</code></pre>
+<pre><code class="language-text">Saved: slip_example_t0_preview.png, slip_example_t1_preview.png, slip_example_t2_preview.png
+</code></pre>
+<figure id="fig-slip-example-sequence">
+    <div class="figure-row">
+        <div>
+            <a href="slip_example_t0_preview.png" target="_blank" rel="noopener">
+                <img src="slip_example_t0_preview.png" alt="t0: a speckled micrograph with no visible band" />
+            </a>
+            <span>(a)</span>
+        </div>
+        <div>
+            <a href="slip_example_t1_preview.png" target="_blank" rel="noopener">
+                <img src="slip_example_t1_preview.png" alt="t1: the same surface with no clearly visible band" />
+            </a>
+            <span>(b)</span>
+        </div>
+        <div>
+            <a href="slip_example_t2_preview.png" target="_blank" rel="noopener">
+                <img src="slip_example_t2_preview.png" alt="t2: the same surface with a horizontal band near row 700" />
+            </a>
+            <span>(c)</span>
+        </div>
+    </div>
+    <figcaption><strong>Figure 11.5-1:</strong> The slip example sequence, the images <a href="#data-download">downloaded above</a>. Click any panel for the full-size version. (a) t0. (b) t1. (c) t2, with a horizontal band near row 700.</figcaption>
+</figure>
+<h2 id="conventional-dic"><a class="header" href="#conventional-dic">Conventional DIC</a></h2>
+<p>We track t0 to t1 with <code>locate_warp</code> at the three kernel widths of
+Bourdin et al. (2018), Fig. 4: 15, 31, and 45 px. A
+<code>kernel_margin_width</code> of <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> gives a kernel <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> px wide. The three
+kernels use margins of 7, 15, and 22 px.</p>
+<h3 id="search-margin"><a class="header" href="#search-margin">Search Margin</a></h3>
+<p>We first measure how far t1 moves relative to t0. A coarse grid of 56
+points (<code>count_x=8</code>, <code>count_y=7</code>) tracks 200 px kernels with
+<code>grid.locate</code>:</p>
+<pre><code class="language-python">"""Measure how far t1 moves from t0 before choosing a search margin.
+Tracks a coarse 8x7 grid of 200 px kernels, 200 px apart, with
+`grid.locate`. A kernel that large holds hundreds of speckles, so its
+whole-pixel match is reliable even with a wide search. Prints the range
+of u and v.
+"""
+
+import numpy as np
+
+from dictk.grid import generate, locate
+from dictk.image import PixelCoordinate, read
+
+reference_image = read(path="slip_example_t0.tiff")
+current_image = read(path="slip_example_t1.tiff")
+
+points = generate(
+    origin=PixelCoordinate(x=150, y=150),
+    count_x=8,
+    count_y=7,
+    spacing_x=200,
+    spacing_y=200,
+)
+found = locate(
+    reference_image=reference_image,
+    current_image=current_image,
+    reference_points=points,
+    kernel_margin_width=100,
+    kernel_margin_height=100,
+    search_margin_width=120,
+    search_margin_height=120,
+)
+u = np.array([f.x - p.x for f, p in zip(found, points)])
+v = np.array([f.y - p.y for f, p in zip(found, points)])
+
+print("| Points | u, min to max | v, min to max | Largest \\|u\\| or \\|v\\| |")
+print("|---|---|---|---|")
+print(
+    f"| {len(points)} | {u.min()} to {u.max()} px | {v.min()} to {v.max()} px "
+    f"| {max(np.abs(u).max(), np.abs(v).max())} px |"
+)
+</code></pre>
+<div class="table-wrapper"><table><thead><tr><th>Points</th><th>u, min to max</th><th>v, min to max</th><th>Largest |u| or |v|</th></tr></thead><tbody>
+<tr><td>56</td><td>-4 to 8 px</td><td>-4 to 8 px</td><td>8 px</td></tr>
+</tbody></table>
+</div>
+<p>A kernel of 200 px holds hundreds of speckles, so its whole-pixel match
+is reliable. No point moves more than 8 px in u or v. A search margin
+of <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> finds a point that moves up to <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">s</span></span></span></span> px in any direction. The
+search margin must also exceed the kernel margin, and the largest
+kernel margin is 22 px. We use one search margin, 40 px, for all three
+kernels. It reaches five times the largest measured motion.</p>
+<h3 id="grid-spacing"><a class="header" href="#grid-spacing">Grid Spacing</a></h3>
+<p>We space the grid points 10 px apart. That spacing is smaller than the
+smallest kernel, 15 px, so neighboring kernels overlap at every kernel
+size. Run time sets the lower limit. The second table under
+<a href="#results">Results</a> gives each kernel's wall time at 10 px. Bourdin et
+al. use a 2 px step, which would track 25 times as many points and take
+about 25 times as long.</p>
+<h3 id="points-tracked"><a class="header" href="#points-tracked">Points Tracked</a></h3>
+<p>The first grid point sits 50 px from the image's top and left edges.
+That offset is the search margin plus one spacing, so every search area
+stays inside the image. The same offset holds at the right and bottom
+edges. The image is 1704 px wide and 1500 px tall. The grid counts are</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:5.4001em;vertical-align:-2.45em;"></span><span class="mord"><span class="mtable"><span class="col-align-r"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.95em;"><span style="top:-4.95em;"><span class="pstrut" style="height:3.45em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">x</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.45em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">y</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.45em;"><span></span></span></span></span></span><span class="col-align-l"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:2.95em;"><span style="top:-4.95em;"><span class="pstrut" style="height:3.45em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">⌊</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">10</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1704</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">50</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">⌋</span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">161</span><span class="mpunct">,</span></span></span><span style="top:-2.25em;"><span class="pstrut" style="height:3.45em;"></span><span class="mord"><span class="mord"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">⌊</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">10</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1500</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">50</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">⌋</span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord">141</span><span class="mpunct">,</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:2.45em;"><span></span></span></span></span></span></span></span></span></span></span></span></p>
+<p>so the grid holds <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">161</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">141</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">22701</span></span></span></span> points.</p>
+<h3 id="results"><a class="header" href="#results">Results</a></h3>
+<p>The first table lists the machine that ran the tracking. Each kernel
+spreads its points over one worker thread per logical CPU core.</p>
+<p>The second table counts each kernel's fits. <code>locate_warp</code> returns each
+fit's ZNSSD with its position, and a failed fit scores <code>inf</code>. We accept
+a fit when its ZNSSD is at most 0.3, the gate of <a href="../prediction_improvement/seed_propagation.html">Seed
+Propagation</a>, and reject the rest.</p>
+<p>The third table checks the gate. No ground truth exists for t0 to t1.
+The 45 px kernel's accepted field stands in for it, since that kernel
+rejects only 141 of its 22701 points. For each smaller kernel, we
+compare the points that both kernels accept. We count the accepted
+points more than 1 px from the 45 px field, and the rejected points
+within 1 px of it. A gate that works makes both counts 0:</p>
+<div class="table-wrapper"><table><thead><tr><th>Host</th><th></th></tr></thead><tbody>
+<tr><td>Operating system</td><td>Linux 7.0.0-1024-azure</td></tr>
+<tr><td>Architecture</td><td>x86_64</td></tr>
+<tr><td>CPU</td><td>AMD EPYC 9V45 96-Core Processor</td></tr>
+<tr><td>Logical CPU cores</td><td>4</td></tr>
+<tr><td>Memory</td><td>15.6 GiB</td></tr>
+<tr><td>Python</td><td>3.11.18</td></tr>
+<tr><td>NumPy</td><td>2.4.6</td></tr>
+<tr><td>Worker threads per kernel</td><td>4</td></tr>
+</tbody></table>
+</div><div class="table-wrapper"><table><thead><tr><th>Kernel width</th><th><code>kernel_margin_width</code></th><th>Points tracked</th><th>Failed fits</th><th>ZNSSD above 0.3</th><th>Accepted</th><th>Median ZNSSD</th><th>Wall time</th></tr></thead><tbody>
+<tr><td>15 px</td><td>7</td><td>22701</td><td>298</td><td>21597</td><td>806</td><td>1.276</td><td>56 s</td></tr>
+<tr><td>31 px</td><td>15</td><td>22701</td><td>0</td><td>5244</td><td>17457</td><td>0.103</td><td>60 s</td></tr>
+<tr><td>45 px</td><td>22</td><td>22701</td><td>0</td><td>141</td><td>22560</td><td>0.101</td><td>40 s</td></tr>
+</tbody></table>
+</div><div class="table-wrapper"><table><thead><tr><th>Kernel width</th><th>Accepted, more than 1 px from the 45 px field</th><th>Rejected, within 1 px of the 45 px field</th><th>Median distance, accepted</th></tr></thead><tbody>
+<tr><td>15 px</td><td>535 of 802</td><td>1 of 21465</td><td>34.351 px</td></tr>
+<tr><td>31 px</td><td>0 of 17441</td><td>0 of 5119</td><td>0.062 px</td></tr>
+</tbody></table>
+</div>
+<p>The gate works at 31 px. All 17442 compared points it accepts lie
+within 1 px of the 45 px field, at a median distance of 0.062 px. None
+of the 5118 points it rejects lies within 1 px.</p>
+<p>The gate fails at 15 px. It accepts 805 fits. Of the 801 that the 45 px
+kernel also accepts, 534 lie more than 1 px from the 45 px field. The
+median distance over all 801 is 34 px. A 15 px kernel holds too few speckles to
+match one position in the search area, so a wrong match can still
+score below 0.3. The median ZNSSD of 1.276 shows that most 15 px fits
+are wrong. The speckle pattern and the image resolution set the
+smallest kernel whose ZNSSD we can trust.</p>
+<p><a href="#fig-slip-example-conventional">Figure 11.5-2</a> maps each kernel's ZNSSD and
+its accepted displacements. In the 45 px ZNSSD map, the diagonal steps
+in u and v appear as lines of raised ZNSSD, all below the 0.3 gate. All
+three kernels reject points in a vertical strip near x = 1200. These
+images do not show its cause.</p>
+<figure id="fig-slip-example-conventional">
+    <a href="slip_example_conventional.png" target="_blank" rel="noopener">
+        <img src="slip_example_conventional.png" alt="nine panels in three rows and three columns, one row per kernel width, with ZNSSD on the left, u in the middle, and v on the right; top row, 15 px kernel, the ZNSSD map mostly yellow above 1, and the u and v maps almost entirely black with scattered colored squares; middle row, 31 px kernel, the ZNSSD map dark purple below 0.3 with yellow clusters along the top and a dense yellow vertical strip near x = 1200, and the u and v maps a smooth gradient from blue at lower left to red at upper right, with black holes matching the yellow clusters; bottom row, 45 px kernel, the ZNSSD map dark purple crossed by faint lighter diagonal lines from lower left to upper right and a sparse vertical strip of yellow squares near x = 1200, and the u and v maps the same gradient nearly free of black holes, crossed by sharp diagonal steps from lower left to upper right" />
+    </a>
+    <figcaption><strong>Figure 11.5-2:</strong> Conventional DIC from t0 to t1, gated by ZNSSD. Click for the full-size version. Rows: 15, 31, and 45 px kernels. Left: each point's ZNSSD, clipped at 1. Red marks a failed fit. Middle: u. Right: v. Both show accepted points only, ZNSSD ≤ 0.3, and black marks every other point. Each displacement column shares one color range, from the 45 px kernel's accepted field.</figcaption>
+</figure>
+<h3 id="slip_example_conventionalpy"><a class="header" href="#slip_example_conventionalpy"><code>slip_example_conventional.py</code></a></h3>
+<pre><code class="language-python">"""Track a full grid from t0 to t1 with conventional DIC, `locate_warp`,
+at three kernel sizes: 15, 31, and 45 px. Gates each fit by its ZNSSD
+and checks the accepted points of the two smaller kernels against the
+45 px kernel's accepted field. Prints the host that ran the tracking, a
+table of fits per kernel, and the agreement check. Saves a map with one
+row per kernel: ZNSSD, then u and v at accepted points only.
+"""
+
+import os
+import platform
+import subprocess
+import sys
+import time
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+from dictk.grid import generate, locate_warp
+from dictk.image import PixelCoordinate, read
+
+plt.rcParams.update({"font.family": "serif", "mathtext.fontset": "cm"})
+
+SPACING = 10
+# slip_example_motion.py measures at most 8 px of motion from t0 to t1.
+# A 40 px search margin covers it and exceeds the largest kernel
+# margin, 22 px.
+SEARCH_MARGIN = 40
+KERNEL_MARGINS = [7, 15, 22]
+# Seed Propagation's ZNSSD gate.
+GATE = 0.3
+# An accepted point disagrees with the 45 px field past this distance.
+AGREEMENT = 1.0
+
+reference_image = read(path="slip_example_t0.tiff")
+current_image = read(path="slip_example_t1.tiff")
+height, width = reference_image.shape
+
+origin = SEARCH_MARGIN + SPACING
+count_x = (width - 2 * origin) // SPACING + 1
+count_y = (height - 2 * origin) // SPACING + 1
+points = generate(
+    origin=PixelCoordinate(x=origin, y=origin),
+    count_x=count_x,
+    count_y=count_y,
+    spacing_x=SPACING,
+    spacing_y=SPACING,
+)
+x = np.array([p.x for p in points], dtype=np.float64)
+y = np.array([p.y for p in points], dtype=np.float64)
+
+
+def cpu_model():
+    """The CPU's marketing name, or its vendor if the OS reports no
+    model name."""
+    if sys.platform == "darwin":
+        command = ["sysctl", "-n", "machdep.cpu.brand_string"]
+        return subprocess.run(command, capture_output=True, text=True).stdout.strip()
+    info = dict(
+        line.split(":", 1)
+        for line in subprocess.run(
+            ["lscpu"], capture_output=True, text=True
+        ).stdout.splitlines()
+        if ":" in line
+    )
+    model = info.get("Model name", "").strip()
+    if model and model != "-":
+        return model
+    return f"{info.get('Vendor ID', 'unknown').strip()}, model not reported"
+
+
+memory = os.sysconf("SC_PAGE_SIZE") * os.sysconf("SC_PHYS_PAGES") / 2**30
+print("| Host | |")
+print("|---|---|")
+print(f"| Operating system | {platform.system()} {platform.release()} |")
+print(f"| Architecture | {platform.machine()} |")
+print(f"| CPU | {cpu_model()} |")
+print(f"| Logical CPU cores | {os.cpu_count()} |")
+print(f"| Memory | {memory:.1f} GiB |")
+print(f"| Python | {platform.python_version()} |")
+print(f"| NumPy | {np.__version__} |")
+print(f"| Worker threads per kernel | {os.cpu_count()} |")
+print()
+
+results = {}
+print(
+    "| Kernel width | `kernel_margin_width` | Points tracked | Failed fits "
+    "| ZNSSD above 0.3 | Accepted | Median ZNSSD | Wall time |"
+)
+print("|---|---|---|---|---|---|---|---|")
+for kernel_margin in KERNEL_MARGINS:
+    start = time.perf_counter()
+    found, znssds = locate_warp(
+        reference_image=reference_image,
+        current_image=current_image,
+        reference_points=points,
+        kernel_margin_width=kernel_margin,
+        kernel_margin_height=kernel_margin,
+        search_margin_width=SEARCH_MARGIN,
+        search_margin_height=SEARCH_MARGIN,
+        max_workers=os.cpu_count(),
+    )
+    seconds = time.perf_counter() - start
+    found = np.array([(f.x, f.y) for f in found])
+    failed = np.isinf(znssds)
+    accepted = znssds &lt;= GATE
+    results[kernel_margin] = (found, znssds, accepted)
+    print(
+        f"| {2 * kernel_margin + 1} px | {kernel_margin} | {len(points)} "
+        f"| {failed.sum()} | {(~failed &amp; ~accepted).sum()} | {accepted.sum()} "
+        f"| {np.median(znssds[~failed]):.3f} | {seconds:.0f} s |"
+    )
+
+# The 45 px kernel's accepted field is the comparison, not ground truth.
+reference_found, _, reference_accepted = results[KERNEL_MARGINS[-1]]
+print()
+print(
+    "| Kernel width | Accepted, more than 1 px from the 45 px field "
+    "| Rejected, within 1 px of the 45 px field | Median distance, accepted |"
+)
+print("|---|---|---|---|")
+for kernel_margin in KERNEL_MARGINS[:-1]:
+    found, znssds, accepted = results[kernel_margin]
+    both = reference_accepted &amp; np.isfinite(znssds)
+    distance = np.hypot(*(found - reference_found).T)
+    kept = both &amp; accepted
+    dropped = both &amp; ~accepted
+    print(
+        f"| {2 * kernel_margin + 1} px | {(distance[kept] &gt; AGREEMENT).sum()} "
+        f"of {kept.sum()} | {(distance[dropped] &lt;= AGREEMENT).sum()} of "
+        f"{dropped.sum()} | {np.median(distance[kept]):.3f} px |"
+    )
+
+
+def grid(values):
+    """`values`, one per point, as a `count_y` by `count_x` image."""
+    return values.reshape(count_y, count_x)
+
+
+# One color range per displacement column, shared by all three kernels,
+# from the 45 px kernel's accepted field.
+reference_displacements = [
+    reference_found[reference_accepted, column] - xy[reference_accepted]
+    for column, xy in ((0, x), (1, y))
+]
+limits = [(values.min(), values.max()) for values in reference_displacements]
+extent = [
+    origin - SPACING / 2,
+    origin + (count_x - 0.5) * SPACING,
+    origin + (count_y - 0.5) * SPACING,
+    origin - SPACING / 2,
+]
+znssd_colormap = plt.get_cmap("viridis").copy()
+znssd_colormap.set_bad("tab:red")
+displacement_colormap = plt.get_cmap("coolwarm").copy()
+displacement_colormap.set_bad("black")
+
+fig, axes = plt.subplots(
+    len(KERNEL_MARGINS), 3, figsize=(15.0, 13.0), constrained_layout=True
+)
+for row, kernel_margin in zip(axes, KERNEL_MARGINS):
+    found, znssds, accepted = results[kernel_margin]
+    kernel = f"{2 * kernel_margin + 1} px kernel"
+    shown = row[0].imshow(
+        grid(np.where(np.isinf(znssds), np.nan, np.minimum(znssds, 1.0))),
+        extent=extent,
+        cmap=znssd_colormap,
+        vmin=0.0,
+        vmax=1.0,
+        interpolation="nearest",
+    )
+    fig.colorbar(shown, ax=row[0], label="ZNSSD (clipped at 1)")
+    row[0].set_title(f"ZNSSD, {kernel} (red: failed)")
+    for column, (axis, name, xy) in enumerate(zip(row[1:], ("u", "v"), (x, y))):
+        values = np.where(accepted, found[:, column] - xy, np.nan)
+        shown = axis.imshow(
+            grid(values),
+            extent=extent,
+            cmap=displacement_colormap,
+            vmin=limits[column][0],
+            vmax=limits[column][1],
+            interpolation="nearest",
+        )
+        fig.colorbar(shown, ax=axis, label=f"{name} (pixels)")
+        axis.set_title(f"{name}, {kernel}, ZNSSD ≤ {GATE}")
+    for axis in row:
+        axis.set_xlabel("x (pixels)")
+        axis.set_ylabel("y (pixels)")
+        axis.set_xlim(0, width)
+        axis.set_ylim(height, 0)
+fig.savefig("slip_example_conventional.png", dpi=300)
+</code></pre>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../discontinuity/discontinuity_localization.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../parallelization/parallelization.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../discontinuity/discontinuity_localization.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../parallelization/parallelization.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../elasticlunr.min.js"></script>
+        <script src="../mark.min.js"></script>
+        <script src="../searcher.js"></script>
+
+        <script src="../clipboard.min.js"></script>
+        <script src="../highlight.js"></script>
+        <script src="../book.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

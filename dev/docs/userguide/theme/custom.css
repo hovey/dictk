@@ -83,3 +83,26 @@ table.progression td.unreachable {
 table.progression th.unreachable {
     background-color: color-mix(in srgb, var(--table-header-bg), #e08a2e 45%);
 }
+
+/* Two tables printed back to back render as adjacent table wrappers
+ * with no margin between them, so they read as one table. This rule
+ * separates them.
+ */
+.table-wrapper + .table-wrapper {
+    margin-top: 2em;
+}
+
+/* A numbered table's caption sits above its table, in the same type as
+ * a figure caption. The top margin separates it from whatever precedes
+ * it, including another table.
+ */
+main .table-caption {
+    font-size: 0.9em;
+    text-align: left;
+    margin-top: 2em;
+    margin-bottom: 0.5em;
+}
+
+main .table-caption p {
+    margin: 0;
+}

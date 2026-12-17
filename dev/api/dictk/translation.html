@@ -133,7 +133,7 @@
 </span><span id="L-50"><a href="#L-50"><span class="linenos"> 50</span></a><span class="sd">    still be found correctly -- the recoverable range is symmetric,</span>
 </span><span id="L-51"><a href="#L-51"><span class="linenos"> 51</span></a><span class="sd">    bounded only by the search margins themselves, not by</span>
 </span><span id="L-52"><a href="#L-52"><span class="linenos"> 52</span></a><span class="sd">    `kernel_margin_width`/`kernel_margin_height`. See [Recoverable</span>
-</span><span id="L-53"><a href="#L-53"><span class="linenos"> 53</span></a><span class="sd">    Displacement Range](../getting_started/recoverable_displacement_range.html)</span>
+</span><span id="L-53"><a href="#L-53"><span class="linenos"> 53</span></a><span class="sd">    Displacement Range](../../getting_started/recoverable_displacement_range.html)</span>
 </span><span id="L-54"><a href="#L-54"><span class="linenos"> 54</span></a><span class="sd">    for why that&#39;s worth stating explicitly: an earlier version of this</span>
 </span><span id="L-55"><a href="#L-55"><span class="linenos"> 55</span></a><span class="sd">    function had a real, silent bug here -- it recovered a displacement</span>
 </span><span id="L-56"><a href="#L-56"><span class="linenos"> 56</span></a><span class="sd">    in the negative direction up to the full search margin, but capped</span>
@@ -234,7 +234,7 @@
 </span><span id="L-151"><a href="#L-151"><span class="linenos">151</span></a>    <span class="c1"># search_margin is set. Centering kernel&#39;s content in the padded array</span>
 </span><span id="L-152"><a href="#L-152"><span class="linenos">152</span></a>    <span class="c1"># instead makes the safe range symmetric in both directions -- see</span>
 </span><span id="L-153"><a href="#L-153"><span class="linenos">153</span></a>    <span class="c1"># [Recoverable Displacement</span>
-</span><span id="L-154"><a href="#L-154"><span class="linenos">154</span></a>    <span class="c1"># Range](../getting_started/recoverable_displacement_range.html) for the</span>
+</span><span id="L-154"><a href="#L-154"><span class="linenos">154</span></a>    <span class="c1"># Range](../../getting_started/recoverable_displacement_range.html) for the</span>
 </span><span id="L-155"><a href="#L-155"><span class="linenos">155</span></a>    <span class="c1"># derivation and how this was found.</span>
 </span><span id="L-156"><a href="#L-156"><span class="linenos">156</span></a>    <span class="n">kernel</span><span class="p">,</span> <span class="n">search</span> <span class="o">=</span> <span class="n">_window</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="n">kernel</span><span class="p">,</span> <span class="n">search</span><span class="o">=</span><span class="n">search</span><span class="p">,</span> <span class="n">windowing</span><span class="o">=</span><span class="n">windowing</span><span class="p">)</span>
 </span><span id="L-157"><a href="#L-157"><span class="linenos">157</span></a>    <span class="n">kernel_padded</span><span class="p">,</span> <span class="n">pad_before_height</span><span class="p">,</span> <span class="n">pad_before_width</span> <span class="o">=</span> <span class="n">_kernel_pad</span><span class="p">(</span>
@@ -312,7 +312,7 @@
 </span><span id="L-229"><a href="#L-229"><span class="linenos">229</span></a><span class="sd">    displacement genuinely isn&#39;t an integer (a stretch&#39;s own resampling</span>
 </span><span id="L-230"><a href="#L-230"><span class="linenos">230</span></a><span class="sd">    can easily make this true even for an otherwise-integer-pixel</span>
 </span><span id="L-231"><a href="#L-231"><span class="linenos">231</span></a><span class="sd">    target -- see [Subpixel</span>
-</span><span id="L-232"><a href="#L-232"><span class="linenos">232</span></a><span class="sd">    Accuracy](../getting_started/subpixel_accuracy.html)), no amount of</span>
+</span><span id="L-232"><a href="#L-232"><span class="linenos">232</span></a><span class="sd">    Accuracy](../../prediction_improvement/subpixel_accuracy.html)), no amount of</span>
 </span><span id="L-233"><a href="#L-233"><span class="linenos">233</span></a><span class="sd">    refinement makes `locate`&#39;s truncated answer correct, because</span>
 </span><span id="L-234"><a href="#L-234"><span class="linenos">234</span></a><span class="sd">    `locate`&#39;s question (&quot;which integer pixel?&quot;) isn&#39;t the right one to</span>
 </span><span id="L-235"><a href="#L-235"><span class="linenos">235</span></a><span class="sd">    ask anymore. What subpixel refinement *does* reliably improve is how</span>
@@ -344,7 +344,7 @@
 </span><span id="L-261"><a href="#L-261"><span class="linenos">261</span></a><span class="sd">            `upsample_factor` -- images are registered to within</span>
 </span><span id="L-262"><a href="#L-262"><span class="linenos">262</span></a><span class="sd">            `1 / upsample_factor` of a pixel. Default `100`, matching</span>
 </span><span id="L-263"><a href="#L-263"><span class="linenos">263</span></a><span class="sd">            the point past which [Subpixel</span>
-</span><span id="L-264"><a href="#L-264"><span class="linenos">264</span></a><span class="sd">            Accuracy](../getting_started/subpixel_accuracy.html) found</span>
+</span><span id="L-264"><a href="#L-264"><span class="linenos">264</span></a><span class="sd">            Accuracy](../../prediction_improvement/subpixel_accuracy.html) found</span>
 </span><span id="L-265"><a href="#L-265"><span class="linenos">265</span></a><span class="sd">            diminishing returns (`10` was already close to `100`&#39;s own</span>
 </span><span id="L-266"><a href="#L-266"><span class="linenos">266</span></a><span class="sd">            accuracy in that measurement). Must be &gt;= 1.</span>
 </span><span id="L-267"><a href="#L-267"><span class="linenos">267</span></a>
@@ -476,7 +476,7 @@
 </span><span id="locate-51"><a href="#locate-51"><span class="linenos"> 51</span></a><span class="sd">    still be found correctly -- the recoverable range is symmetric,</span>
 </span><span id="locate-52"><a href="#locate-52"><span class="linenos"> 52</span></a><span class="sd">    bounded only by the search margins themselves, not by</span>
 </span><span id="locate-53"><a href="#locate-53"><span class="linenos"> 53</span></a><span class="sd">    `kernel_margin_width`/`kernel_margin_height`. See [Recoverable</span>
-</span><span id="locate-54"><a href="#locate-54"><span class="linenos"> 54</span></a><span class="sd">    Displacement Range](../getting_started/recoverable_displacement_range.html)</span>
+</span><span id="locate-54"><a href="#locate-54"><span class="linenos"> 54</span></a><span class="sd">    Displacement Range](../../getting_started/recoverable_displacement_range.html)</span>
 </span><span id="locate-55"><a href="#locate-55"><span class="linenos"> 55</span></a><span class="sd">    for why that&#39;s worth stating explicitly: an earlier version of this</span>
 </span><span id="locate-56"><a href="#locate-56"><span class="linenos"> 56</span></a><span class="sd">    function had a real, silent bug here -- it recovered a displacement</span>
 </span><span id="locate-57"><a href="#locate-57"><span class="linenos"> 57</span></a><span class="sd">    in the negative direction up to the full search margin, but capped</span>
@@ -577,7 +577,7 @@
 </span><span id="locate-152"><a href="#locate-152"><span class="linenos">152</span></a>    <span class="c1"># search_margin is set. Centering kernel&#39;s content in the padded array</span>
 </span><span id="locate-153"><a href="#locate-153"><span class="linenos">153</span></a>    <span class="c1"># instead makes the safe range symmetric in both directions -- see</span>
 </span><span id="locate-154"><a href="#locate-154"><span class="linenos">154</span></a>    <span class="c1"># [Recoverable Displacement</span>
-</span><span id="locate-155"><a href="#locate-155"><span class="linenos">155</span></a>    <span class="c1"># Range](../getting_started/recoverable_displacement_range.html) for the</span>
+</span><span id="locate-155"><a href="#locate-155"><span class="linenos">155</span></a>    <span class="c1"># Range](../../getting_started/recoverable_displacement_range.html) for the</span>
 </span><span id="locate-156"><a href="#locate-156"><span class="linenos">156</span></a>    <span class="c1"># derivation and how this was found.</span>
 </span><span id="locate-157"><a href="#locate-157"><span class="linenos">157</span></a>    <span class="n">kernel</span><span class="p">,</span> <span class="n">search</span> <span class="o">=</span> <span class="n">_window</span><span class="p">(</span><span class="n">kernel</span><span class="o">=</span><span class="n">kernel</span><span class="p">,</span> <span class="n">search</span><span class="o">=</span><span class="n">search</span><span class="p">,</span> <span class="n">windowing</span><span class="o">=</span><span class="n">windowing</span><span class="p">)</span>
 </span><span id="locate-158"><a href="#locate-158"><span class="linenos">158</span></a>    <span class="n">kernel_padded</span><span class="p">,</span> <span class="n">pad_before_height</span><span class="p">,</span> <span class="n">pad_before_width</span> <span class="o">=</span> <span class="n">_kernel_pad</span><span class="p">(</span>
@@ -656,7 +656,7 @@ out of scope for now.</p>
 <code>search_margin_height</code> of <code>search_center</code> in every direction and
 still be found correctly -- the recoverable range is symmetric,
 bounded only by the search margins themselves, not by
-<code>kernel_margin_width</code>/<code>kernel_margin_height</code>. See <a href="../getting_started/recoverable_displacement_range.html">Recoverable
+<code>kernel_margin_width</code>/<code>kernel_margin_height</code>. See <a href="../../getting_started/recoverable_displacement_range.html">Recoverable
 Displacement Range</a>
 for why that's worth stating explicitly: an earlier version of this
 function had a real, silent bug here -- it recovered a displacement
@@ -752,7 +752,7 @@ counterpart.</li>
 </span><span id="locate_subpixel-230"><a href="#locate_subpixel-230"><span class="linenos">230</span></a><span class="sd">    displacement genuinely isn&#39;t an integer (a stretch&#39;s own resampling</span>
 </span><span id="locate_subpixel-231"><a href="#locate_subpixel-231"><span class="linenos">231</span></a><span class="sd">    can easily make this true even for an otherwise-integer-pixel</span>
 </span><span id="locate_subpixel-232"><a href="#locate_subpixel-232"><span class="linenos">232</span></a><span class="sd">    target -- see [Subpixel</span>
-</span><span id="locate_subpixel-233"><a href="#locate_subpixel-233"><span class="linenos">233</span></a><span class="sd">    Accuracy](../getting_started/subpixel_accuracy.html)), no amount of</span>
+</span><span id="locate_subpixel-233"><a href="#locate_subpixel-233"><span class="linenos">233</span></a><span class="sd">    Accuracy](../../prediction_improvement/subpixel_accuracy.html)), no amount of</span>
 </span><span id="locate_subpixel-234"><a href="#locate_subpixel-234"><span class="linenos">234</span></a><span class="sd">    refinement makes `locate`&#39;s truncated answer correct, because</span>
 </span><span id="locate_subpixel-235"><a href="#locate_subpixel-235"><span class="linenos">235</span></a><span class="sd">    `locate`&#39;s question (&quot;which integer pixel?&quot;) isn&#39;t the right one to</span>
 </span><span id="locate_subpixel-236"><a href="#locate_subpixel-236"><span class="linenos">236</span></a><span class="sd">    ask anymore. What subpixel refinement *does* reliably improve is how</span>
@@ -784,7 +784,7 @@ counterpart.</li>
 </span><span id="locate_subpixel-262"><a href="#locate_subpixel-262"><span class="linenos">262</span></a><span class="sd">            `upsample_factor` -- images are registered to within</span>
 </span><span id="locate_subpixel-263"><a href="#locate_subpixel-263"><span class="linenos">263</span></a><span class="sd">            `1 / upsample_factor` of a pixel. Default `100`, matching</span>
 </span><span id="locate_subpixel-264"><a href="#locate_subpixel-264"><span class="linenos">264</span></a><span class="sd">            the point past which [Subpixel</span>
-</span><span id="locate_subpixel-265"><a href="#locate_subpixel-265"><span class="linenos">265</span></a><span class="sd">            Accuracy](../getting_started/subpixel_accuracy.html) found</span>
+</span><span id="locate_subpixel-265"><a href="#locate_subpixel-265"><span class="linenos">265</span></a><span class="sd">            Accuracy](../../prediction_improvement/subpixel_accuracy.html) found</span>
 </span><span id="locate_subpixel-266"><a href="#locate_subpixel-266"><span class="linenos">266</span></a><span class="sd">            diminishing returns (`10` was already close to `100`&#39;s own</span>
 </span><span id="locate_subpixel-267"><a href="#locate_subpixel-267"><span class="linenos">267</span></a><span class="sd">            accuracy in that measurement). Must be &gt;= 1.</span>
 </span><span id="locate_subpixel-268"><a href="#locate_subpixel-268"><span class="linenos">268</span></a>
@@ -877,7 +877,7 @@ fractional shift from <code>phase_cross_correlation</code> itself
 matching in the way it might sound like it should: if the true
 displacement genuinely isn't an integer (a stretch's own resampling
 can easily make this true even for an otherwise-integer-pixel
-target -- see <a href="../getting_started/subpixel_accuracy.html">Subpixel
+target -- see <a href="../../prediction_improvement/subpixel_accuracy.html">Subpixel
 Accuracy</a>), no amount of
 refinement makes <code><a href="#locate">locate</a></code>'s truncated answer correct, because
 <code><a href="#locate">locate</a></code>'s question ("which integer pixel?") isn't the right one to
@@ -911,7 +911,7 @@ same as <code><a href="#locate">locate</a></code>'s own <code>windowing</code> p
 <code>skimage.registration.phase_cross_correlation</code>'s own
 <code>upsample_factor</code> -- images are registered to within
 <code>1 / upsample_factor</code> of a pixel. Default <code>100</code>, matching
-the point past which <a href="../getting_started/subpixel_accuracy.html">Subpixel
+the point past which <a href="../../prediction_improvement/subpixel_accuracy.html">Subpixel
 Accuracy</a> found
 diminishing returns (<code>10</code> was already close to <code>100</code>'s own
 accuracy in that measurement). Must be &gt;= 1.</li>

@@ -151,6 +151,9 @@
             <li>
                     <a class="function" href="#element_strain_plot">element_strain_plot</a>
             </li>
+            <li>
+                    <a class="function" href="#kernel_size_error_plot">kernel_size_error_plot</a>
+            </li>
     </ul>
 
 
@@ -1263,7 +1266,7 @@
 </span><span id="L-1087"><a href="#L-1087"><span class="linenos">1087</span></a><span class="sd">    Reproduces a reference composite-figure layout used in prior DIC</span>
 </span><span id="L-1088"><a href="#L-1088"><span class="linenos">1088</span></a><span class="sd">    tooling -- Fixed Image, Moving Image, the correlation surface, and a</span>
 </span><span id="L-1089"><a href="#L-1089"><span class="linenos">1089</span></a><span class="sd">    zoomed Solution Vicinity -- using dictk&#39;s own spatial-domain</span>
-</span><span id="L-1090"><a href="#L-1090"><span class="linenos">1090</span></a><span class="sd">    correlation surfaces ([`dictk.correlation`](../correlation.html)&#39;s</span>
+</span><span id="L-1090"><a href="#L-1090"><span class="linenos">1090</span></a><span class="sd">    correlation surfaces ([`dictk.correlation`](./correlation.html)&#39;s</span>
 </span><span id="L-1091"><a href="#L-1091"><span class="linenos">1091</span></a><span class="sd">    `cc`/`ncc`/`zcc`/`zncc`) rather than a zero-padded whole-image FFT</span>
 </span><span id="L-1092"><a href="#L-1092"><span class="linenos">1092</span></a><span class="sd">    approach. See</span>
 </span><span id="L-1093"><a href="#L-1093"><span class="linenos">1093</span></a><span class="sd">    [`phase_correlation_quadrant_plot`](#phase_correlation_quadrant_plot)</span>
@@ -1280,7 +1283,7 @@
 </span><span id="L-1104"><a href="#L-1104"><span class="linenos">1104</span></a><span class="sd">    dashed guide lines through that box&#39;s origin (and matching red/green</span>
 </span><span id="L-1105"><a href="#L-1105"><span class="linenos">1105</span></a><span class="sd">    tick labels at that position). Top-right panel: `kernel` zero-padded</span>
 </span><span id="L-1106"><a href="#L-1106"><span class="linenos">1106</span></a><span class="sd">    (bottom and right) up to `search`&#39;s own shape -- the same padding</span>
-</span><span id="L-1107"><a href="#L-1107"><span class="linenos">1107</span></a><span class="sd">    [`dictk.translation.locate`](../translation.html#locate) does</span>
+</span><span id="L-1107"><a href="#L-1107"><span class="linenos">1107</span></a><span class="sd">    [`dictk.translation.locate`](./translation.html#locate) does</span>
 </span><span id="L-1108"><a href="#L-1108"><span class="linenos">1108</span></a><span class="sd">    internally -- so its content occupies only the top-left corner of an</span>
 </span><span id="L-1109"><a href="#L-1109"><span class="linenos">1109</span></a><span class="sd">    otherwise-black canvas the size of `search`, labeled frame</span>
 </span><span id="L-1110"><a href="#L-1110"><span class="linenos">1110</span></a><span class="sd">    $\mathcal{K}$. Bottom-left: `correlation_surface` as a heatmap, peak</span>
@@ -1357,7 +1360,7 @@
 </span><span id="L-1181"><a href="#L-1181"><span class="linenos">1181</span></a><span class="sd">    (`cc`/`ncc`/`zcc`/`zncc`) a caller must choose between and compute</span>
 </span><span id="L-1182"><a href="#L-1182"><span class="linenos">1182</span></a><span class="sd">    themselves, but there is only one Fourier-domain flavor here, so this</span>
 </span><span id="L-1183"><a href="#L-1183"><span class="linenos">1183</span></a><span class="sd">    computes it internally via</span>
-</span><span id="L-1184"><a href="#L-1184"><span class="linenos">1184</span></a><span class="sd">    [`dictk.correlation.phase_correlation`](../correlation.html#phase_correlation)</span>
+</span><span id="L-1184"><a href="#L-1184"><span class="linenos">1184</span></a><span class="sd">    [`dictk.correlation.phase_correlation`](./correlation.html#phase_correlation)</span>
 </span><span id="L-1185"><a href="#L-1185"><span class="linenos">1185</span></a><span class="sd">    -- see that function&#39;s own docstring for the algorithm itself and why</span>
 </span><span id="L-1186"><a href="#L-1186"><span class="linenos">1186</span></a><span class="sd">    it lands in the same &quot;robust to both brightness and contrast&quot; tier as</span>
 </span><span id="L-1187"><a href="#L-1187"><span class="linenos">1187</span></a><span class="sd">    `zncc`, by a completely different mechanism.</span>
@@ -1367,7 +1370,7 @@
 </span><span id="L-1191"><a href="#L-1191"><span class="linenos">1191</span></a><span class="sd">    dashed guide lines through that box&#39;s origin (and matching red/green</span>
 </span><span id="L-1192"><a href="#L-1192"><span class="linenos">1192</span></a><span class="sd">    tick labels at that position). Top-right panel: `kernel` zero-padded</span>
 </span><span id="L-1193"><a href="#L-1193"><span class="linenos">1193</span></a><span class="sd">    (bottom and right) up to `search`&#39;s own shape -- the same padding</span>
-</span><span id="L-1194"><a href="#L-1194"><span class="linenos">1194</span></a><span class="sd">    [`dictk.translation.locate`](../translation.html#locate) does</span>
+</span><span id="L-1194"><a href="#L-1194"><span class="linenos">1194</span></a><span class="sd">    [`dictk.translation.locate`](./translation.html#locate) does</span>
 </span><span id="L-1195"><a href="#L-1195"><span class="linenos">1195</span></a><span class="sd">    internally -- so its content occupies only the top-left corner of an</span>
 </span><span id="L-1196"><a href="#L-1196"><span class="linenos">1196</span></a><span class="sd">    otherwise-black canvas the size of `search`, labeled frame</span>
 </span><span id="L-1197"><a href="#L-1197"><span class="linenos">1197</span></a><span class="sd">    $\mathcal{K}$. Bottom-left: the phase correlation surface as a</span>
@@ -1388,7 +1391,7 @@
 </span><span id="L-1212"><a href="#L-1212"><span class="linenos">1212</span></a><span class="sd">        search: The extracted search-area subimage (2D grayscale array);</span>
 </span><span id="L-1213"><a href="#L-1213"><span class="linenos">1213</span></a><span class="sd">            must be at least as large as `kernel` in both dimensions.</span>
 </span><span id="L-1214"><a href="#L-1214"><span class="linenos">1214</span></a><span class="sd">        windowing: If given, passed straight through to</span>
-</span><span id="L-1215"><a href="#L-1215"><span class="linenos">1215</span></a><span class="sd">            [`phase_correlation`](../correlation.html#phase_correlation) --</span>
+</span><span id="L-1215"><a href="#L-1215"><span class="linenos">1215</span></a><span class="sd">            [`phase_correlation`](./correlation.html#phase_correlation) --</span>
 </span><span id="L-1216"><a href="#L-1216"><span class="linenos">1216</span></a><span class="sd">            tapers `kernel`/`search` before computing the surface. The</span>
 </span><span id="L-1217"><a href="#L-1217"><span class="linenos">1217</span></a><span class="sd">            same tapered `kernel`/`search` are what the Fixed Image and</span>
 </span><span id="L-1218"><a href="#L-1218"><span class="linenos">1218</span></a><span class="sd">            Moving Image panels display too (windowed, *then* zero-padded</span>
@@ -1425,7 +1428,7 @@
 </span><span id="L-1249"><a href="#L-1249"><span class="linenos">1249</span></a><span class="sd">            existing yellow one. Only rendered (and only then does a</span>
 </span><span id="L-1250"><a href="#L-1250"><span class="linenos">1250</span></a><span class="sd">            legend appear at all) when `reported_position` is given.</span>
 </span><span id="L-1251"><a href="#L-1251"><span class="linenos">1251</span></a><span class="sd">        centered: Passed straight through to</span>
-</span><span id="L-1252"><a href="#L-1252"><span class="linenos">1252</span></a><span class="sd">            [`phase_correlation`](../correlation.html#phase_correlation)&#39;s</span>
+</span><span id="L-1252"><a href="#L-1252"><span class="linenos">1252</span></a><span class="sd">            [`phase_correlation`](./correlation.html#phase_correlation)&#39;s</span>
 </span><span id="L-1253"><a href="#L-1253"><span class="linenos">1253</span></a><span class="sd">            own `centered` parameter -- the same convention</span>
 </span><span id="L-1254"><a href="#L-1254"><span class="linenos">1254</span></a><span class="sd">            `dictk.translation.locate` uses internally. The Moving Image</span>
 </span><span id="L-1255"><a href="#L-1255"><span class="linenos">1255</span></a><span class="sd">            panel&#39;s padding, and the Fixed Image panel&#39;s box position,</span>
@@ -1477,7 +1480,7 @@
 </span><span id="L-1301"><a href="#L-1301"><span class="linenos">1301</span></a>
 </span><span id="L-1302"><a href="#L-1302"><span class="linenos">1302</span></a><span class="sd">    For each of `points`, draws an unfilled rectangle centered on it, sized</span>
 </span><span id="L-1303"><a href="#L-1303"><span class="linenos">1303</span></a><span class="sd">    `2 * margin_width` by `2 * margin_height` -- e.g. a kernel (the patch</span>
-</span><span id="L-1304"><a href="#L-1304"><span class="linenos">1304</span></a><span class="sd">    [`dictk.translation.locate`](../translation.html#locate) would extract</span>
+</span><span id="L-1304"><a href="#L-1304"><span class="linenos">1304</span></a><span class="sd">    [`dictk.translation.locate`](./translation.html#locate) would extract</span>
 </span><span id="L-1305"><a href="#L-1305"><span class="linenos">1305</span></a><span class="sd">    from the reference image) or a search area (its default search</span>
 </span><span id="L-1306"><a href="#L-1306"><span class="linenos">1306</span></a><span class="sd">    region), one call per box type. Agnostic to which: call it once with a</span>
 </span><span id="L-1307"><a href="#L-1307"><span class="linenos">1307</span></a><span class="sd">    kernel&#39;s margins and once with a search area&#39;s margins (on separate</span>
@@ -1633,7 +1636,7 @@
 </span><span id="L-1457"><a href="#L-1457"><span class="linenos">1457</span></a><span class="sd">    exact location (where the N/S or E/W ticks would cross, if extended</span>
 </span><span id="L-1458"><a href="#L-1458"><span class="linenos">1458</span></a><span class="sd">    across the open center) -- with its position in `points` (its</span>
 </span><span id="L-1459"><a href="#L-1459"><span class="linenos">1459</span></a><span class="sd">    row-major index, e.g. from</span>
-</span><span id="L-1460"><a href="#L-1460"><span class="linenos">1460</span></a><span class="sd">    [`dictk.grid.generate`](../grid.html#generate)) as a short zero-padded</span>
+</span><span id="L-1460"><a href="#L-1460"><span class="linenos">1460</span></a><span class="sd">    [`dictk.grid.generate`](./grid.html#generate)) as a short zero-padded</span>
 </span><span id="L-1461"><a href="#L-1461"><span class="linenos">1461</span></a><span class="sd">    label just up-right of the marker -- e.g. `points[0]` is labeled `&quot;00&quot;`,</span>
 </span><span id="L-1462"><a href="#L-1462"><span class="linenos">1462</span></a><span class="sd">    `points[19]` is labeled `&quot;19&quot;`, for a 20-point collection.</span>
 </span><span id="L-1463"><a href="#L-1463"><span class="linenos">1463</span></a>
@@ -1965,8 +1968,8 @@
 </span><span id="L-1789"><a href="#L-1789"><span class="linenos">1789</span></a><span class="sd">    Two rendering modes -- with or without a background image -- share</span>
 </span><span id="L-1790"><a href="#L-1790"><span class="linenos">1790</span></a><span class="sd">    the same node-number/Gauss-point-scatter/colorbar layout, built from</span>
 </span><span id="L-1791"><a href="#L-1791"><span class="linenos">1791</span></a><span class="sd">    dictk&#39;s own point/element representation</span>
-</span><span id="L-1792"><a href="#L-1792"><span class="linenos">1792</span></a><span class="sd">    ([`dictk.grid.elements`](../grid.html#elements),</span>
-</span><span id="L-1793"><a href="#L-1793"><span class="linenos">1793</span></a><span class="sd">    [`dictk.element.gauss_point_coordinates`](../element.html#gauss_point_coordinates)).</span>
+</span><span id="L-1792"><a href="#L-1792"><span class="linenos">1792</span></a><span class="sd">    ([`dictk.grid.elements`](./grid.html#elements),</span>
+</span><span id="L-1793"><a href="#L-1793"><span class="linenos">1793</span></a><span class="sd">    [`dictk.element.gauss_point_coordinates`](./element.html#gauss_point_coordinates)).</span>
 </span><span id="L-1794"><a href="#L-1794"><span class="linenos">1794</span></a><span class="sd">    Deliberately agnostic to which strain measure (or any other</span>
 </span><span id="L-1795"><a href="#L-1795"><span class="linenos">1795</span></a><span class="sd">    per-Gauss-point scalar) produced `values` -- it only draws what it&#39;s</span>
 </span><span id="L-1796"><a href="#L-1796"><span class="linenos">1796</span></a><span class="sd">    given, matching</span>
@@ -1994,10 +1997,10 @@
 </span><span id="L-1818"><a href="#L-1818"><span class="linenos">1818</span></a><span class="sd">            configuration `coordinates` uses (e.g. `found`, not the</span>
 </span><span id="L-1819"><a href="#L-1819"><span class="linenos">1819</span></a><span class="sd">            original reference `points`, to draw the deformed shape).</span>
 </span><span id="L-1820"><a href="#L-1820"><span class="linenos">1820</span></a><span class="sd">        elements: Q4 connectivity, e.g. from</span>
-</span><span id="L-1821"><a href="#L-1821"><span class="linenos">1821</span></a><span class="sd">            [`dictk.grid.elements`](../grid.html#elements) -- each</span>
+</span><span id="L-1821"><a href="#L-1821"><span class="linenos">1821</span></a><span class="sd">            [`dictk.grid.elements`](./grid.html#elements) -- each</span>
 </span><span id="L-1822"><a href="#L-1822"><span class="linenos">1822</span></a><span class="sd">            4-tuple indexes into `points`.</span>
 </span><span id="L-1823"><a href="#L-1823"><span class="linenos">1823</span></a><span class="sd">        coordinates: One `(X, Y)` position per Gauss point, e.g. from</span>
-</span><span id="L-1824"><a href="#L-1824"><span class="linenos">1824</span></a><span class="sd">            [`dictk.element.gauss_point_coordinates`](../element.html#gauss_point_coordinates)</span>
+</span><span id="L-1824"><a href="#L-1824"><span class="linenos">1824</span></a><span class="sd">            [`dictk.element.gauss_point_coordinates`](./element.html#gauss_point_coordinates)</span>
 </span><span id="L-1825"><a href="#L-1825"><span class="linenos">1825</span></a><span class="sd">            called once per element and concatenated, in the same order</span>
 </span><span id="L-1826"><a href="#L-1826"><span class="linenos">1826</span></a><span class="sd">            as `values`.</span>
 </span><span id="L-1827"><a href="#L-1827"><span class="linenos">1827</span></a><span class="sd">        values: One scalar per Gauss point, same order and length as</span>
@@ -2005,9 +2008,9 @@
 </span><span id="L-1829"><a href="#L-1829"><span class="linenos">1829</span></a><span class="sd">            component at each point. This function doesn&#39;t compute</span>
 </span><span id="L-1830"><a href="#L-1830"><span class="linenos">1830</span></a><span class="sd">            strain itself, so the caller picks the strain measure by</span>
 </span><span id="L-1831"><a href="#L-1831"><span class="linenos">1831</span></a><span class="sd">            choosing which function computed `values` --</span>
-</span><span id="L-1832"><a href="#L-1832"><span class="linenos">1832</span></a><span class="sd">            [`dictk.element.gauss_point_log_strains`](../element.html#gauss_point_log_strains)</span>
+</span><span id="L-1832"><a href="#L-1832"><span class="linenos">1832</span></a><span class="sd">            [`dictk.element.gauss_point_log_strains`](./element.html#gauss_point_log_strains)</span>
 </span><span id="L-1833"><a href="#L-1833"><span class="linenos">1833</span></a><span class="sd">            vs.</span>
-</span><span id="L-1834"><a href="#L-1834"><span class="linenos">1834</span></a><span class="sd">            [`dictk.element.gauss_point_green_lagrange_strains`](../element.html#gauss_point_green_lagrange_strains),</span>
+</span><span id="L-1834"><a href="#L-1834"><span class="linenos">1834</span></a><span class="sd">            [`dictk.element.gauss_point_green_lagrange_strains`](./element.html#gauss_point_green_lagrange_strains),</span>
 </span><span id="L-1835"><a href="#L-1835"><span class="linenos">1835</span></a><span class="sd">            for instance -- and should set `label` to match.</span>
 </span><span id="L-1836"><a href="#L-1836"><span class="linenos">1836</span></a><span class="sd">        label: Colorbar label, e.g. `r&quot;Log Strain, $E_{11}$&quot;`.</span>
 </span><span id="L-1837"><a href="#L-1837"><span class="linenos">1837</span></a><span class="sd">        image: Optional background image (2D grayscale array). Default</span>
@@ -2121,6 +2124,71 @@
 </span><span id="L-1945"><a href="#L-1945"><span class="linenos">1945</span></a>    <span class="c1"># generally smaller, content bounding box.</span>
 </span><span id="L-1946"><a href="#L-1946"><span class="linenos">1946</span></a>    <span class="n">plt</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="n">dpi</span><span class="p">)</span>
 </span><span id="L-1947"><a href="#L-1947"><span class="linenos">1947</span></a>    <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+</span><span id="L-1948"><a href="#L-1948"><span class="linenos">1948</span></a>
+</span><span id="L-1949"><a href="#L-1949"><span class="linenos">1949</span></a>
+</span><span id="L-1950"><a href="#L-1950"><span class="linenos">1950</span></a><span class="k">def</span><span class="w"> </span><span class="nf">kernel_size_error_plot</span><span class="p">(</span>
+</span><span id="L-1951"><a href="#L-1951"><span class="linenos">1951</span></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="L-1952"><a href="#L-1952"><span class="linenos">1952</span></a>    <span class="n">kernel_widths</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+</span><span id="L-1953"><a href="#L-1953"><span class="linenos">1953</span></a>    <span class="n">error_rates</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]],</span>
+</span><span id="L-1954"><a href="#L-1954"><span class="linenos">1954</span></a>    <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+</span><span id="L-1955"><a href="#L-1955"><span class="linenos">1955</span></a>    <span class="n">recommended</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="L-1956"><a href="#L-1956"><span class="linenos">1956</span></a>    <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;Cross correlation error rate&quot;</span><span class="p">,</span>
+</span><span id="L-1957"><a href="#L-1957"><span class="linenos">1957</span></a>    <span class="n">dpi</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">300</span><span class="p">,</span>
+</span><span id="L-1958"><a href="#L-1958"><span class="linenos">1958</span></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-1959"><a href="#L-1959"><span class="linenos">1959</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Save each image&#39;s kernel-size error rate curve, as</span>
+</span><span id="L-1960"><a href="#L-1960"><span class="linenos">1960</span></a><span class="sd">    [`dictk.kernel_size.error_rate_sweep`](./kernel_size.html#error_rate_sweep)</span>
+</span><span id="L-1961"><a href="#L-1961"><span class="linenos">1961</span></a><span class="sd">    returns it.</span>
+</span><span id="L-1962"><a href="#L-1962"><span class="linenos">1962</span></a>
+</span><span id="L-1963"><a href="#L-1963"><span class="linenos">1963</span></a><span class="sd">    Args:</span>
+</span><span id="L-1964"><a href="#L-1964"><span class="linenos">1964</span></a><span class="sd">        kernel_widths: The kernel widths tried, in pixels, shared by</span>
+</span><span id="L-1965"><a href="#L-1965"><span class="linenos">1965</span></a><span class="sd">            every curve.</span>
+</span><span id="L-1966"><a href="#L-1966"><span class="linenos">1966</span></a><span class="sd">        error_rates: Each curve&#39;s error rates, keyed by its legend</span>
+</span><span id="L-1967"><a href="#L-1967"><span class="linenos">1967</span></a><span class="sd">            label, each in the order of `kernel_widths`.</span>
+</span><span id="L-1968"><a href="#L-1968"><span class="linenos">1968</span></a><span class="sd">        path: The output file path; matplotlib&#39;s savefig infers the</span>
+</span><span id="L-1969"><a href="#L-1969"><span class="linenos">1969</span></a><span class="sd">            format from the extension.</span>
+</span><span id="L-1970"><a href="#L-1970"><span class="linenos">1970</span></a><span class="sd">        recommended: Optional recommended kernel width per label, as</span>
+</span><span id="L-1971"><a href="#L-1971"><span class="linenos">1971</span></a><span class="sd">            [`dictk.kernel_size.kernel_size_recommend`](./kernel_size.html#kernel_size_recommend)</span>
+</span><span id="L-1972"><a href="#L-1972"><span class="linenos">1972</span></a><span class="sd">            returns it. Each draws a dashed vertical line in its curve&#39;s</span>
+</span><span id="L-1973"><a href="#L-1973"><span class="linenos">1973</span></a><span class="sd">            color. Default `None` draws none.</span>
+</span><span id="L-1974"><a href="#L-1974"><span class="linenos">1974</span></a><span class="sd">        title: The figure title. Default `&quot;Cross correlation error</span>
+</span><span id="L-1975"><a href="#L-1975"><span class="linenos">1975</span></a><span class="sd">            rate&quot;`.</span>
+</span><span id="L-1976"><a href="#L-1976"><span class="linenos">1976</span></a><span class="sd">        dpi: Resolution of the saved figure. Default `300`.</span>
+</span><span id="L-1977"><a href="#L-1977"><span class="linenos">1977</span></a>
+</span><span id="L-1978"><a href="#L-1978"><span class="linenos">1978</span></a><span class="sd">    Raises:</span>
+</span><span id="L-1979"><a href="#L-1979"><span class="linenos">1979</span></a><span class="sd">        ValueError: If any curve&#39;s length differs from `kernel_widths`,</span>
+</span><span id="L-1980"><a href="#L-1980"><span class="linenos">1980</span></a><span class="sd">            or `recommended` names a label not in `error_rates`.</span>
+</span><span id="L-1981"><a href="#L-1981"><span class="linenos">1981</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="L-1982"><a href="#L-1982"><span class="linenos">1982</span></a>    <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">rates</span> <span class="ow">in</span> <span class="n">error_rates</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="L-1983"><a href="#L-1983"><span class="linenos">1983</span></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">rates</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">kernel_widths</span><span class="p">):</span>
+</span><span id="L-1984"><a href="#L-1984"><span class="linenos">1984</span></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+</span><span id="L-1985"><a href="#L-1985"><span class="linenos">1985</span></a>                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">!r}</span><span class="s2"> has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">rates</span><span class="p">)</span><span class="si">}</span><span class="s2"> error rates for &quot;</span>
+</span><span id="L-1986"><a href="#L-1986"><span class="linenos">1986</span></a>                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">kernel_widths</span><span class="p">)</span><span class="si">}</span><span class="s2"> kernel widths&quot;</span>
+</span><span id="L-1987"><a href="#L-1987"><span class="linenos">1987</span></a>            <span class="p">)</span>
+</span><span id="L-1988"><a href="#L-1988"><span class="linenos">1988</span></a>    <span class="n">recommended</span> <span class="o">=</span> <span class="n">recommended</span> <span class="ow">or</span> <span class="p">{}</span>
+</span><span id="L-1989"><a href="#L-1989"><span class="linenos">1989</span></a>    <span class="n">unknown</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">recommended</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">error_rates</span><span class="p">)</span>
+</span><span id="L-1990"><a href="#L-1990"><span class="linenos">1990</span></a>    <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+</span><span id="L-1991"><a href="#L-1991"><span class="linenos">1991</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;recommended names unknown labels </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">unknown</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="L-1992"><a href="#L-1992"><span class="linenos">1992</span></a>
+</span><span id="L-1993"><a href="#L-1993"><span class="linenos">1993</span></a>    <span class="n">fig</span><span class="p">,</span> <span class="n">axis</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.4</span><span class="p">,</span> <span class="mf">4.8</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="L-1994"><a href="#L-1994"><span class="linenos">1994</span></a>    <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">rates</span> <span class="ow">in</span> <span class="n">error_rates</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="L-1995"><a href="#L-1995"><span class="linenos">1995</span></a>        <span class="p">(</span><span class="n">line</span><span class="p">,)</span> <span class="o">=</span> <span class="n">axis</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kernel_widths</span><span class="p">,</span> <span class="n">rates</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;o&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
+</span><span id="L-1996"><a href="#L-1996"><span class="linenos">1996</span></a>        <span class="k">if</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">recommended</span><span class="p">:</span>
+</span><span id="L-1997"><a href="#L-1997"><span class="linenos">1997</span></a>            <span class="n">axis</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span>
+</span><span id="L-1998"><a href="#L-1998"><span class="linenos">1998</span></a>                <span class="n">recommended</span><span class="p">[</span><span class="n">label</span><span class="p">],</span>
+</span><span id="L-1999"><a href="#L-1999"><span class="linenos">1999</span></a>                <span class="n">color</span><span class="o">=</span><span class="n">line</span><span class="o">.</span><span class="n">get_color</span><span class="p">(),</span>
+</span><span id="L-2000"><a href="#L-2000"><span class="linenos">2000</span></a>                <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span>
+</span><span id="L-2001"><a href="#L-2001"><span class="linenos">2001</span></a>                <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+</span><span id="L-2002"><a href="#L-2002"><span class="linenos">2002</span></a>                <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">recommended</span><span class="p">[</span><span class="n">label</span><span class="p">]</span><span class="si">}</span><span class="s2"> px recommended&quot;</span><span class="p">,</span>
+</span><span id="L-2003"><a href="#L-2003"><span class="linenos">2003</span></a>            <span class="p">)</span>
+</span><span id="L-2004"><a href="#L-2004"><span class="linenos">2004</span></a>    <span class="n">axis</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Kernel side length (pixels)&quot;</span><span class="p">)</span>
+</span><span id="L-2005"><a href="#L-2005"><span class="linenos">2005</span></a>    <span class="n">axis</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Error rate&quot;</span><span class="p">)</span>
+</span><span id="L-2006"><a href="#L-2006"><span class="linenos">2006</span></a>    <span class="n">axis</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
+</span><span id="L-2007"><a href="#L-2007"><span class="linenos">2007</span></a>    <span class="n">axis</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">kernel_widths</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</span><span id="L-2008"><a href="#L-2008"><span class="linenos">2008</span></a>    <span class="n">axis</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+</span><span id="L-2009"><a href="#L-2009"><span class="linenos">2009</span></a>    <span class="n">axis</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
+</span><span id="L-2010"><a href="#L-2010"><span class="linenos">2010</span></a>    <span class="n">axis</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+</span><span id="L-2011"><a href="#L-2011"><span class="linenos">2011</span></a>    <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="n">dpi</span><span class="p">)</span>
+</span><span id="L-2012"><a href="#L-2012"><span class="linenos">2012</span></a>    <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
 </span></pre></div>
 
 
@@ -3498,7 +3566,7 @@ inferred from the extension by matplotlib's savefig (e.g.
 </span><span id="spatial_correlation_quadrant_plot-1088"><a href="#spatial_correlation_quadrant_plot-1088"><span class="linenos">1088</span></a><span class="sd">    Reproduces a reference composite-figure layout used in prior DIC</span>
 </span><span id="spatial_correlation_quadrant_plot-1089"><a href="#spatial_correlation_quadrant_plot-1089"><span class="linenos">1089</span></a><span class="sd">    tooling -- Fixed Image, Moving Image, the correlation surface, and a</span>
 </span><span id="spatial_correlation_quadrant_plot-1090"><a href="#spatial_correlation_quadrant_plot-1090"><span class="linenos">1090</span></a><span class="sd">    zoomed Solution Vicinity -- using dictk&#39;s own spatial-domain</span>
-</span><span id="spatial_correlation_quadrant_plot-1091"><a href="#spatial_correlation_quadrant_plot-1091"><span class="linenos">1091</span></a><span class="sd">    correlation surfaces ([`dictk.correlation`](../correlation.html)&#39;s</span>
+</span><span id="spatial_correlation_quadrant_plot-1091"><a href="#spatial_correlation_quadrant_plot-1091"><span class="linenos">1091</span></a><span class="sd">    correlation surfaces ([`dictk.correlation`](./correlation.html)&#39;s</span>
 </span><span id="spatial_correlation_quadrant_plot-1092"><a href="#spatial_correlation_quadrant_plot-1092"><span class="linenos">1092</span></a><span class="sd">    `cc`/`ncc`/`zcc`/`zncc`) rather than a zero-padded whole-image FFT</span>
 </span><span id="spatial_correlation_quadrant_plot-1093"><a href="#spatial_correlation_quadrant_plot-1093"><span class="linenos">1093</span></a><span class="sd">    approach. See</span>
 </span><span id="spatial_correlation_quadrant_plot-1094"><a href="#spatial_correlation_quadrant_plot-1094"><span class="linenos">1094</span></a><span class="sd">    [`phase_correlation_quadrant_plot`](#phase_correlation_quadrant_plot)</span>
@@ -3515,7 +3583,7 @@ inferred from the extension by matplotlib's savefig (e.g.
 </span><span id="spatial_correlation_quadrant_plot-1105"><a href="#spatial_correlation_quadrant_plot-1105"><span class="linenos">1105</span></a><span class="sd">    dashed guide lines through that box&#39;s origin (and matching red/green</span>
 </span><span id="spatial_correlation_quadrant_plot-1106"><a href="#spatial_correlation_quadrant_plot-1106"><span class="linenos">1106</span></a><span class="sd">    tick labels at that position). Top-right panel: `kernel` zero-padded</span>
 </span><span id="spatial_correlation_quadrant_plot-1107"><a href="#spatial_correlation_quadrant_plot-1107"><span class="linenos">1107</span></a><span class="sd">    (bottom and right) up to `search`&#39;s own shape -- the same padding</span>
-</span><span id="spatial_correlation_quadrant_plot-1108"><a href="#spatial_correlation_quadrant_plot-1108"><span class="linenos">1108</span></a><span class="sd">    [`dictk.translation.locate`](../translation.html#locate) does</span>
+</span><span id="spatial_correlation_quadrant_plot-1108"><a href="#spatial_correlation_quadrant_plot-1108"><span class="linenos">1108</span></a><span class="sd">    [`dictk.translation.locate`](./translation.html#locate) does</span>
 </span><span id="spatial_correlation_quadrant_plot-1109"><a href="#spatial_correlation_quadrant_plot-1109"><span class="linenos">1109</span></a><span class="sd">    internally -- so its content occupies only the top-left corner of an</span>
 </span><span id="spatial_correlation_quadrant_plot-1110"><a href="#spatial_correlation_quadrant_plot-1110"><span class="linenos">1110</span></a><span class="sd">    otherwise-black canvas the size of `search`, labeled frame</span>
 </span><span id="spatial_correlation_quadrant_plot-1111"><a href="#spatial_correlation_quadrant_plot-1111"><span class="linenos">1111</span></a><span class="sd">    $\mathcal{K}$. Bottom-left: `correlation_surface` as a heatmap, peak</span>
@@ -3573,7 +3641,7 @@ inferred from the extension by matplotlib's savefig (e.g.
 <p>Reproduces a reference composite-figure layout used in prior DIC
 tooling -- Fixed Image, Moving Image, the correlation surface, and a
 zoomed Solution Vicinity -- using dictk's own spatial-domain
-correlation surfaces (<a href="../correlation.html"><code><a href="correlation.html">dictk.correlation</a></code></a>'s
+correlation surfaces (<a href="./correlation.html"><code><a href="correlation.html">dictk.correlation</a></code></a>'s
 <code>cc</code>/<code>ncc</code>/<code>zcc</code>/<code>zncc</code>) rather than a zero-padded whole-image FFT
 approach. See
 <a href="#phase_correlation_quadrant_plot"><code>phase_correlation_quadrant_plot</code></a>
@@ -3590,7 +3658,7 @@ yellow dashed box marking where <code>kernel</code> was found, plus red/green
 dashed guide lines through that box's origin (and matching red/green
 tick labels at that position). Top-right panel: <code>kernel</code> zero-padded
 (bottom and right) up to <code>search</code>'s own shape -- the same padding
-<a href="../translation.html#locate"><code><a href="translation.html#locate">dictk.translation.locate</a></code></a> does
+<a href="./translation.html#locate"><code><a href="translation.html#locate">dictk.translation.locate</a></code></a> does
 internally -- so its content occupies only the top-left corner of an
 otherwise-black canvas the size of <code>search</code>, labeled frame
 $\mathcal{K}$. Bottom-left: <code>correlation_surface</code> as a heatmap, peak
@@ -3675,7 +3743,7 @@ dimension.</li>
 </span><span id="phase_correlation_quadrant_plot-1182"><a href="#phase_correlation_quadrant_plot-1182"><span class="linenos">1182</span></a><span class="sd">    (`cc`/`ncc`/`zcc`/`zncc`) a caller must choose between and compute</span>
 </span><span id="phase_correlation_quadrant_plot-1183"><a href="#phase_correlation_quadrant_plot-1183"><span class="linenos">1183</span></a><span class="sd">    themselves, but there is only one Fourier-domain flavor here, so this</span>
 </span><span id="phase_correlation_quadrant_plot-1184"><a href="#phase_correlation_quadrant_plot-1184"><span class="linenos">1184</span></a><span class="sd">    computes it internally via</span>
-</span><span id="phase_correlation_quadrant_plot-1185"><a href="#phase_correlation_quadrant_plot-1185"><span class="linenos">1185</span></a><span class="sd">    [`dictk.correlation.phase_correlation`](../correlation.html#phase_correlation)</span>
+</span><span id="phase_correlation_quadrant_plot-1185"><a href="#phase_correlation_quadrant_plot-1185"><span class="linenos">1185</span></a><span class="sd">    [`dictk.correlation.phase_correlation`](./correlation.html#phase_correlation)</span>
 </span><span id="phase_correlation_quadrant_plot-1186"><a href="#phase_correlation_quadrant_plot-1186"><span class="linenos">1186</span></a><span class="sd">    -- see that function&#39;s own docstring for the algorithm itself and why</span>
 </span><span id="phase_correlation_quadrant_plot-1187"><a href="#phase_correlation_quadrant_plot-1187"><span class="linenos">1187</span></a><span class="sd">    it lands in the same &quot;robust to both brightness and contrast&quot; tier as</span>
 </span><span id="phase_correlation_quadrant_plot-1188"><a href="#phase_correlation_quadrant_plot-1188"><span class="linenos">1188</span></a><span class="sd">    `zncc`, by a completely different mechanism.</span>
@@ -3685,7 +3753,7 @@ dimension.</li>
 </span><span id="phase_correlation_quadrant_plot-1192"><a href="#phase_correlation_quadrant_plot-1192"><span class="linenos">1192</span></a><span class="sd">    dashed guide lines through that box&#39;s origin (and matching red/green</span>
 </span><span id="phase_correlation_quadrant_plot-1193"><a href="#phase_correlation_quadrant_plot-1193"><span class="linenos">1193</span></a><span class="sd">    tick labels at that position). Top-right panel: `kernel` zero-padded</span>
 </span><span id="phase_correlation_quadrant_plot-1194"><a href="#phase_correlation_quadrant_plot-1194"><span class="linenos">1194</span></a><span class="sd">    (bottom and right) up to `search`&#39;s own shape -- the same padding</span>
-</span><span id="phase_correlation_quadrant_plot-1195"><a href="#phase_correlation_quadrant_plot-1195"><span class="linenos">1195</span></a><span class="sd">    [`dictk.translation.locate`](../translation.html#locate) does</span>
+</span><span id="phase_correlation_quadrant_plot-1195"><a href="#phase_correlation_quadrant_plot-1195"><span class="linenos">1195</span></a><span class="sd">    [`dictk.translation.locate`](./translation.html#locate) does</span>
 </span><span id="phase_correlation_quadrant_plot-1196"><a href="#phase_correlation_quadrant_plot-1196"><span class="linenos">1196</span></a><span class="sd">    internally -- so its content occupies only the top-left corner of an</span>
 </span><span id="phase_correlation_quadrant_plot-1197"><a href="#phase_correlation_quadrant_plot-1197"><span class="linenos">1197</span></a><span class="sd">    otherwise-black canvas the size of `search`, labeled frame</span>
 </span><span id="phase_correlation_quadrant_plot-1198"><a href="#phase_correlation_quadrant_plot-1198"><span class="linenos">1198</span></a><span class="sd">    $\mathcal{K}$. Bottom-left: the phase correlation surface as a</span>
@@ -3706,7 +3774,7 @@ dimension.</li>
 </span><span id="phase_correlation_quadrant_plot-1213"><a href="#phase_correlation_quadrant_plot-1213"><span class="linenos">1213</span></a><span class="sd">        search: The extracted search-area subimage (2D grayscale array);</span>
 </span><span id="phase_correlation_quadrant_plot-1214"><a href="#phase_correlation_quadrant_plot-1214"><span class="linenos">1214</span></a><span class="sd">            must be at least as large as `kernel` in both dimensions.</span>
 </span><span id="phase_correlation_quadrant_plot-1215"><a href="#phase_correlation_quadrant_plot-1215"><span class="linenos">1215</span></a><span class="sd">        windowing: If given, passed straight through to</span>
-</span><span id="phase_correlation_quadrant_plot-1216"><a href="#phase_correlation_quadrant_plot-1216"><span class="linenos">1216</span></a><span class="sd">            [`phase_correlation`](../correlation.html#phase_correlation) --</span>
+</span><span id="phase_correlation_quadrant_plot-1216"><a href="#phase_correlation_quadrant_plot-1216"><span class="linenos">1216</span></a><span class="sd">            [`phase_correlation`](./correlation.html#phase_correlation) --</span>
 </span><span id="phase_correlation_quadrant_plot-1217"><a href="#phase_correlation_quadrant_plot-1217"><span class="linenos">1217</span></a><span class="sd">            tapers `kernel`/`search` before computing the surface. The</span>
 </span><span id="phase_correlation_quadrant_plot-1218"><a href="#phase_correlation_quadrant_plot-1218"><span class="linenos">1218</span></a><span class="sd">            same tapered `kernel`/`search` are what the Fixed Image and</span>
 </span><span id="phase_correlation_quadrant_plot-1219"><a href="#phase_correlation_quadrant_plot-1219"><span class="linenos">1219</span></a><span class="sd">            Moving Image panels display too (windowed, *then* zero-padded</span>
@@ -3743,7 +3811,7 @@ dimension.</li>
 </span><span id="phase_correlation_quadrant_plot-1250"><a href="#phase_correlation_quadrant_plot-1250"><span class="linenos">1250</span></a><span class="sd">            existing yellow one. Only rendered (and only then does a</span>
 </span><span id="phase_correlation_quadrant_plot-1251"><a href="#phase_correlation_quadrant_plot-1251"><span class="linenos">1251</span></a><span class="sd">            legend appear at all) when `reported_position` is given.</span>
 </span><span id="phase_correlation_quadrant_plot-1252"><a href="#phase_correlation_quadrant_plot-1252"><span class="linenos">1252</span></a><span class="sd">        centered: Passed straight through to</span>
-</span><span id="phase_correlation_quadrant_plot-1253"><a href="#phase_correlation_quadrant_plot-1253"><span class="linenos">1253</span></a><span class="sd">            [`phase_correlation`](../correlation.html#phase_correlation)&#39;s</span>
+</span><span id="phase_correlation_quadrant_plot-1253"><a href="#phase_correlation_quadrant_plot-1253"><span class="linenos">1253</span></a><span class="sd">            [`phase_correlation`](./correlation.html#phase_correlation)&#39;s</span>
 </span><span id="phase_correlation_quadrant_plot-1254"><a href="#phase_correlation_quadrant_plot-1254"><span class="linenos">1254</span></a><span class="sd">            own `centered` parameter -- the same convention</span>
 </span><span id="phase_correlation_quadrant_plot-1255"><a href="#phase_correlation_quadrant_plot-1255"><span class="linenos">1255</span></a><span class="sd">            `dictk.translation.locate` uses internally. The Moving Image</span>
 </span><span id="phase_correlation_quadrant_plot-1256"><a href="#phase_correlation_quadrant_plot-1256"><span class="linenos">1256</span></a><span class="sd">            panel&#39;s padding, and the Fixed Image panel&#39;s box position,</span>
@@ -3792,7 +3860,7 @@ surface: spatial-domain correlation has four interchangeable criteria
 (<code>cc</code>/<code>ncc</code>/<code>zcc</code>/<code>zncc</code>) a caller must choose between and compute
 themselves, but there is only one Fourier-domain flavor here, so this
 computes it internally via
-<a href="../correlation.html#phase_correlation"><code><a href="correlation.html#phase_correlation">dictk.correlation.phase_correlation</a></code></a>
+<a href="./correlation.html#phase_correlation"><code><a href="correlation.html#phase_correlation">dictk.correlation.phase_correlation</a></code></a>
 -- see that function's own docstring for the algorithm itself and why
 it lands in the same "robust to both brightness and contrast" tier as
 <code>zncc</code>, by a completely different mechanism.</p>
@@ -3802,7 +3870,7 @@ yellow dashed box marking where <code>kernel</code> was found, plus red/green
 dashed guide lines through that box's origin (and matching red/green
 tick labels at that position). Top-right panel: <code>kernel</code> zero-padded
 (bottom and right) up to <code>search</code>'s own shape -- the same padding
-<a href="../translation.html#locate"><code><a href="translation.html#locate">dictk.translation.locate</a></code></a> does
+<a href="./translation.html#locate"><code><a href="translation.html#locate">dictk.translation.locate</a></code></a> does
 internally -- so its content occupies only the top-left corner of an
 otherwise-black canvas the size of <code>search</code>, labeled frame
 $\mathcal{K}$. Bottom-left: the phase correlation surface as a
@@ -3825,7 +3893,7 @@ without a system TeX install, scoped to this function alone via
 <li><strong>search:</strong>  The extracted search-area subimage (2D grayscale array);
 must be at least as large as <code>kernel</code> in both dimensions.</li>
 <li><strong>windowing:</strong>  If given, passed straight through to
-<a href="../correlation.html#phase_correlation"><code>phase_correlation</code></a> --
+<a href="./correlation.html#phase_correlation"><code>phase_correlation</code></a> --
 tapers <code>kernel</code>/<code>search</code> before computing the surface. The
 same tapered <code>kernel</code>/<code>search</code> are what the Fixed Image and
 Moving Image panels display too (windowed, <em>then</em> zero-padded
@@ -3862,7 +3930,7 @@ box, shown alongside "correlation surface peak" for the
 existing yellow one. Only rendered (and only then does a
 legend appear at all) when <code>reported_position</code> is given.</li>
 <li><strong>centered:</strong>  Passed straight through to
-<a href="../correlation.html#phase_correlation"><code>phase_correlation</code></a>'s
+<a href="./correlation.html#phase_correlation"><code>phase_correlation</code></a>'s
 own <code>centered</code> parameter -- the same convention
 <code><a href="translation.html#locate">dictk.translation.locate</a></code> uses internally. The Moving Image
 panel's padding, and the Fixed Image panel's box position,
@@ -3909,7 +3977,7 @@ dimension.</li>
 </span><span id="point_grid_boxes_plot-1302"><a href="#point_grid_boxes_plot-1302"><span class="linenos">1302</span></a>
 </span><span id="point_grid_boxes_plot-1303"><a href="#point_grid_boxes_plot-1303"><span class="linenos">1303</span></a><span class="sd">    For each of `points`, draws an unfilled rectangle centered on it, sized</span>
 </span><span id="point_grid_boxes_plot-1304"><a href="#point_grid_boxes_plot-1304"><span class="linenos">1304</span></a><span class="sd">    `2 * margin_width` by `2 * margin_height` -- e.g. a kernel (the patch</span>
-</span><span id="point_grid_boxes_plot-1305"><a href="#point_grid_boxes_plot-1305"><span class="linenos">1305</span></a><span class="sd">    [`dictk.translation.locate`](../translation.html#locate) would extract</span>
+</span><span id="point_grid_boxes_plot-1305"><a href="#point_grid_boxes_plot-1305"><span class="linenos">1305</span></a><span class="sd">    [`dictk.translation.locate`](./translation.html#locate) would extract</span>
 </span><span id="point_grid_boxes_plot-1306"><a href="#point_grid_boxes_plot-1306"><span class="linenos">1306</span></a><span class="sd">    from the reference image) or a search area (its default search</span>
 </span><span id="point_grid_boxes_plot-1307"><a href="#point_grid_boxes_plot-1307"><span class="linenos">1307</span></a><span class="sd">    region), one call per box type. Agnostic to which: call it once with a</span>
 </span><span id="point_grid_boxes_plot-1308"><a href="#point_grid_boxes_plot-1308"><span class="linenos">1308</span></a><span class="sd">    kernel&#39;s margins and once with a search area&#39;s margins (on separate</span>
@@ -3998,7 +4066,7 @@ dimension.</li>
 
 <p>For each of <code>points</code>, draws an unfilled rectangle centered on it, sized
 <code>2 * margin_width</code> by <code>2 * margin_height</code> -- e.g. a kernel (the patch
-<a href="../translation.html#locate"><code><a href="translation.html#locate">dictk.translation.locate</a></code></a> would extract
+<a href="./translation.html#locate"><code><a href="translation.html#locate">dictk.translation.locate</a></code></a> would extract
 from the reference image) or a search area (its default search
 region), one call per box type. Agnostic to which: call it once with a
 kernel's margins and once with a search area's margins (on separate
@@ -4074,7 +4142,7 @@ write/write_svg.</li>
 </span><span id="point_grid_plot-1458"><a href="#point_grid_plot-1458"><span class="linenos">1458</span></a><span class="sd">    exact location (where the N/S or E/W ticks would cross, if extended</span>
 </span><span id="point_grid_plot-1459"><a href="#point_grid_plot-1459"><span class="linenos">1459</span></a><span class="sd">    across the open center) -- with its position in `points` (its</span>
 </span><span id="point_grid_plot-1460"><a href="#point_grid_plot-1460"><span class="linenos">1460</span></a><span class="sd">    row-major index, e.g. from</span>
-</span><span id="point_grid_plot-1461"><a href="#point_grid_plot-1461"><span class="linenos">1461</span></a><span class="sd">    [`dictk.grid.generate`](../grid.html#generate)) as a short zero-padded</span>
+</span><span id="point_grid_plot-1461"><a href="#point_grid_plot-1461"><span class="linenos">1461</span></a><span class="sd">    [`dictk.grid.generate`](./grid.html#generate)) as a short zero-padded</span>
 </span><span id="point_grid_plot-1462"><a href="#point_grid_plot-1462"><span class="linenos">1462</span></a><span class="sd">    label just up-right of the marker -- e.g. `points[0]` is labeled `&quot;00&quot;`,</span>
 </span><span id="point_grid_plot-1463"><a href="#point_grid_plot-1463"><span class="linenos">1463</span></a><span class="sd">    `points[19]` is labeled `&quot;19&quot;`, for a 20-point collection.</span>
 </span><span id="point_grid_plot-1464"><a href="#point_grid_plot-1464"><span class="linenos">1464</span></a>
@@ -4276,7 +4344,7 @@ underlying image stays visible, plus a single-pixel dot at the point's
 exact location (where the N/S or E/W ticks would cross, if extended
 across the open center) -- with its position in <code>points</code> (its
 row-major index, e.g. from
-<a href="../grid.html#generate"><code><a href="grid.html#generate">dictk.grid.generate</a></code></a>) as a short zero-padded
+<a href="./grid.html#generate"><code><a href="grid.html#generate">dictk.grid.generate</a></code></a>) as a short zero-padded
 label just up-right of the marker -- e.g. <code>points[0]</code> is labeled <code>"00"</code>,
 <code>points[19]</code> is labeled <code>"19"</code>, for a 20-point collection.</p>
 
@@ -4599,8 +4667,8 @@ the extension by matplotlib's savefig (e.g. <code>.png</code>).</li>
 </span><span id="element_strain_plot-1790"><a href="#element_strain_plot-1790"><span class="linenos">1790</span></a><span class="sd">    Two rendering modes -- with or without a background image -- share</span>
 </span><span id="element_strain_plot-1791"><a href="#element_strain_plot-1791"><span class="linenos">1791</span></a><span class="sd">    the same node-number/Gauss-point-scatter/colorbar layout, built from</span>
 </span><span id="element_strain_plot-1792"><a href="#element_strain_plot-1792"><span class="linenos">1792</span></a><span class="sd">    dictk&#39;s own point/element representation</span>
-</span><span id="element_strain_plot-1793"><a href="#element_strain_plot-1793"><span class="linenos">1793</span></a><span class="sd">    ([`dictk.grid.elements`](../grid.html#elements),</span>
-</span><span id="element_strain_plot-1794"><a href="#element_strain_plot-1794"><span class="linenos">1794</span></a><span class="sd">    [`dictk.element.gauss_point_coordinates`](../element.html#gauss_point_coordinates)).</span>
+</span><span id="element_strain_plot-1793"><a href="#element_strain_plot-1793"><span class="linenos">1793</span></a><span class="sd">    ([`dictk.grid.elements`](./grid.html#elements),</span>
+</span><span id="element_strain_plot-1794"><a href="#element_strain_plot-1794"><span class="linenos">1794</span></a><span class="sd">    [`dictk.element.gauss_point_coordinates`](./element.html#gauss_point_coordinates)).</span>
 </span><span id="element_strain_plot-1795"><a href="#element_strain_plot-1795"><span class="linenos">1795</span></a><span class="sd">    Deliberately agnostic to which strain measure (or any other</span>
 </span><span id="element_strain_plot-1796"><a href="#element_strain_plot-1796"><span class="linenos">1796</span></a><span class="sd">    per-Gauss-point scalar) produced `values` -- it only draws what it&#39;s</span>
 </span><span id="element_strain_plot-1797"><a href="#element_strain_plot-1797"><span class="linenos">1797</span></a><span class="sd">    given, matching</span>
@@ -4628,10 +4696,10 @@ the extension by matplotlib's savefig (e.g. <code>.png</code>).</li>
 </span><span id="element_strain_plot-1819"><a href="#element_strain_plot-1819"><span class="linenos">1819</span></a><span class="sd">            configuration `coordinates` uses (e.g. `found`, not the</span>
 </span><span id="element_strain_plot-1820"><a href="#element_strain_plot-1820"><span class="linenos">1820</span></a><span class="sd">            original reference `points`, to draw the deformed shape).</span>
 </span><span id="element_strain_plot-1821"><a href="#element_strain_plot-1821"><span class="linenos">1821</span></a><span class="sd">        elements: Q4 connectivity, e.g. from</span>
-</span><span id="element_strain_plot-1822"><a href="#element_strain_plot-1822"><span class="linenos">1822</span></a><span class="sd">            [`dictk.grid.elements`](../grid.html#elements) -- each</span>
+</span><span id="element_strain_plot-1822"><a href="#element_strain_plot-1822"><span class="linenos">1822</span></a><span class="sd">            [`dictk.grid.elements`](./grid.html#elements) -- each</span>
 </span><span id="element_strain_plot-1823"><a href="#element_strain_plot-1823"><span class="linenos">1823</span></a><span class="sd">            4-tuple indexes into `points`.</span>
 </span><span id="element_strain_plot-1824"><a href="#element_strain_plot-1824"><span class="linenos">1824</span></a><span class="sd">        coordinates: One `(X, Y)` position per Gauss point, e.g. from</span>
-</span><span id="element_strain_plot-1825"><a href="#element_strain_plot-1825"><span class="linenos">1825</span></a><span class="sd">            [`dictk.element.gauss_point_coordinates`](../element.html#gauss_point_coordinates)</span>
+</span><span id="element_strain_plot-1825"><a href="#element_strain_plot-1825"><span class="linenos">1825</span></a><span class="sd">            [`dictk.element.gauss_point_coordinates`](./element.html#gauss_point_coordinates)</span>
 </span><span id="element_strain_plot-1826"><a href="#element_strain_plot-1826"><span class="linenos">1826</span></a><span class="sd">            called once per element and concatenated, in the same order</span>
 </span><span id="element_strain_plot-1827"><a href="#element_strain_plot-1827"><span class="linenos">1827</span></a><span class="sd">            as `values`.</span>
 </span><span id="element_strain_plot-1828"><a href="#element_strain_plot-1828"><span class="linenos">1828</span></a><span class="sd">        values: One scalar per Gauss point, same order and length as</span>
@@ -4639,9 +4707,9 @@ the extension by matplotlib's savefig (e.g. <code>.png</code>).</li>
 </span><span id="element_strain_plot-1830"><a href="#element_strain_plot-1830"><span class="linenos">1830</span></a><span class="sd">            component at each point. This function doesn&#39;t compute</span>
 </span><span id="element_strain_plot-1831"><a href="#element_strain_plot-1831"><span class="linenos">1831</span></a><span class="sd">            strain itself, so the caller picks the strain measure by</span>
 </span><span id="element_strain_plot-1832"><a href="#element_strain_plot-1832"><span class="linenos">1832</span></a><span class="sd">            choosing which function computed `values` --</span>
-</span><span id="element_strain_plot-1833"><a href="#element_strain_plot-1833"><span class="linenos">1833</span></a><span class="sd">            [`dictk.element.gauss_point_log_strains`](../element.html#gauss_point_log_strains)</span>
+</span><span id="element_strain_plot-1833"><a href="#element_strain_plot-1833"><span class="linenos">1833</span></a><span class="sd">            [`dictk.element.gauss_point_log_strains`](./element.html#gauss_point_log_strains)</span>
 </span><span id="element_strain_plot-1834"><a href="#element_strain_plot-1834"><span class="linenos">1834</span></a><span class="sd">            vs.</span>
-</span><span id="element_strain_plot-1835"><a href="#element_strain_plot-1835"><span class="linenos">1835</span></a><span class="sd">            [`dictk.element.gauss_point_green_lagrange_strains`](../element.html#gauss_point_green_lagrange_strains),</span>
+</span><span id="element_strain_plot-1835"><a href="#element_strain_plot-1835"><span class="linenos">1835</span></a><span class="sd">            [`dictk.element.gauss_point_green_lagrange_strains`](./element.html#gauss_point_green_lagrange_strains),</span>
 </span><span id="element_strain_plot-1836"><a href="#element_strain_plot-1836"><span class="linenos">1836</span></a><span class="sd">            for instance -- and should set `label` to match.</span>
 </span><span id="element_strain_plot-1837"><a href="#element_strain_plot-1837"><span class="linenos">1837</span></a><span class="sd">        label: Colorbar label, e.g. `r&quot;Log Strain, $E_{11}$&quot;`.</span>
 </span><span id="element_strain_plot-1838"><a href="#element_strain_plot-1838"><span class="linenos">1838</span></a><span class="sd">        image: Optional background image (2D grayscale array). Default</span>
@@ -4763,8 +4831,8 @@ the extension by matplotlib's savefig (e.g. <code>.png</code>).</li>
 <p>Two rendering modes -- with or without a background image -- share
 the same node-number/Gauss-point-scatter/colorbar layout, built from
 dictk's own point/element representation
-(<a href="../grid.html#elements"><code><a href="grid.html#elements">dictk.grid.elements</a></code></a>,
-<a href="../element.html#gauss_point_coordinates"><code><a href="element.html#gauss_point_coordinates">dictk.element.gauss_point_coordinates</a></code></a>).
+(<a href="./grid.html#elements"><code><a href="grid.html#elements">dictk.grid.elements</a></code></a>,
+<a href="./element.html#gauss_point_coordinates"><code><a href="element.html#gauss_point_coordinates">dictk.element.gauss_point_coordinates</a></code></a>).
 Deliberately agnostic to which strain measure (or any other
 per-Gauss-point scalar) produced <code>values</code> -- it only draws what it's
 given, matching
@@ -4794,10 +4862,10 @@ mesh's true proportions are never visually distorted.</p>
 configuration <code>coordinates</code> uses (e.g. <code>found</code>, not the
 original reference <code>points</code>, to draw the deformed shape).</li>
 <li><strong>elements:</strong>  Q4 connectivity, e.g. from
-<a href="../grid.html#elements"><code><a href="grid.html#elements">dictk.grid.elements</a></code></a> -- each
+<a href="./grid.html#elements"><code><a href="grid.html#elements">dictk.grid.elements</a></code></a> -- each
 4-tuple indexes into <code>points</code>.</li>
 <li><strong>coordinates:</strong>  One <code>(X, Y)</code> position per Gauss point, e.g. from
-<a href="../element.html#gauss_point_coordinates"><code><a href="element.html#gauss_point_coordinates">dictk.element.gauss_point_coordinates</a></code></a>
+<a href="./element.html#gauss_point_coordinates"><code><a href="element.html#gauss_point_coordinates">dictk.element.gauss_point_coordinates</a></code></a>
 called once per element and concatenated, in the same order
 as <code>values</code>.</li>
 <li><strong>values:</strong>  One scalar per Gauss point, same order and length as
@@ -4805,9 +4873,9 @@ as <code>values</code>.</li>
 component at each point. This function doesn't compute
 strain itself, so the caller picks the strain measure by
 choosing which function computed <code>values</code> --
-<a href="../element.html#gauss_point_log_strains"><code><a href="element.html#gauss_point_log_strains">dictk.element.gauss_point_log_strains</a></code></a>
+<a href="./element.html#gauss_point_log_strains"><code><a href="element.html#gauss_point_log_strains">dictk.element.gauss_point_log_strains</a></code></a>
 vs.
-<a href="../element.html#gauss_point_green_lagrange_strains"><code><a href="element.html#gauss_point_green_lagrange_strains">dictk.element.gauss_point_green_lagrange_strains</a></code></a>,
+<a href="./element.html#gauss_point_green_lagrange_strains"><code><a href="element.html#gauss_point_green_lagrange_strains">dictk.element.gauss_point_green_lagrange_strains</a></code></a>,
 for instance -- and should set <code>label</code> to match.</li>
 <li><strong>label:</strong>  Colorbar label, e.g. <code>r"Log Strain, $E_{11}$"</code>.</li>
 <li><strong>image:</strong>  Optional background image (2D grayscale array). Default
@@ -4854,6 +4922,115 @@ above).</li>
 <li><strong>path:</strong>  Output file path for the figure; format is inferred from
 the extension by matplotlib's savefig (e.g. <code>.png</code>).</li>
 <li><strong>dpi:</strong>  Resolution of the saved figure.</li>
+</ul>
+</div>
+
+
+                </section>
+                <section id="kernel_size_error_plot">
+                            <input id="kernel_size_error_plot-view-source" class="view-source-toggle-state" type="checkbox" aria-hidden="true" tabindex="-1">
+<div class="attr function">
+            
+        <span class="def">def</span>
+        <span class="name">kernel_size_error_plot</span><span class="signature pdoc-code multiline">(<span class="param">	<span class="o">*</span>,</span><span class="param">	<span class="n">kernel_widths</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span>,</span><span class="param">	<span class="n">error_rates</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span>,</span><span class="param">	<span class="n">path</span><span class="p">:</span> <span class="n">pathlib</span><span class="o">.</span><span class="n">Path</span>,</span><span class="param">	<span class="n">recommended</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s1">&#39;Cross correlation error rate&#39;</span>,</span><span class="param">	<span class="n">dpi</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">300</span></span><span class="return-annotation">) -> <span class="kc">None</span>:</span></span>
+
+                <label class="view-source-button" for="kernel_size_error_plot-view-source"><span>View Source</span></label>
+
+    </div>
+    <a class="headerlink" href="#kernel_size_error_plot"></a>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="kernel_size_error_plot-1951"><a href="#kernel_size_error_plot-1951"><span class="linenos">1951</span></a><span class="k">def</span><span class="w"> </span><span class="nf">kernel_size_error_plot</span><span class="p">(</span>
+</span><span id="kernel_size_error_plot-1952"><a href="#kernel_size_error_plot-1952"><span class="linenos">1952</span></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="kernel_size_error_plot-1953"><a href="#kernel_size_error_plot-1953"><span class="linenos">1953</span></a>    <span class="n">kernel_widths</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">],</span>
+</span><span id="kernel_size_error_plot-1954"><a href="#kernel_size_error_plot-1954"><span class="linenos">1954</span></a>    <span class="n">error_rates</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]],</span>
+</span><span id="kernel_size_error_plot-1955"><a href="#kernel_size_error_plot-1955"><span class="linenos">1955</span></a>    <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+</span><span id="kernel_size_error_plot-1956"><a href="#kernel_size_error_plot-1956"><span class="linenos">1956</span></a>    <span class="n">recommended</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="kernel_size_error_plot-1957"><a href="#kernel_size_error_plot-1957"><span class="linenos">1957</span></a>    <span class="n">title</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">&quot;Cross correlation error rate&quot;</span><span class="p">,</span>
+</span><span id="kernel_size_error_plot-1958"><a href="#kernel_size_error_plot-1958"><span class="linenos">1958</span></a>    <span class="n">dpi</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">300</span><span class="p">,</span>
+</span><span id="kernel_size_error_plot-1959"><a href="#kernel_size_error_plot-1959"><span class="linenos">1959</span></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="kernel_size_error_plot-1960"><a href="#kernel_size_error_plot-1960"><span class="linenos">1960</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Save each image&#39;s kernel-size error rate curve, as</span>
+</span><span id="kernel_size_error_plot-1961"><a href="#kernel_size_error_plot-1961"><span class="linenos">1961</span></a><span class="sd">    [`dictk.kernel_size.error_rate_sweep`](./kernel_size.html#error_rate_sweep)</span>
+</span><span id="kernel_size_error_plot-1962"><a href="#kernel_size_error_plot-1962"><span class="linenos">1962</span></a><span class="sd">    returns it.</span>
+</span><span id="kernel_size_error_plot-1963"><a href="#kernel_size_error_plot-1963"><span class="linenos">1963</span></a>
+</span><span id="kernel_size_error_plot-1964"><a href="#kernel_size_error_plot-1964"><span class="linenos">1964</span></a><span class="sd">    Args:</span>
+</span><span id="kernel_size_error_plot-1965"><a href="#kernel_size_error_plot-1965"><span class="linenos">1965</span></a><span class="sd">        kernel_widths: The kernel widths tried, in pixels, shared by</span>
+</span><span id="kernel_size_error_plot-1966"><a href="#kernel_size_error_plot-1966"><span class="linenos">1966</span></a><span class="sd">            every curve.</span>
+</span><span id="kernel_size_error_plot-1967"><a href="#kernel_size_error_plot-1967"><span class="linenos">1967</span></a><span class="sd">        error_rates: Each curve&#39;s error rates, keyed by its legend</span>
+</span><span id="kernel_size_error_plot-1968"><a href="#kernel_size_error_plot-1968"><span class="linenos">1968</span></a><span class="sd">            label, each in the order of `kernel_widths`.</span>
+</span><span id="kernel_size_error_plot-1969"><a href="#kernel_size_error_plot-1969"><span class="linenos">1969</span></a><span class="sd">        path: The output file path; matplotlib&#39;s savefig infers the</span>
+</span><span id="kernel_size_error_plot-1970"><a href="#kernel_size_error_plot-1970"><span class="linenos">1970</span></a><span class="sd">            format from the extension.</span>
+</span><span id="kernel_size_error_plot-1971"><a href="#kernel_size_error_plot-1971"><span class="linenos">1971</span></a><span class="sd">        recommended: Optional recommended kernel width per label, as</span>
+</span><span id="kernel_size_error_plot-1972"><a href="#kernel_size_error_plot-1972"><span class="linenos">1972</span></a><span class="sd">            [`dictk.kernel_size.kernel_size_recommend`](./kernel_size.html#kernel_size_recommend)</span>
+</span><span id="kernel_size_error_plot-1973"><a href="#kernel_size_error_plot-1973"><span class="linenos">1973</span></a><span class="sd">            returns it. Each draws a dashed vertical line in its curve&#39;s</span>
+</span><span id="kernel_size_error_plot-1974"><a href="#kernel_size_error_plot-1974"><span class="linenos">1974</span></a><span class="sd">            color. Default `None` draws none.</span>
+</span><span id="kernel_size_error_plot-1975"><a href="#kernel_size_error_plot-1975"><span class="linenos">1975</span></a><span class="sd">        title: The figure title. Default `&quot;Cross correlation error</span>
+</span><span id="kernel_size_error_plot-1976"><a href="#kernel_size_error_plot-1976"><span class="linenos">1976</span></a><span class="sd">            rate&quot;`.</span>
+</span><span id="kernel_size_error_plot-1977"><a href="#kernel_size_error_plot-1977"><span class="linenos">1977</span></a><span class="sd">        dpi: Resolution of the saved figure. Default `300`.</span>
+</span><span id="kernel_size_error_plot-1978"><a href="#kernel_size_error_plot-1978"><span class="linenos">1978</span></a>
+</span><span id="kernel_size_error_plot-1979"><a href="#kernel_size_error_plot-1979"><span class="linenos">1979</span></a><span class="sd">    Raises:</span>
+</span><span id="kernel_size_error_plot-1980"><a href="#kernel_size_error_plot-1980"><span class="linenos">1980</span></a><span class="sd">        ValueError: If any curve&#39;s length differs from `kernel_widths`,</span>
+</span><span id="kernel_size_error_plot-1981"><a href="#kernel_size_error_plot-1981"><span class="linenos">1981</span></a><span class="sd">            or `recommended` names a label not in `error_rates`.</span>
+</span><span id="kernel_size_error_plot-1982"><a href="#kernel_size_error_plot-1982"><span class="linenos">1982</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="kernel_size_error_plot-1983"><a href="#kernel_size_error_plot-1983"><span class="linenos">1983</span></a>    <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">rates</span> <span class="ow">in</span> <span class="n">error_rates</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="kernel_size_error_plot-1984"><a href="#kernel_size_error_plot-1984"><span class="linenos">1984</span></a>        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">rates</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">kernel_widths</span><span class="p">):</span>
+</span><span id="kernel_size_error_plot-1985"><a href="#kernel_size_error_plot-1985"><span class="linenos">1985</span></a>            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+</span><span id="kernel_size_error_plot-1986"><a href="#kernel_size_error_plot-1986"><span class="linenos">1986</span></a>                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">!r}</span><span class="s2"> has </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">rates</span><span class="p">)</span><span class="si">}</span><span class="s2"> error rates for &quot;</span>
+</span><span id="kernel_size_error_plot-1987"><a href="#kernel_size_error_plot-1987"><span class="linenos">1987</span></a>                <span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">kernel_widths</span><span class="p">)</span><span class="si">}</span><span class="s2"> kernel widths&quot;</span>
+</span><span id="kernel_size_error_plot-1988"><a href="#kernel_size_error_plot-1988"><span class="linenos">1988</span></a>            <span class="p">)</span>
+</span><span id="kernel_size_error_plot-1989"><a href="#kernel_size_error_plot-1989"><span class="linenos">1989</span></a>    <span class="n">recommended</span> <span class="o">=</span> <span class="n">recommended</span> <span class="ow">or</span> <span class="p">{}</span>
+</span><span id="kernel_size_error_plot-1990"><a href="#kernel_size_error_plot-1990"><span class="linenos">1990</span></a>    <span class="n">unknown</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">recommended</span><span class="p">)</span> <span class="o">-</span> <span class="nb">set</span><span class="p">(</span><span class="n">error_rates</span><span class="p">)</span>
+</span><span id="kernel_size_error_plot-1991"><a href="#kernel_size_error_plot-1991"><span class="linenos">1991</span></a>    <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
+</span><span id="kernel_size_error_plot-1992"><a href="#kernel_size_error_plot-1992"><span class="linenos">1992</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;recommended names unknown labels </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">unknown</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+</span><span id="kernel_size_error_plot-1993"><a href="#kernel_size_error_plot-1993"><span class="linenos">1993</span></a>
+</span><span id="kernel_size_error_plot-1994"><a href="#kernel_size_error_plot-1994"><span class="linenos">1994</span></a>    <span class="n">fig</span><span class="p">,</span> <span class="n">axis</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">6.4</span><span class="p">,</span> <span class="mf">4.8</span><span class="p">),</span> <span class="n">constrained_layout</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="kernel_size_error_plot-1995"><a href="#kernel_size_error_plot-1995"><span class="linenos">1995</span></a>    <span class="k">for</span> <span class="n">label</span><span class="p">,</span> <span class="n">rates</span> <span class="ow">in</span> <span class="n">error_rates</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="kernel_size_error_plot-1996"><a href="#kernel_size_error_plot-1996"><span class="linenos">1996</span></a>        <span class="p">(</span><span class="n">line</span><span class="p">,)</span> <span class="o">=</span> <span class="n">axis</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">kernel_widths</span><span class="p">,</span> <span class="n">rates</span><span class="p">,</span> <span class="n">marker</span><span class="o">=</span><span class="s2">&quot;o&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">)</span>
+</span><span id="kernel_size_error_plot-1997"><a href="#kernel_size_error_plot-1997"><span class="linenos">1997</span></a>        <span class="k">if</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">recommended</span><span class="p">:</span>
+</span><span id="kernel_size_error_plot-1998"><a href="#kernel_size_error_plot-1998"><span class="linenos">1998</span></a>            <span class="n">axis</span><span class="o">.</span><span class="n">axvline</span><span class="p">(</span>
+</span><span id="kernel_size_error_plot-1999"><a href="#kernel_size_error_plot-1999"><span class="linenos">1999</span></a>                <span class="n">recommended</span><span class="p">[</span><span class="n">label</span><span class="p">],</span>
+</span><span id="kernel_size_error_plot-2000"><a href="#kernel_size_error_plot-2000"><span class="linenos">2000</span></a>                <span class="n">color</span><span class="o">=</span><span class="n">line</span><span class="o">.</span><span class="n">get_color</span><span class="p">(),</span>
+</span><span id="kernel_size_error_plot-2001"><a href="#kernel_size_error_plot-2001"><span class="linenos">2001</span></a>                <span class="n">linestyle</span><span class="o">=</span><span class="s2">&quot;--&quot;</span><span class="p">,</span>
+</span><span id="kernel_size_error_plot-2002"><a href="#kernel_size_error_plot-2002"><span class="linenos">2002</span></a>                <span class="n">linewidth</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+</span><span id="kernel_size_error_plot-2003"><a href="#kernel_size_error_plot-2003"><span class="linenos">2003</span></a>                <span class="n">label</span><span class="o">=</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">recommended</span><span class="p">[</span><span class="n">label</span><span class="p">]</span><span class="si">}</span><span class="s2"> px recommended&quot;</span><span class="p">,</span>
+</span><span id="kernel_size_error_plot-2004"><a href="#kernel_size_error_plot-2004"><span class="linenos">2004</span></a>            <span class="p">)</span>
+</span><span id="kernel_size_error_plot-2005"><a href="#kernel_size_error_plot-2005"><span class="linenos">2005</span></a>    <span class="n">axis</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">&quot;Kernel side length (pixels)&quot;</span><span class="p">)</span>
+</span><span id="kernel_size_error_plot-2006"><a href="#kernel_size_error_plot-2006"><span class="linenos">2006</span></a>    <span class="n">axis</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;Error rate&quot;</span><span class="p">)</span>
+</span><span id="kernel_size_error_plot-2007"><a href="#kernel_size_error_plot-2007"><span class="linenos">2007</span></a>    <span class="n">axis</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">title</span><span class="p">)</span>
+</span><span id="kernel_size_error_plot-2008"><a href="#kernel_size_error_plot-2008"><span class="linenos">2008</span></a>    <span class="n">axis</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="n">kernel_widths</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</span><span id="kernel_size_error_plot-2009"><a href="#kernel_size_error_plot-2009"><span class="linenos">2009</span></a>    <span class="n">axis</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)</span>
+</span><span id="kernel_size_error_plot-2010"><a href="#kernel_size_error_plot-2010"><span class="linenos">2010</span></a>    <span class="n">axis</span><span class="o">.</span><span class="n">grid</span><span class="p">()</span>
+</span><span id="kernel_size_error_plot-2011"><a href="#kernel_size_error_plot-2011"><span class="linenos">2011</span></a>    <span class="n">axis</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
+</span><span id="kernel_size_error_plot-2012"><a href="#kernel_size_error_plot-2012"><span class="linenos">2012</span></a>    <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="n">dpi</span><span class="p">)</span>
+</span><span id="kernel_size_error_plot-2013"><a href="#kernel_size_error_plot-2013"><span class="linenos">2013</span></a>    <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+</span></pre></div>
+
+
+            <div class="docstring"><p>Save each image's kernel-size error rate curve, as
+<a href="./kernel_size.html#error_rate_sweep"><code><a href="kernel_size.html#error_rate_sweep">dictk.kernel_size.error_rate_sweep</a></code></a>
+returns it.</p>
+
+<h6 id="arguments">Arguments:</h6>
+
+<ul>
+<li><strong>kernel_widths:</strong>  The kernel widths tried, in pixels, shared by
+every curve.</li>
+<li><strong>error_rates:</strong>  Each curve's error rates, keyed by its legend
+label, each in the order of <code>kernel_widths</code>.</li>
+<li><strong>path:</strong>  The output file path; matplotlib's savefig infers the
+format from the extension.</li>
+<li><strong>recommended:</strong>  Optional recommended kernel width per label, as
+<a href="./kernel_size.html#kernel_size_recommend"><code><a href="kernel_size.html#kernel_size_recommend">dictk.kernel_size.kernel_size_recommend</a></code></a>
+returns it. Each draws a dashed vertical line in its curve's
+color. Default <code>None</code> draws none.</li>
+<li><strong>title:</strong>  The figure title. Default <code>"Cross correlation error
+rate"</code>.</li>
+<li><strong>dpi:</strong>  Resolution of the saved figure. Default <code>300</code>.</li>
+</ul>
+
+<h6 id="raises">Raises:</h6>
+
+<ul>
+<li><strong>ValueError:</strong>  If any curve's length differs from <code>kernel_widths</code>,
+or <code>recommended</code> names a label not in <code>error_rates</code>.</li>
 </ul>
 </div>
 

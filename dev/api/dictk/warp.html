@@ -234,211 +234,316 @@ compositional Gauss-Newton (IC-GN).</p>
 </span><span id="L-150"><a href="#L-150"><span class="linenos">150</span></a><span class="sd">    `current_image` sampled through the returned warp, from 0 for a</span>
 </span><span id="L-151"><a href="#L-151"><span class="linenos">151</span></a><span class="sd">    perfect match to 4, and how many updates IC-GN applied. That count</span>
 </span><span id="L-152"><a href="#L-152"><span class="linenos">152</span></a><span class="sd">    equals `max_iterations` when IC-GN stopped without meeting</span>
-</span><span id="L-153"><a href="#L-153"><span class="linenos">153</span></a><span class="sd">    `tolerance`.&quot;&quot;&quot;</span>
-</span><span id="L-154"><a href="#L-154"><span class="linenos">154</span></a>    <span class="n">gradient_y</span><span class="p">,</span> <span class="n">gradient_x</span> <span class="o">=</span> <span class="n">reference_gradients</span>
-</span><span id="L-155"><a href="#L-155"><span class="linenos">155</span></a>    <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span> <span class="o">=</span> <span class="n">reference_point</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">reference_point</span><span class="o">.</span><span class="n">y</span>
-</span><span id="L-156"><a href="#L-156"><span class="linenos">156</span></a>    <span class="n">rows</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="n">y0</span> <span class="o">-</span> <span class="n">kernel_margin_height</span><span class="p">,</span> <span class="n">y0</span> <span class="o">+</span> <span class="n">kernel_margin_height</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-</span><span id="L-157"><a href="#L-157"><span class="linenos">157</span></a>    <span class="n">columns</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="n">x0</span> <span class="o">-</span> <span class="n">kernel_margin_width</span><span class="p">,</span> <span class="n">x0</span> <span class="o">+</span> <span class="n">kernel_margin_width</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
-</span><span id="L-158"><a href="#L-158"><span class="linenos">158</span></a>    <span class="n">dy</span><span class="p">,</span> <span class="n">dx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mgrid</span><span class="p">[</span>
-</span><span id="L-159"><a href="#L-159"><span class="linenos">159</span></a>        <span class="o">-</span><span class="n">kernel_margin_height</span> <span class="p">:</span> <span class="n">kernel_margin_height</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
-</span><span id="L-160"><a href="#L-160"><span class="linenos">160</span></a>        <span class="o">-</span><span class="n">kernel_margin_width</span> <span class="p">:</span> <span class="n">kernel_margin_width</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
-</span><span id="L-161"><a href="#L-161"><span class="linenos">161</span></a>    <span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
-</span><span id="L-162"><a href="#L-162"><span class="linenos">162</span></a>
-</span><span id="L-163"><a href="#L-163"><span class="linenos">163</span></a>    <span class="n">f</span> <span class="o">=</span> <span class="n">reference_image</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
-</span><span id="L-164"><a href="#L-164"><span class="linenos">164</span></a>    <span class="n">f</span> <span class="o">=</span> <span class="n">f</span> <span class="o">-</span> <span class="n">f</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-</span><span id="L-165"><a href="#L-165"><span class="linenos">165</span></a>    <span class="n">f_norm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">f</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
-</span><span id="L-166"><a href="#L-166"><span class="linenos">166</span></a>
-</span><span id="L-167"><a href="#L-167"><span class="linenos">167</span></a>    <span class="n">gx</span> <span class="o">=</span> <span class="n">gradient_x</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="p">]</span>
-</span><span id="L-168"><a href="#L-168"><span class="linenos">168</span></a>    <span class="n">gy</span> <span class="o">=</span> <span class="n">gradient_y</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="p">]</span>
-</span><span id="L-169"><a href="#L-169"><span class="linenos">169</span></a>    <span class="n">steepest_descent</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span>
-</span><span id="L-170"><a href="#L-170"><span class="linenos">170</span></a>        <span class="p">[</span><span class="n">gx</span><span class="p">,</span> <span class="n">gx</span> <span class="o">*</span> <span class="n">dx</span><span class="p">,</span> <span class="n">gx</span> <span class="o">*</span> <span class="n">dy</span><span class="p">,</span> <span class="n">gy</span><span class="p">,</span> <span class="n">gy</span> <span class="o">*</span> <span class="n">dx</span><span class="p">,</span> <span class="n">gy</span> <span class="o">*</span> <span class="n">dy</span><span class="p">],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span>
-</span><span id="L-171"><a href="#L-171"><span class="linenos">171</span></a>    <span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
-</span><span id="L-172"><a href="#L-172"><span class="linenos">172</span></a>    <span class="n">hessian_inverse</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">steepest_descent</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">steepest_descent</span><span class="p">)</span>
-</span><span id="L-173"><a href="#L-173"><span class="linenos">173</span></a>
-</span><span id="L-174"><a href="#L-174"><span class="linenos">174</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">residual_at</span><span class="p">(</span><span class="n">warp</span><span class="p">):</span>
-</span><span id="L-175"><a href="#L-175"><span class="linenos">175</span></a>        <span class="n">xs</span> <span class="o">=</span> <span class="n">x0</span> <span class="o">+</span> <span class="n">warp</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">dx</span> <span class="o">+</span> <span class="n">warp</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">dy</span> <span class="o">+</span> <span class="n">warp</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
-</span><span id="L-176"><a href="#L-176"><span class="linenos">176</span></a>        <span class="n">ys</span> <span class="o">=</span> <span class="n">y0</span> <span class="o">+</span> <span class="n">warp</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">dx</span> <span class="o">+</span> <span class="n">warp</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">dy</span> <span class="o">+</span> <span class="n">warp</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
-</span><span id="L-177"><a href="#L-177"><span class="linenos">177</span></a>        <span class="n">g</span> <span class="o">=</span> <span class="n">map_coordinates</span><span class="p">(</span><span class="n">current_coefficients</span><span class="p">,</span> <span class="p">[</span><span class="n">ys</span><span class="p">,</span> <span class="n">xs</span><span class="p">],</span> <span class="n">order</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">prefilter</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-</span><span id="L-178"><a href="#L-178"><span class="linenos">178</span></a>        <span class="n">g</span> <span class="o">=</span> <span class="n">g</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
-</span><span id="L-179"><a href="#L-179"><span class="linenos">179</span></a>        <span class="k">return</span> <span class="n">f_norm</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">g</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span> <span class="o">*</span> <span class="n">g</span> <span class="o">-</span> <span class="n">f</span>
+</span><span id="L-153"><a href="#L-153"><span class="linenos">153</span></a><span class="sd">    `tolerance`.</span>
+</span><span id="L-154"><a href="#L-154"><span class="linenos">154</span></a>
+</span><span id="L-155"><a href="#L-155"><span class="linenos">155</span></a><span class="sd">    A fit that cannot continue returns `_failed_fit`: a warp of all</span>
+</span><span id="L-156"><a href="#L-156"><span class="linenos">156</span></a><span class="sd">    `nan`, a ZNSSD of `inf`, and the updates applied so far. Three</span>
+</span><span id="L-157"><a href="#L-157"><span class="linenos">157</span></a><span class="sd">    cases end a fit this way:</span>
+</span><span id="L-158"><a href="#L-158"><span class="linenos">158</span></a>
+</span><span id="L-159"><a href="#L-159"><span class="linenos">159</span></a><span class="sd">    - The reference kernel is flat, so its Hessian is singular.</span>
+</span><span id="L-160"><a href="#L-160"><span class="linenos">160</span></a><span class="sd">    - The warped kernel samples a flat patch of `current_image`, so its</span>
+</span><span id="L-161"><a href="#L-161"><span class="linenos">161</span></a><span class="sd">      intensities cannot be normalized. IC-GN reaches this when it</span>
+</span><span id="L-162"><a href="#L-162"><span class="linenos">162</span></a><span class="sd">      diverges and carries the kernel off the image, where the spline</span>
+</span><span id="L-163"><a href="#L-163"><span class="linenos">163</span></a><span class="sd">      samples read 0.</span>
+</span><span id="L-164"><a href="#L-164"><span class="linenos">164</span></a><span class="sd">    - An update is not finite or cannot be inverted.</span>
+</span><span id="L-165"><a href="#L-165"><span class="linenos">165</span></a>
+</span><span id="L-166"><a href="#L-166"><span class="linenos">166</span></a><span class="sd">    Each case once raised `numpy.linalg.LinAlgError`. A batch caller</span>
+</span><span id="L-167"><a href="#L-167"><span class="linenos">167</span></a><span class="sd">    lost every point&#39;s result to one point&#39;s failure.&quot;&quot;&quot;</span>
+</span><span id="L-168"><a href="#L-168"><span class="linenos">168</span></a>    <span class="n">gradient_y</span><span class="p">,</span> <span class="n">gradient_x</span> <span class="o">=</span> <span class="n">reference_gradients</span>
+</span><span id="L-169"><a href="#L-169"><span class="linenos">169</span></a>    <span class="n">x0</span><span class="p">,</span> <span class="n">y0</span> <span class="o">=</span> <span class="n">reference_point</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">reference_point</span><span class="o">.</span><span class="n">y</span>
+</span><span id="L-170"><a href="#L-170"><span class="linenos">170</span></a>    <span class="n">rows</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="n">y0</span> <span class="o">-</span> <span class="n">kernel_margin_height</span><span class="p">,</span> <span class="n">y0</span> <span class="o">+</span> <span class="n">kernel_margin_height</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</span><span id="L-171"><a href="#L-171"><span class="linenos">171</span></a>    <span class="n">columns</span> <span class="o">=</span> <span class="nb">slice</span><span class="p">(</span><span class="n">x0</span> <span class="o">-</span> <span class="n">kernel_margin_width</span><span class="p">,</span> <span class="n">x0</span> <span class="o">+</span> <span class="n">kernel_margin_width</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+</span><span id="L-172"><a href="#L-172"><span class="linenos">172</span></a>    <span class="n">dy</span><span class="p">,</span> <span class="n">dx</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mgrid</span><span class="p">[</span>
+</span><span id="L-173"><a href="#L-173"><span class="linenos">173</span></a>        <span class="o">-</span><span class="n">kernel_margin_height</span> <span class="p">:</span> <span class="n">kernel_margin_height</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+</span><span id="L-174"><a href="#L-174"><span class="linenos">174</span></a>        <span class="o">-</span><span class="n">kernel_margin_width</span> <span class="p">:</span> <span class="n">kernel_margin_width</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+</span><span id="L-175"><a href="#L-175"><span class="linenos">175</span></a>    <span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+</span><span id="L-176"><a href="#L-176"><span class="linenos">176</span></a>
+</span><span id="L-177"><a href="#L-177"><span class="linenos">177</span></a>    <span class="n">f</span> <span class="o">=</span> <span class="n">reference_image</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+</span><span id="L-178"><a href="#L-178"><span class="linenos">178</span></a>    <span class="n">f</span> <span class="o">=</span> <span class="n">f</span> <span class="o">-</span> <span class="n">f</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</span><span id="L-179"><a href="#L-179"><span class="linenos">179</span></a>    <span class="n">f_norm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">f</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
 </span><span id="L-180"><a href="#L-180"><span class="linenos">180</span></a>
-</span><span id="L-181"><a href="#L-181"><span class="linenos">181</span></a>    <span class="n">warp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">initial_warp</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
-</span><span id="L-182"><a href="#L-182"><span class="linenos">182</span></a>    <span class="k">for</span> <span class="n">iterations</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_iterations</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
-</span><span id="L-183"><a href="#L-183"><span class="linenos">183</span></a>        <span class="n">residual</span> <span class="o">=</span> <span class="n">residual_at</span><span class="p">(</span><span class="n">warp</span><span class="p">)</span>
-</span><span id="L-184"><a href="#L-184"><span class="linenos">184</span></a>        <span class="n">dp</span> <span class="o">=</span> <span class="n">hessian_inverse</span> <span class="o">@</span> <span class="p">(</span><span class="n">steepest_descent</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">residual</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>
-</span><span id="L-185"><a href="#L-185"><span class="linenos">185</span></a>        <span class="n">increment</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
-</span><span id="L-186"><a href="#L-186"><span class="linenos">186</span></a>            <span class="p">[</span>
-</span><span id="L-187"><a href="#L-187"><span class="linenos">187</span></a>                <span class="p">[</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">dp</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">dp</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">dp</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span>
-</span><span id="L-188"><a href="#L-188"><span class="linenos">188</span></a>                <span class="p">[</span><span class="n">dp</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="n">dp</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="n">dp</span><span class="p">[</span><span class="mi">3</span><span class="p">]],</span>
-</span><span id="L-189"><a href="#L-189"><span class="linenos">189</span></a>                <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
-</span><span id="L-190"><a href="#L-190"><span class="linenos">190</span></a>            <span class="p">]</span>
-</span><span id="L-191"><a href="#L-191"><span class="linenos">191</span></a>        <span class="p">)</span>
-</span><span id="L-192"><a href="#L-192"><span class="linenos">192</span></a>        <span class="n">warp</span> <span class="o">=</span> <span class="n">warp</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">increment</span><span class="p">)</span>
-</span><span id="L-193"><a href="#L-193"><span class="linenos">193</span></a>        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">tolerance</span><span class="p">:</span>
-</span><span id="L-194"><a href="#L-194"><span class="linenos">194</span></a>            <span class="k">break</span>
-</span><span id="L-195"><a href="#L-195"><span class="linenos">195</span></a>
-</span><span id="L-196"><a href="#L-196"><span class="linenos">196</span></a>    <span class="n">znssd</span> <span class="o">=</span> <span class="nb">float</span><span class="p">((</span><span class="n">residual_at</span><span class="p">(</span><span class="n">warp</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">f_norm</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
-</span><span id="L-197"><a href="#L-197"><span class="linenos">197</span></a>    <span class="k">return</span> <span class="n">warp</span><span class="p">,</span> <span class="n">znssd</span><span class="p">,</span> <span class="n">iterations</span>
-</span><span id="L-198"><a href="#L-198"><span class="linenos">198</span></a>
-</span><span id="L-199"><a href="#L-199"><span class="linenos">199</span></a>
-</span><span id="L-200"><a href="#L-200"><span class="linenos">200</span></a><span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span>
-</span><span id="L-201"><a href="#L-201"><span class="linenos">201</span></a>    <span class="o">*</span><span class="p">,</span>
-</span><span id="L-202"><a href="#L-202"><span class="linenos">202</span></a>    <span class="n">reference_image</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-</span><span id="L-203"><a href="#L-203"><span class="linenos">203</span></a>    <span class="n">current_image</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-</span><span id="L-204"><a href="#L-204"><span class="linenos">204</span></a>    <span class="n">reference_point</span><span class="p">:</span> <span class="n">PixelCoordinate</span><span class="p">,</span>
-</span><span id="L-205"><a href="#L-205"><span class="linenos">205</span></a>    <span class="n">search_center</span><span class="p">:</span> <span class="n">PixelCoordinate</span><span class="p">,</span>
-</span><span id="L-206"><a href="#L-206"><span class="linenos">206</span></a>    <span class="n">kernel_margin_width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="L-207"><a href="#L-207"><span class="linenos">207</span></a>    <span class="n">kernel_margin_height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="L-208"><a href="#L-208"><span class="linenos">208</span></a>    <span class="n">search_margin_width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="L-209"><a href="#L-209"><span class="linenos">209</span></a>    <span class="n">search_margin_height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="L-210"><a href="#L-210"><span class="linenos">210</span></a>    <span class="n">windowing</span><span class="p">:</span> <span class="n">WindowingMethod</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="L-211"><a href="#L-211"><span class="linenos">211</span></a>    <span class="n">max_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
-</span><span id="L-212"><a href="#L-212"><span class="linenos">212</span></a>    <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-6</span><span class="p">,</span>
-</span><span id="L-213"><a href="#L-213"><span class="linenos">213</span></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-</span><span id="L-214"><a href="#L-214"><span class="linenos">214</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Fit the affine warp that carries a kernel of `reference_image`</span>
-</span><span id="L-215"><a href="#L-215"><span class="linenos">215</span></a><span class="sd">    onto `current_image`.</span>
-</span><span id="L-216"><a href="#L-216"><span class="linenos">216</span></a>
-</span><span id="L-217"><a href="#L-217"><span class="linenos">217</span></a><span class="sd">    Two stages. First,</span>
-</span><span id="L-218"><a href="#L-218"><span class="linenos">218</span></a><span class="sd">    [`dictk.translation.locate`](./translation.html#locate) finds the</span>
-</span><span id="L-219"><a href="#L-219"><span class="linenos">219</span></a><span class="sd">    nearest whole-pixel position. Second, inverse compositional</span>
-</span><span id="L-220"><a href="#L-220"><span class="linenos">220</span></a><span class="sd">    Gauss-Newton (IC-GN) refines it. IC-GN deforms a square kernel of</span>
-</span><span id="L-221"><a href="#L-221"><span class="linenos">221</span></a><span class="sd">    `reference_image`, centered on `reference_point`, by a six-parameter</span>
-</span><span id="L-222"><a href="#L-222"><span class="linenos">222</span></a><span class="sd">    affine warp. It then adjusts that warp until the warped kernel best</span>
-</span><span id="L-223"><a href="#L-223"><span class="linenos">223</span></a><span class="sd">    matches `current_image`, by zero-normalized sum of squared</span>
-</span><span id="L-224"><a href="#L-224"><span class="linenos">224</span></a><span class="sd">    differences (ZNSSD). Cubic B-spline interpolation samples</span>
-</span><span id="L-225"><a href="#L-225"><span class="linenos">225</span></a><span class="sd">    `current_image` at the warped, fractional positions.</span>
+</span><span id="L-181"><a href="#L-181"><span class="linenos">181</span></a>    <span class="n">gx</span> <span class="o">=</span> <span class="n">gradient_x</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="p">]</span>
+</span><span id="L-182"><a href="#L-182"><span class="linenos">182</span></a>    <span class="n">gy</span> <span class="o">=</span> <span class="n">gradient_y</span><span class="p">[</span><span class="n">rows</span><span class="p">,</span> <span class="n">columns</span><span class="p">]</span>
+</span><span id="L-183"><a href="#L-183"><span class="linenos">183</span></a>    <span class="n">steepest_descent</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span>
+</span><span id="L-184"><a href="#L-184"><span class="linenos">184</span></a>        <span class="p">[</span><span class="n">gx</span><span class="p">,</span> <span class="n">gx</span> <span class="o">*</span> <span class="n">dx</span><span class="p">,</span> <span class="n">gx</span> <span class="o">*</span> <span class="n">dy</span><span class="p">,</span> <span class="n">gy</span><span class="p">,</span> <span class="n">gy</span> <span class="o">*</span> <span class="n">dx</span><span class="p">,</span> <span class="n">gy</span> <span class="o">*</span> <span class="n">dy</span><span class="p">],</span> <span class="n">axis</span><span class="o">=-</span><span class="mi">1</span>
+</span><span id="L-185"><a href="#L-185"><span class="linenos">185</span></a>    <span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+</span><span id="L-186"><a href="#L-186"><span class="linenos">186</span></a>    <span class="k">if</span> <span class="ow">not</span> <span class="n">f_norm</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+</span><span id="L-187"><a href="#L-187"><span class="linenos">187</span></a>        <span class="k">return</span> <span class="n">_failed_fit</span><span class="p">(</span><span class="n">iterations</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</span><span id="L-188"><a href="#L-188"><span class="linenos">188</span></a>    <span class="k">try</span><span class="p">:</span>
+</span><span id="L-189"><a href="#L-189"><span class="linenos">189</span></a>        <span class="n">hessian_inverse</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">steepest_descent</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">steepest_descent</span><span class="p">)</span>
+</span><span id="L-190"><a href="#L-190"><span class="linenos">190</span></a>    <span class="k">except</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">LinAlgError</span><span class="p">:</span>
+</span><span id="L-191"><a href="#L-191"><span class="linenos">191</span></a>        <span class="k">return</span> <span class="n">_failed_fit</span><span class="p">(</span><span class="n">iterations</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+</span><span id="L-192"><a href="#L-192"><span class="linenos">192</span></a>
+</span><span id="L-193"><a href="#L-193"><span class="linenos">193</span></a>    <span class="k">def</span><span class="w"> </span><span class="nf">residual_at</span><span class="p">(</span><span class="n">warp</span><span class="p">):</span>
+</span><span id="L-194"><a href="#L-194"><span class="linenos">194</span></a><span class="w">        </span><span class="sd">&quot;&quot;&quot;The normalized residual, or `None` if the warped kernel&#39;s</span>
+</span><span id="L-195"><a href="#L-195"><span class="linenos">195</span></a><span class="sd">        samples are flat or not finite and cannot be normalized.&quot;&quot;&quot;</span>
+</span><span id="L-196"><a href="#L-196"><span class="linenos">196</span></a>        <span class="n">xs</span> <span class="o">=</span> <span class="n">x0</span> <span class="o">+</span> <span class="n">warp</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">dx</span> <span class="o">+</span> <span class="n">warp</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">dy</span> <span class="o">+</span> <span class="n">warp</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+</span><span id="L-197"><a href="#L-197"><span class="linenos">197</span></a>        <span class="n">ys</span> <span class="o">=</span> <span class="n">y0</span> <span class="o">+</span> <span class="n">warp</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">dx</span> <span class="o">+</span> <span class="n">warp</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]</span> <span class="o">*</span> <span class="n">dy</span> <span class="o">+</span> <span class="n">warp</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+</span><span id="L-198"><a href="#L-198"><span class="linenos">198</span></a>        <span class="n">g</span> <span class="o">=</span> <span class="n">map_coordinates</span><span class="p">(</span><span class="n">current_coefficients</span><span class="p">,</span> <span class="p">[</span><span class="n">ys</span><span class="p">,</span> <span class="n">xs</span><span class="p">],</span> <span class="n">order</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">prefilter</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span><span id="L-199"><a href="#L-199"><span class="linenos">199</span></a>        <span class="n">g</span> <span class="o">=</span> <span class="n">g</span> <span class="o">-</span> <span class="n">g</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+</span><span id="L-200"><a href="#L-200"><span class="linenos">200</span></a>        <span class="n">g_norm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">((</span><span class="n">g</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">())</span>
+</span><span id="L-201"><a href="#L-201"><span class="linenos">201</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">g_norm</span><span class="p">)</span> <span class="ow">and</span> <span class="n">g_norm</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">):</span>
+</span><span id="L-202"><a href="#L-202"><span class="linenos">202</span></a>            <span class="k">return</span> <span class="kc">None</span>
+</span><span id="L-203"><a href="#L-203"><span class="linenos">203</span></a>        <span class="k">return</span> <span class="n">f_norm</span> <span class="o">/</span> <span class="n">g_norm</span> <span class="o">*</span> <span class="n">g</span> <span class="o">-</span> <span class="n">f</span>
+</span><span id="L-204"><a href="#L-204"><span class="linenos">204</span></a>
+</span><span id="L-205"><a href="#L-205"><span class="linenos">205</span></a>    <span class="n">warp</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">initial_warp</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">float64</span><span class="p">)</span>
+</span><span id="L-206"><a href="#L-206"><span class="linenos">206</span></a>    <span class="k">for</span> <span class="n">iterations</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">max_iterations</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+</span><span id="L-207"><a href="#L-207"><span class="linenos">207</span></a>        <span class="n">residual</span> <span class="o">=</span> <span class="n">residual_at</span><span class="p">(</span><span class="n">warp</span><span class="p">)</span>
+</span><span id="L-208"><a href="#L-208"><span class="linenos">208</span></a>        <span class="k">if</span> <span class="n">residual</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-209"><a href="#L-209"><span class="linenos">209</span></a>            <span class="k">return</span> <span class="n">_failed_fit</span><span class="p">(</span><span class="n">iterations</span><span class="o">=</span><span class="n">iterations</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</span><span id="L-210"><a href="#L-210"><span class="linenos">210</span></a>        <span class="n">dp</span> <span class="o">=</span> <span class="n">hessian_inverse</span> <span class="o">@</span> <span class="p">(</span><span class="n">steepest_descent</span><span class="o">.</span><span class="n">T</span> <span class="o">@</span> <span class="n">residual</span><span class="o">.</span><span class="n">ravel</span><span class="p">())</span>
+</span><span id="L-211"><a href="#L-211"><span class="linenos">211</span></a>        <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">dp</span><span class="p">)):</span>
+</span><span id="L-212"><a href="#L-212"><span class="linenos">212</span></a>            <span class="k">return</span> <span class="n">_failed_fit</span><span class="p">(</span><span class="n">iterations</span><span class="o">=</span><span class="n">iterations</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</span><span id="L-213"><a href="#L-213"><span class="linenos">213</span></a>        <span class="n">increment</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span>
+</span><span id="L-214"><a href="#L-214"><span class="linenos">214</span></a>            <span class="p">[</span>
+</span><span id="L-215"><a href="#L-215"><span class="linenos">215</span></a>                <span class="p">[</span><span class="mf">1.0</span> <span class="o">+</span> <span class="n">dp</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">dp</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">dp</span><span class="p">[</span><span class="mi">0</span><span class="p">]],</span>
+</span><span id="L-216"><a href="#L-216"><span class="linenos">216</span></a>                <span class="p">[</span><span class="n">dp</span><span class="p">[</span><span class="mi">4</span><span class="p">],</span> <span class="mf">1.0</span> <span class="o">+</span> <span class="n">dp</span><span class="p">[</span><span class="mi">5</span><span class="p">],</span> <span class="n">dp</span><span class="p">[</span><span class="mi">3</span><span class="p">]],</span>
+</span><span id="L-217"><a href="#L-217"><span class="linenos">217</span></a>                <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">],</span>
+</span><span id="L-218"><a href="#L-218"><span class="linenos">218</span></a>            <span class="p">]</span>
+</span><span id="L-219"><a href="#L-219"><span class="linenos">219</span></a>        <span class="p">)</span>
+</span><span id="L-220"><a href="#L-220"><span class="linenos">220</span></a>        <span class="k">try</span><span class="p">:</span>
+</span><span id="L-221"><a href="#L-221"><span class="linenos">221</span></a>            <span class="n">warp</span> <span class="o">=</span> <span class="n">warp</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">increment</span><span class="p">)</span>
+</span><span id="L-222"><a href="#L-222"><span class="linenos">222</span></a>        <span class="k">except</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">LinAlgError</span><span class="p">:</span>
+</span><span id="L-223"><a href="#L-223"><span class="linenos">223</span></a>            <span class="k">return</span> <span class="n">_failed_fit</span><span class="p">(</span><span class="n">iterations</span><span class="o">=</span><span class="n">iterations</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+</span><span id="L-224"><a href="#L-224"><span class="linenos">224</span></a>        <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">dp</span><span class="p">)</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&lt;</span> <span class="n">tolerance</span><span class="p">:</span>
+</span><span id="L-225"><a href="#L-225"><span class="linenos">225</span></a>            <span class="k">break</span>
 </span><span id="L-226"><a href="#L-226"><span class="linenos">226</span></a>
-</span><span id="L-227"><a href="#L-227"><span class="linenos">227</span></a><span class="sd">    The whole-pixel stage still matches a rigid, unwarped kernel. A</span>
-</span><span id="L-228"><a href="#L-228"><span class="linenos">228</span></a><span class="sd">    deformation large enough to defeat that match, such as a stretch of</span>
-</span><span id="L-229"><a href="#L-229"><span class="linenos">229</span></a><span class="sd">    about 10% or more with shear on a fine speckle pattern, leaves IC-GN</span>
-</span><span id="L-230"><a href="#L-230"><span class="linenos">230</span></a><span class="sd">    starting too far away to converge. `fit` has no check for this.</span>
-</span><span id="L-231"><a href="#L-231"><span class="linenos">231</span></a>
-</span><span id="L-232"><a href="#L-232"><span class="linenos">232</span></a><span class="sd">    See [Kernel Warping](../getting_started/kernel_warping.html) for why</span>
-</span><span id="L-233"><a href="#L-233"><span class="linenos">233</span></a><span class="sd">    this beats phase correlation&#39;s upsampled peak, and</span>
-</span><span id="L-234"><a href="#L-234"><span class="linenos">234</span></a><span class="sd">    [`locate`](#locate) for the tracked position alone.</span>
-</span><span id="L-235"><a href="#L-235"><span class="linenos">235</span></a>
-</span><span id="L-236"><a href="#L-236"><span class="linenos">236</span></a><span class="sd">    This kernel is `2 * kernel_margin_width + 1` wide and</span>
-</span><span id="L-237"><a href="#L-237"><span class="linenos">237</span></a><span class="sd">    `2 * kernel_margin_height + 1` tall, centered exactly on</span>
-</span><span id="L-238"><a href="#L-238"><span class="linenos">238</span></a><span class="sd">    `reference_point`. That is one pixel larger than `translation.locate`&#39;s</span>
-</span><span id="L-239"><a href="#L-239"><span class="linenos">239</span></a><span class="sd">    own even kernel in each direction.</span>
+</span><span id="L-227"><a href="#L-227"><span class="linenos">227</span></a>    <span class="n">residual</span> <span class="o">=</span> <span class="n">residual_at</span><span class="p">(</span><span class="n">warp</span><span class="p">)</span>
+</span><span id="L-228"><a href="#L-228"><span class="linenos">228</span></a>    <span class="k">if</span> <span class="n">residual</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="L-229"><a href="#L-229"><span class="linenos">229</span></a>        <span class="k">return</span> <span class="n">_failed_fit</span><span class="p">(</span><span class="n">iterations</span><span class="o">=</span><span class="n">iterations</span><span class="p">)</span>
+</span><span id="L-230"><a href="#L-230"><span class="linenos">230</span></a>    <span class="n">znssd</span> <span class="o">=</span> <span class="nb">float</span><span class="p">((</span><span class="n">residual</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span> <span class="o">/</span> <span class="n">f_norm</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+</span><span id="L-231"><a href="#L-231"><span class="linenos">231</span></a>    <span class="k">return</span> <span class="n">warp</span><span class="p">,</span> <span class="n">znssd</span><span class="p">,</span> <span class="n">iterations</span>
+</span><span id="L-232"><a href="#L-232"><span class="linenos">232</span></a>
+</span><span id="L-233"><a href="#L-233"><span class="linenos">233</span></a>
+</span><span id="L-234"><a href="#L-234"><span class="linenos">234</span></a><span class="k">def</span><span class="w"> </span><span class="nf">_failed_fit</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">iterations</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
+</span><span id="L-235"><a href="#L-235"><span class="linenos">235</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;`_refine`&#39;s result for a fit that cannot continue: a warp of all</span>
+</span><span id="L-236"><a href="#L-236"><span class="linenos">236</span></a><span class="sd">    `nan`, a ZNSSD of `inf`, and the `iterations` IC-GN applied before</span>
+</span><span id="L-237"><a href="#L-237"><span class="linenos">237</span></a><span class="sd">    it stopped. `inf` ranks a failed fit below every finished one, and</span>
+</span><span id="L-238"><a href="#L-238"><span class="linenos">238</span></a><span class="sd">    `nan` carries through to a `nan` position.&quot;&quot;&quot;</span>
+</span><span id="L-239"><a href="#L-239"><span class="linenos">239</span></a>    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">inf</span><span class="p">,</span> <span class="n">iterations</span>
 </span><span id="L-240"><a href="#L-240"><span class="linenos">240</span></a>
-</span><span id="L-241"><a href="#L-241"><span class="linenos">241</span></a><span class="sd">    Args:</span>
-</span><span id="L-242"><a href="#L-242"><span class="linenos">242</span></a><span class="sd">        reference_image: The reference (undeformed) 2D grayscale image.</span>
-</span><span id="L-243"><a href="#L-243"><span class="linenos">243</span></a><span class="sd">        current_image: The current (deformed) 2D grayscale image.</span>
-</span><span id="L-244"><a href="#L-244"><span class="linenos">244</span></a><span class="sd">        reference_point: The point&#39;s fixed, known position, in</span>
-</span><span id="L-245"><a href="#L-245"><span class="linenos">245</span></a><span class="sd">            `reference_image`&#39;s pixel reference frame.</span>
-</span><span id="L-246"><a href="#L-246"><span class="linenos">246</span></a><span class="sd">        search_center: Where to center the whole-pixel search, in</span>
-</span><span id="L-247"><a href="#L-247"><span class="linenos">247</span></a><span class="sd">            `current_image`&#39;s pixel reference frame -- see</span>
-</span><span id="L-248"><a href="#L-248"><span class="linenos">248</span></a><span class="sd">            `translation.locate`&#39;s own docstring.</span>
-</span><span id="L-249"><a href="#L-249"><span class="linenos">249</span></a><span class="sd">        kernel_margin_width: Half the kernel&#39;s width, in pixels, not</span>
-</span><span id="L-250"><a href="#L-250"><span class="linenos">250</span></a><span class="sd">            counting its center column. Must be &gt;= 1.</span>
-</span><span id="L-251"><a href="#L-251"><span class="linenos">251</span></a><span class="sd">        kernel_margin_height: Half the kernel&#39;s height, in pixels, not</span>
-</span><span id="L-252"><a href="#L-252"><span class="linenos">252</span></a><span class="sd">            counting its center row. Must be &gt;= 1.</span>
-</span><span id="L-253"><a href="#L-253"><span class="linenos">253</span></a><span class="sd">        search_margin_width: Half the whole-pixel search area&#39;s width,</span>
-</span><span id="L-254"><a href="#L-254"><span class="linenos">254</span></a><span class="sd">            in pixels. Must be greater than `kernel_margin_width`.</span>
-</span><span id="L-255"><a href="#L-255"><span class="linenos">255</span></a><span class="sd">        search_margin_height: Half the whole-pixel search area&#39;s height,</span>
-</span><span id="L-256"><a href="#L-256"><span class="linenos">256</span></a><span class="sd">            in pixels. Must be greater than `kernel_margin_height`.</span>
-</span><span id="L-257"><a href="#L-257"><span class="linenos">257</span></a><span class="sd">        windowing: Passed straight through to the whole-pixel</span>
-</span><span id="L-258"><a href="#L-258"><span class="linenos">258</span></a><span class="sd">            `translation.locate` stage. Default `None` applies no</span>
-</span><span id="L-259"><a href="#L-259"><span class="linenos">259</span></a><span class="sd">            windowing. IC-GN itself never windows.</span>
-</span><span id="L-260"><a href="#L-260"><span class="linenos">260</span></a><span class="sd">        max_iterations: The most IC-GN updates to apply. Default `50`.</span>
-</span><span id="L-261"><a href="#L-261"><span class="linenos">261</span></a><span class="sd">            Must be &gt;= 1.</span>
-</span><span id="L-262"><a href="#L-262"><span class="linenos">262</span></a><span class="sd">        tolerance: IC-GN stops once every warp parameter&#39;s update falls</span>
-</span><span id="L-263"><a href="#L-263"><span class="linenos">263</span></a><span class="sd">            below this. Default `1e-6`. Must be &gt; 0.</span>
-</span><span id="L-264"><a href="#L-264"><span class="linenos">264</span></a>
-</span><span id="L-265"><a href="#L-265"><span class="linenos">265</span></a><span class="sd">    Returns:</span>
-</span><span id="L-266"><a href="#L-266"><span class="linenos">266</span></a><span class="sd">        The 3x3 warp matrix</span>
-</span><span id="L-267"><a href="#L-267"><span class="linenos">267</span></a>
-</span><span id="L-268"><a href="#L-268"><span class="linenos">268</span></a><span class="sd">            [[1 + u_x, u_y,     u],</span>
-</span><span id="L-269"><a href="#L-269"><span class="linenos">269</span></a><span class="sd">             [v_x,     1 + v_y, v],</span>
-</span><span id="L-270"><a href="#L-270"><span class="linenos">270</span></a><span class="sd">             [0,       0,       1]]</span>
-</span><span id="L-271"><a href="#L-271"><span class="linenos">271</span></a>
-</span><span id="L-272"><a href="#L-272"><span class="linenos">272</span></a><span class="sd">        It maps a pixel&#39;s offset `(dx, dy, 1)` from `reference_point`</span>
-</span><span id="L-273"><a href="#L-273"><span class="linenos">273</span></a><span class="sd">        in `reference_image` to that pixel&#39;s offset from</span>
-</span><span id="L-274"><a href="#L-274"><span class="linenos">274</span></a><span class="sd">        `reference_point` in `current_image`. `(u, v)` is the tracked</span>
-</span><span id="L-275"><a href="#L-275"><span class="linenos">275</span></a><span class="sd">        displacement. `u_x`, `u_y`, `v_x`, `v_y` are the displacement</span>
-</span><span id="L-276"><a href="#L-276"><span class="linenos">276</span></a><span class="sd">        gradients across the kernel.</span>
-</span><span id="L-277"><a href="#L-277"><span class="linenos">277</span></a>
-</span><span id="L-278"><a href="#L-278"><span class="linenos">278</span></a><span class="sd">    Raises:</span>
-</span><span id="L-279"><a href="#L-279"><span class="linenos">279</span></a><span class="sd">        ValueError: If any margin fails `translation.locate`&#39;s own</span>
-</span><span id="L-280"><a href="#L-280"><span class="linenos">280</span></a><span class="sd">            checks, `max_iterations` is less than 1, or `tolerance` is</span>
-</span><span id="L-281"><a href="#L-281"><span class="linenos">281</span></a><span class="sd">            not positive.</span>
-</span><span id="L-282"><a href="#L-282"><span class="linenos">282</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="L-283"><a href="#L-283"><span class="linenos">283</span></a>    <span class="k">if</span> <span class="n">max_iterations</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
-</span><span id="L-284"><a href="#L-284"><span class="linenos">284</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;max_iterations </span><span class="si">{</span><span class="n">max_iterations</span><span class="si">}</span><span class="s2"> must be &gt;= 1&quot;</span><span class="p">)</span>
-</span><span id="L-285"><a href="#L-285"><span class="linenos">285</span></a>    <span class="k">if</span> <span class="n">tolerance</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-</span><span id="L-286"><a href="#L-286"><span class="linenos">286</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;tolerance </span><span class="si">{</span><span class="n">tolerance</span><span class="si">}</span><span class="s2"> must be &gt; 0&quot;</span><span class="p">)</span>
-</span><span id="L-287"><a href="#L-287"><span class="linenos">287</span></a>
-</span><span id="L-288"><a href="#L-288"><span class="linenos">288</span></a>    <span class="n">start</span> <span class="o">=</span> <span class="n">translation</span><span class="o">.</span><span class="n">locate</span><span class="p">(</span>
-</span><span id="L-289"><a href="#L-289"><span class="linenos">289</span></a>        <span class="n">reference_image</span><span class="o">=</span><span class="n">reference_image</span><span class="p">,</span>
-</span><span id="L-290"><a href="#L-290"><span class="linenos">290</span></a>        <span class="n">current_image</span><span class="o">=</span><span class="n">current_image</span><span class="p">,</span>
-</span><span id="L-291"><a href="#L-291"><span class="linenos">291</span></a>        <span class="n">reference_point</span><span class="o">=</span><span class="n">reference_point</span><span class="p">,</span>
-</span><span id="L-292"><a href="#L-292"><span class="linenos">292</span></a>        <span class="n">search_center</span><span class="o">=</span><span class="n">search_center</span><span class="p">,</span>
-</span><span id="L-293"><a href="#L-293"><span class="linenos">293</span></a>        <span class="n">kernel_margin_width</span><span class="o">=</span><span class="n">kernel_margin_width</span><span class="p">,</span>
-</span><span id="L-294"><a href="#L-294"><span class="linenos">294</span></a>        <span class="n">kernel_margin_height</span><span class="o">=</span><span class="n">kernel_margin_height</span><span class="p">,</span>
-</span><span id="L-295"><a href="#L-295"><span class="linenos">295</span></a>        <span class="n">search_margin_width</span><span class="o">=</span><span class="n">search_margin_width</span><span class="p">,</span>
-</span><span id="L-296"><a href="#L-296"><span class="linenos">296</span></a>        <span class="n">search_margin_height</span><span class="o">=</span><span class="n">search_margin_height</span><span class="p">,</span>
-</span><span id="L-297"><a href="#L-297"><span class="linenos">297</span></a>        <span class="n">windowing</span><span class="o">=</span><span class="n">windowing</span><span class="p">,</span>
-</span><span id="L-298"><a href="#L-298"><span class="linenos">298</span></a>    <span class="p">)</span>
-</span><span id="L-299"><a href="#L-299"><span class="linenos">299</span></a>    <span class="n">fitted</span><span class="p">,</span> <span class="n">_znssd</span><span class="p">,</span> <span class="n">_iterations</span> <span class="o">=</span> <span class="n">_refine</span><span class="p">(</span>
-</span><span id="L-300"><a href="#L-300"><span class="linenos">300</span></a>        <span class="n">reference_image</span><span class="o">=</span><span class="n">reference_image</span><span class="p">,</span>
-</span><span id="L-301"><a href="#L-301"><span class="linenos">301</span></a>        <span class="n">reference_gradients</span><span class="o">=</span><span class="n">_gradients</span><span class="p">(</span><span class="n">reference_image</span><span class="p">),</span>
-</span><span id="L-302"><a href="#L-302"><span class="linenos">302</span></a>        <span class="n">current_coefficients</span><span class="o">=</span><span class="n">_spline_coefficients</span><span class="p">(</span><span class="n">current_image</span><span class="p">),</span>
-</span><span id="L-303"><a href="#L-303"><span class="linenos">303</span></a>        <span class="n">reference_point</span><span class="o">=</span><span class="n">reference_point</span><span class="p">,</span>
-</span><span id="L-304"><a href="#L-304"><span class="linenos">304</span></a>        <span class="n">initial_warp</span><span class="o">=</span><span class="n">_translation_warp</span><span class="p">(</span><span class="n">reference_point</span><span class="o">=</span><span class="n">reference_point</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">),</span>
-</span><span id="L-305"><a href="#L-305"><span class="linenos">305</span></a>        <span class="n">kernel_margin_width</span><span class="o">=</span><span class="n">kernel_margin_width</span><span class="p">,</span>
-</span><span id="L-306"><a href="#L-306"><span class="linenos">306</span></a>        <span class="n">kernel_margin_height</span><span class="o">=</span><span class="n">kernel_margin_height</span><span class="p">,</span>
-</span><span id="L-307"><a href="#L-307"><span class="linenos">307</span></a>        <span class="n">max_iterations</span><span class="o">=</span><span class="n">max_iterations</span><span class="p">,</span>
-</span><span id="L-308"><a href="#L-308"><span class="linenos">308</span></a>        <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span><span class="p">,</span>
-</span><span id="L-309"><a href="#L-309"><span class="linenos">309</span></a>    <span class="p">)</span>
-</span><span id="L-310"><a href="#L-310"><span class="linenos">310</span></a>    <span class="k">return</span> <span class="n">fitted</span>
-</span><span id="L-311"><a href="#L-311"><span class="linenos">311</span></a>
-</span><span id="L-312"><a href="#L-312"><span class="linenos">312</span></a>
-</span><span id="L-313"><a href="#L-313"><span class="linenos">313</span></a><span class="k">def</span><span class="w"> </span><span class="nf">locate</span><span class="p">(</span>
-</span><span id="L-314"><a href="#L-314"><span class="linenos">314</span></a>    <span class="o">*</span><span class="p">,</span>
-</span><span id="L-315"><a href="#L-315"><span class="linenos">315</span></a>    <span class="n">reference_image</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-</span><span id="L-316"><a href="#L-316"><span class="linenos">316</span></a>    <span class="n">current_image</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-</span><span id="L-317"><a href="#L-317"><span class="linenos">317</span></a>    <span class="n">reference_point</span><span class="p">:</span> <span class="n">PixelCoordinate</span><span class="p">,</span>
-</span><span id="L-318"><a href="#L-318"><span class="linenos">318</span></a>    <span class="n">search_center</span><span class="p">:</span> <span class="n">PixelCoordinate</span><span class="p">,</span>
-</span><span id="L-319"><a href="#L-319"><span class="linenos">319</span></a>    <span class="n">kernel_margin_width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="L-320"><a href="#L-320"><span class="linenos">320</span></a>    <span class="n">kernel_margin_height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="L-321"><a href="#L-321"><span class="linenos">321</span></a>    <span class="n">search_margin_width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="L-322"><a href="#L-322"><span class="linenos">322</span></a>    <span class="n">search_margin_height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="L-323"><a href="#L-323"><span class="linenos">323</span></a>    <span class="n">windowing</span><span class="p">:</span> <span class="n">WindowingMethod</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="L-324"><a href="#L-324"><span class="linenos">324</span></a>    <span class="n">max_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
-</span><span id="L-325"><a href="#L-325"><span class="linenos">325</span></a>    <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-6</span><span class="p">,</span>
-</span><span id="L-326"><a href="#L-326"><span class="linenos">326</span></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SubpixelCoordinate</span><span class="p">:</span>
-</span><span id="L-327"><a href="#L-327"><span class="linenos">327</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Subpixel point tracking by warping an affine kernel, free of the</span>
-</span><span id="L-328"><a href="#L-328"><span class="linenos">328</span></a><span class="sd">    pixel-locking bias of</span>
-</span><span id="L-329"><a href="#L-329"><span class="linenos">329</span></a><span class="sd">    [`dictk.translation.locate_subpixel`](./translation.html#locate_subpixel).</span>
-</span><span id="L-330"><a href="#L-330"><span class="linenos">330</span></a>
-</span><span id="L-331"><a href="#L-331"><span class="linenos">331</span></a><span class="sd">    Runs [`fit`](#fit) and returns only the fitted warp&#39;s translation,</span>
-</span><span id="L-332"><a href="#L-332"><span class="linenos">332</span></a><span class="sd">    as a position. Every argument passes straight through to `fit` --</span>
-</span><span id="L-333"><a href="#L-333"><span class="linenos">333</span></a><span class="sd">    see its own docstring for each one, and for the method.</span>
+</span><span id="L-241"><a href="#L-241"><span class="linenos">241</span></a>
+</span><span id="L-242"><a href="#L-242"><span class="linenos">242</span></a><span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span>
+</span><span id="L-243"><a href="#L-243"><span class="linenos">243</span></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="L-244"><a href="#L-244"><span class="linenos">244</span></a>    <span class="n">reference_image</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+</span><span id="L-245"><a href="#L-245"><span class="linenos">245</span></a>    <span class="n">current_image</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+</span><span id="L-246"><a href="#L-246"><span class="linenos">246</span></a>    <span class="n">reference_point</span><span class="p">:</span> <span class="n">PixelCoordinate</span><span class="p">,</span>
+</span><span id="L-247"><a href="#L-247"><span class="linenos">247</span></a>    <span class="n">search_center</span><span class="p">:</span> <span class="n">PixelCoordinate</span><span class="p">,</span>
+</span><span id="L-248"><a href="#L-248"><span class="linenos">248</span></a>    <span class="n">kernel_margin_width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="L-249"><a href="#L-249"><span class="linenos">249</span></a>    <span class="n">kernel_margin_height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="L-250"><a href="#L-250"><span class="linenos">250</span></a>    <span class="n">search_margin_width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="L-251"><a href="#L-251"><span class="linenos">251</span></a>    <span class="n">search_margin_height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="L-252"><a href="#L-252"><span class="linenos">252</span></a>    <span class="n">windowing</span><span class="p">:</span> <span class="n">WindowingMethod</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="L-253"><a href="#L-253"><span class="linenos">253</span></a>    <span class="n">max_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+</span><span id="L-254"><a href="#L-254"><span class="linenos">254</span></a>    <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-6</span><span class="p">,</span>
+</span><span id="L-255"><a href="#L-255"><span class="linenos">255</span></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+</span><span id="L-256"><a href="#L-256"><span class="linenos">256</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Fit the affine warp that carries a kernel of `reference_image`</span>
+</span><span id="L-257"><a href="#L-257"><span class="linenos">257</span></a><span class="sd">    onto `current_image`.</span>
+</span><span id="L-258"><a href="#L-258"><span class="linenos">258</span></a>
+</span><span id="L-259"><a href="#L-259"><span class="linenos">259</span></a><span class="sd">    Two stages. First,</span>
+</span><span id="L-260"><a href="#L-260"><span class="linenos">260</span></a><span class="sd">    [`dictk.translation.locate`](./translation.html#locate) finds the</span>
+</span><span id="L-261"><a href="#L-261"><span class="linenos">261</span></a><span class="sd">    nearest whole-pixel position. Second, inverse compositional</span>
+</span><span id="L-262"><a href="#L-262"><span class="linenos">262</span></a><span class="sd">    Gauss-Newton (IC-GN) refines it. IC-GN deforms a square kernel of</span>
+</span><span id="L-263"><a href="#L-263"><span class="linenos">263</span></a><span class="sd">    `reference_image`, centered on `reference_point`, by a six-parameter</span>
+</span><span id="L-264"><a href="#L-264"><span class="linenos">264</span></a><span class="sd">    affine warp. It then adjusts that warp until the warped kernel best</span>
+</span><span id="L-265"><a href="#L-265"><span class="linenos">265</span></a><span class="sd">    matches `current_image`, by zero-normalized sum of squared</span>
+</span><span id="L-266"><a href="#L-266"><span class="linenos">266</span></a><span class="sd">    differences (ZNSSD). Cubic B-spline interpolation samples</span>
+</span><span id="L-267"><a href="#L-267"><span class="linenos">267</span></a><span class="sd">    `current_image` at the warped, fractional positions.</span>
+</span><span id="L-268"><a href="#L-268"><span class="linenos">268</span></a>
+</span><span id="L-269"><a href="#L-269"><span class="linenos">269</span></a><span class="sd">    The whole-pixel stage still matches a rigid, unwarped kernel. A</span>
+</span><span id="L-270"><a href="#L-270"><span class="linenos">270</span></a><span class="sd">    deformation large enough to defeat that match, such as a stretch of</span>
+</span><span id="L-271"><a href="#L-271"><span class="linenos">271</span></a><span class="sd">    about 10% or more with shear on a fine speckle pattern, leaves IC-GN</span>
+</span><span id="L-272"><a href="#L-272"><span class="linenos">272</span></a><span class="sd">    starting too far away to converge. `fit` has no check for this.</span>
+</span><span id="L-273"><a href="#L-273"><span class="linenos">273</span></a>
+</span><span id="L-274"><a href="#L-274"><span class="linenos">274</span></a><span class="sd">    Failed fits: some fits cannot finish. The reference kernel may be</span>
+</span><span id="L-275"><a href="#L-275"><span class="linenos">275</span></a><span class="sd">    flat, with no texture to fit. IC-GN may also diverge and carry the</span>
+</span><span id="L-276"><a href="#L-276"><span class="linenos">276</span></a><span class="sd">    kernel onto a flat patch of `current_image`, or off the image,</span>
+</span><span id="L-277"><a href="#L-277"><span class="linenos">277</span></a><span class="sd">    where every sample reads 0. Either way the kernel&#39;s intensities</span>
+</span><span id="L-278"><a href="#L-278"><span class="linenos">278</span></a><span class="sd">    cannot be normalized and the update cannot be solved. `fit` then</span>
+</span><span id="L-279"><a href="#L-279"><span class="linenos">279</span></a><span class="sd">    returns a 3x3 matrix of all `nan` rather than raising, so a batch</span>
+</span><span id="L-280"><a href="#L-280"><span class="linenos">280</span></a><span class="sd">    caller such as</span>
+</span><span id="L-281"><a href="#L-281"><span class="linenos">281</span></a><span class="sd">    [`dictk.grid.locate_warp`](./grid.html#locate_warp) keeps every</span>
+</span><span id="L-282"><a href="#L-282"><span class="linenos">282</span></a><span class="sd">    other point&#39;s result. Test for it with `np.isnan(warp).any()`.</span>
+</span><span id="L-283"><a href="#L-283"><span class="linenos">283</span></a>
+</span><span id="L-284"><a href="#L-284"><span class="linenos">284</span></a><span class="sd">    A fit that finishes is not always correct. IC-GN can converge on</span>
+</span><span id="L-285"><a href="#L-285"><span class="linenos">285</span></a><span class="sd">    the wrong speckles and return finite, wrong numbers. `fit` has no</span>
+</span><span id="L-286"><a href="#L-286"><span class="linenos">286</span></a><span class="sd">    check for that either. See [Kernel</span>
+</span><span id="L-287"><a href="#L-287"><span class="linenos">287</span></a><span class="sd">    Warping](../../prediction_improvement/kernel_warping.html#failed-fits).</span>
+</span><span id="L-288"><a href="#L-288"><span class="linenos">288</span></a>
+</span><span id="L-289"><a href="#L-289"><span class="linenos">289</span></a><span class="sd">    See [Kernel Warping](../../prediction_improvement/kernel_warping.html) for why</span>
+</span><span id="L-290"><a href="#L-290"><span class="linenos">290</span></a><span class="sd">    this beats phase correlation&#39;s upsampled peak, and</span>
+</span><span id="L-291"><a href="#L-291"><span class="linenos">291</span></a><span class="sd">    [`locate`](#locate) for the tracked position alone.</span>
+</span><span id="L-292"><a href="#L-292"><span class="linenos">292</span></a>
+</span><span id="L-293"><a href="#L-293"><span class="linenos">293</span></a><span class="sd">    This kernel is `2 * kernel_margin_width + 1` wide and</span>
+</span><span id="L-294"><a href="#L-294"><span class="linenos">294</span></a><span class="sd">    `2 * kernel_margin_height + 1` tall, centered exactly on</span>
+</span><span id="L-295"><a href="#L-295"><span class="linenos">295</span></a><span class="sd">    `reference_point`. That is one pixel larger than `translation.locate`&#39;s</span>
+</span><span id="L-296"><a href="#L-296"><span class="linenos">296</span></a><span class="sd">    own even kernel in each direction.</span>
+</span><span id="L-297"><a href="#L-297"><span class="linenos">297</span></a>
+</span><span id="L-298"><a href="#L-298"><span class="linenos">298</span></a><span class="sd">    Args:</span>
+</span><span id="L-299"><a href="#L-299"><span class="linenos">299</span></a><span class="sd">        reference_image: The reference (undeformed) 2D grayscale image.</span>
+</span><span id="L-300"><a href="#L-300"><span class="linenos">300</span></a><span class="sd">        current_image: The current (deformed) 2D grayscale image.</span>
+</span><span id="L-301"><a href="#L-301"><span class="linenos">301</span></a><span class="sd">        reference_point: The point&#39;s fixed, known position, in</span>
+</span><span id="L-302"><a href="#L-302"><span class="linenos">302</span></a><span class="sd">            `reference_image`&#39;s pixel reference frame.</span>
+</span><span id="L-303"><a href="#L-303"><span class="linenos">303</span></a><span class="sd">        search_center: Where to center the whole-pixel search, in</span>
+</span><span id="L-304"><a href="#L-304"><span class="linenos">304</span></a><span class="sd">            `current_image`&#39;s pixel reference frame -- see</span>
+</span><span id="L-305"><a href="#L-305"><span class="linenos">305</span></a><span class="sd">            `translation.locate`&#39;s own docstring.</span>
+</span><span id="L-306"><a href="#L-306"><span class="linenos">306</span></a><span class="sd">        kernel_margin_width: Half the kernel&#39;s width, in pixels, not</span>
+</span><span id="L-307"><a href="#L-307"><span class="linenos">307</span></a><span class="sd">            counting its center column. Must be &gt;= 1.</span>
+</span><span id="L-308"><a href="#L-308"><span class="linenos">308</span></a><span class="sd">        kernel_margin_height: Half the kernel&#39;s height, in pixels, not</span>
+</span><span id="L-309"><a href="#L-309"><span class="linenos">309</span></a><span class="sd">            counting its center row. Must be &gt;= 1.</span>
+</span><span id="L-310"><a href="#L-310"><span class="linenos">310</span></a><span class="sd">        search_margin_width: Half the whole-pixel search area&#39;s width,</span>
+</span><span id="L-311"><a href="#L-311"><span class="linenos">311</span></a><span class="sd">            in pixels. Must be greater than `kernel_margin_width`.</span>
+</span><span id="L-312"><a href="#L-312"><span class="linenos">312</span></a><span class="sd">        search_margin_height: Half the whole-pixel search area&#39;s height,</span>
+</span><span id="L-313"><a href="#L-313"><span class="linenos">313</span></a><span class="sd">            in pixels. Must be greater than `kernel_margin_height`.</span>
+</span><span id="L-314"><a href="#L-314"><span class="linenos">314</span></a><span class="sd">        windowing: Passed straight through to the whole-pixel</span>
+</span><span id="L-315"><a href="#L-315"><span class="linenos">315</span></a><span class="sd">            `translation.locate` stage. Default `None` applies no</span>
+</span><span id="L-316"><a href="#L-316"><span class="linenos">316</span></a><span class="sd">            windowing. IC-GN itself never windows.</span>
+</span><span id="L-317"><a href="#L-317"><span class="linenos">317</span></a><span class="sd">        max_iterations: The most IC-GN updates to apply. Default `50`.</span>
+</span><span id="L-318"><a href="#L-318"><span class="linenos">318</span></a><span class="sd">            Must be &gt;= 1.</span>
+</span><span id="L-319"><a href="#L-319"><span class="linenos">319</span></a><span class="sd">        tolerance: IC-GN stops once every warp parameter&#39;s update falls</span>
+</span><span id="L-320"><a href="#L-320"><span class="linenos">320</span></a><span class="sd">            below this. Default `1e-6`. Must be &gt; 0.</span>
+</span><span id="L-321"><a href="#L-321"><span class="linenos">321</span></a>
+</span><span id="L-322"><a href="#L-322"><span class="linenos">322</span></a><span class="sd">    Returns:</span>
+</span><span id="L-323"><a href="#L-323"><span class="linenos">323</span></a><span class="sd">        The 3x3 warp matrix</span>
+</span><span id="L-324"><a href="#L-324"><span class="linenos">324</span></a>
+</span><span id="L-325"><a href="#L-325"><span class="linenos">325</span></a><span class="sd">            [[1 + u_x, u_y,     u],</span>
+</span><span id="L-326"><a href="#L-326"><span class="linenos">326</span></a><span class="sd">             [v_x,     1 + v_y, v],</span>
+</span><span id="L-327"><a href="#L-327"><span class="linenos">327</span></a><span class="sd">             [0,       0,       1]]</span>
+</span><span id="L-328"><a href="#L-328"><span class="linenos">328</span></a>
+</span><span id="L-329"><a href="#L-329"><span class="linenos">329</span></a><span class="sd">        It maps a pixel&#39;s offset `(dx, dy, 1)` from `reference_point`</span>
+</span><span id="L-330"><a href="#L-330"><span class="linenos">330</span></a><span class="sd">        in `reference_image` to that pixel&#39;s offset from</span>
+</span><span id="L-331"><a href="#L-331"><span class="linenos">331</span></a><span class="sd">        `reference_point` in `current_image`. `(u, v)` is the tracked</span>
+</span><span id="L-332"><a href="#L-332"><span class="linenos">332</span></a><span class="sd">        displacement. `u_x`, `u_y`, `v_x`, `v_y` are the displacement</span>
+</span><span id="L-333"><a href="#L-333"><span class="linenos">333</span></a><span class="sd">        gradients across the kernel.</span>
 </span><span id="L-334"><a href="#L-334"><span class="linenos">334</span></a>
-</span><span id="L-335"><a href="#L-335"><span class="linenos">335</span></a><span class="sd">    Returns:</span>
-</span><span id="L-336"><a href="#L-336"><span class="linenos">336</span></a><span class="sd">        The point&#39;s location, in `current_image`&#39;s pixel reference</span>
-</span><span id="L-337"><a href="#L-337"><span class="linenos">337</span></a><span class="sd">        frame, generally fractional.</span>
-</span><span id="L-338"><a href="#L-338"><span class="linenos">338</span></a>
-</span><span id="L-339"><a href="#L-339"><span class="linenos">339</span></a><span class="sd">    Raises:</span>
-</span><span id="L-340"><a href="#L-340"><span class="linenos">340</span></a><span class="sd">        ValueError: Under the same conditions as `fit`.</span>
-</span><span id="L-341"><a href="#L-341"><span class="linenos">341</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="L-342"><a href="#L-342"><span class="linenos">342</span></a>    <span class="n">warp</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span>
-</span><span id="L-343"><a href="#L-343"><span class="linenos">343</span></a>        <span class="n">reference_image</span><span class="o">=</span><span class="n">reference_image</span><span class="p">,</span>
-</span><span id="L-344"><a href="#L-344"><span class="linenos">344</span></a>        <span class="n">current_image</span><span class="o">=</span><span class="n">current_image</span><span class="p">,</span>
-</span><span id="L-345"><a href="#L-345"><span class="linenos">345</span></a>        <span class="n">reference_point</span><span class="o">=</span><span class="n">reference_point</span><span class="p">,</span>
-</span><span id="L-346"><a href="#L-346"><span class="linenos">346</span></a>        <span class="n">search_center</span><span class="o">=</span><span class="n">search_center</span><span class="p">,</span>
-</span><span id="L-347"><a href="#L-347"><span class="linenos">347</span></a>        <span class="n">kernel_margin_width</span><span class="o">=</span><span class="n">kernel_margin_width</span><span class="p">,</span>
-</span><span id="L-348"><a href="#L-348"><span class="linenos">348</span></a>        <span class="n">kernel_margin_height</span><span class="o">=</span><span class="n">kernel_margin_height</span><span class="p">,</span>
-</span><span id="L-349"><a href="#L-349"><span class="linenos">349</span></a>        <span class="n">search_margin_width</span><span class="o">=</span><span class="n">search_margin_width</span><span class="p">,</span>
-</span><span id="L-350"><a href="#L-350"><span class="linenos">350</span></a>        <span class="n">search_margin_height</span><span class="o">=</span><span class="n">search_margin_height</span><span class="p">,</span>
-</span><span id="L-351"><a href="#L-351"><span class="linenos">351</span></a>        <span class="n">windowing</span><span class="o">=</span><span class="n">windowing</span><span class="p">,</span>
-</span><span id="L-352"><a href="#L-352"><span class="linenos">352</span></a>        <span class="n">max_iterations</span><span class="o">=</span><span class="n">max_iterations</span><span class="p">,</span>
-</span><span id="L-353"><a href="#L-353"><span class="linenos">353</span></a>        <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span><span class="p">,</span>
-</span><span id="L-354"><a href="#L-354"><span class="linenos">354</span></a>    <span class="p">)</span>
-</span><span id="L-355"><a href="#L-355"><span class="linenos">355</span></a>    <span class="k">return</span> <span class="n">SubpixelCoordinate</span><span class="p">(</span>
-</span><span id="L-356"><a href="#L-356"><span class="linenos">356</span></a>        <span class="n">x</span><span class="o">=</span><span class="n">reference_point</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">warp</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">y</span><span class="o">=</span><span class="n">reference_point</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">warp</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
-</span><span id="L-357"><a href="#L-357"><span class="linenos">357</span></a>    <span class="p">)</span>
+</span><span id="L-335"><a href="#L-335"><span class="linenos">335</span></a><span class="sd">        A failed fit returns a matrix of all `nan` instead. See</span>
+</span><span id="L-336"><a href="#L-336"><span class="linenos">336</span></a><span class="sd">        &quot;Failed fits&quot; above.</span>
+</span><span id="L-337"><a href="#L-337"><span class="linenos">337</span></a>
+</span><span id="L-338"><a href="#L-338"><span class="linenos">338</span></a><span class="sd">    Raises:</span>
+</span><span id="L-339"><a href="#L-339"><span class="linenos">339</span></a><span class="sd">        ValueError: If any margin fails `translation.locate`&#39;s own</span>
+</span><span id="L-340"><a href="#L-340"><span class="linenos">340</span></a><span class="sd">            checks, `max_iterations` is less than 1, or `tolerance` is</span>
+</span><span id="L-341"><a href="#L-341"><span class="linenos">341</span></a><span class="sd">            not positive. A failed fit does not raise.</span>
+</span><span id="L-342"><a href="#L-342"><span class="linenos">342</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="L-343"><a href="#L-343"><span class="linenos">343</span></a>    <span class="n">fitted</span><span class="p">,</span> <span class="n">_znssd</span> <span class="o">=</span> <span class="n">_fit</span><span class="p">(</span>
+</span><span id="L-344"><a href="#L-344"><span class="linenos">344</span></a>        <span class="n">reference_image</span><span class="o">=</span><span class="n">reference_image</span><span class="p">,</span>
+</span><span id="L-345"><a href="#L-345"><span class="linenos">345</span></a>        <span class="n">current_image</span><span class="o">=</span><span class="n">current_image</span><span class="p">,</span>
+</span><span id="L-346"><a href="#L-346"><span class="linenos">346</span></a>        <span class="n">reference_point</span><span class="o">=</span><span class="n">reference_point</span><span class="p">,</span>
+</span><span id="L-347"><a href="#L-347"><span class="linenos">347</span></a>        <span class="n">search_center</span><span class="o">=</span><span class="n">search_center</span><span class="p">,</span>
+</span><span id="L-348"><a href="#L-348"><span class="linenos">348</span></a>        <span class="n">kernel_margin_width</span><span class="o">=</span><span class="n">kernel_margin_width</span><span class="p">,</span>
+</span><span id="L-349"><a href="#L-349"><span class="linenos">349</span></a>        <span class="n">kernel_margin_height</span><span class="o">=</span><span class="n">kernel_margin_height</span><span class="p">,</span>
+</span><span id="L-350"><a href="#L-350"><span class="linenos">350</span></a>        <span class="n">search_margin_width</span><span class="o">=</span><span class="n">search_margin_width</span><span class="p">,</span>
+</span><span id="L-351"><a href="#L-351"><span class="linenos">351</span></a>        <span class="n">search_margin_height</span><span class="o">=</span><span class="n">search_margin_height</span><span class="p">,</span>
+</span><span id="L-352"><a href="#L-352"><span class="linenos">352</span></a>        <span class="n">windowing</span><span class="o">=</span><span class="n">windowing</span><span class="p">,</span>
+</span><span id="L-353"><a href="#L-353"><span class="linenos">353</span></a>        <span class="n">max_iterations</span><span class="o">=</span><span class="n">max_iterations</span><span class="p">,</span>
+</span><span id="L-354"><a href="#L-354"><span class="linenos">354</span></a>        <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span><span class="p">,</span>
+</span><span id="L-355"><a href="#L-355"><span class="linenos">355</span></a>    <span class="p">)</span>
+</span><span id="L-356"><a href="#L-356"><span class="linenos">356</span></a>    <span class="k">return</span> <span class="n">fitted</span>
+</span><span id="L-357"><a href="#L-357"><span class="linenos">357</span></a>
+</span><span id="L-358"><a href="#L-358"><span class="linenos">358</span></a>
+</span><span id="L-359"><a href="#L-359"><span class="linenos">359</span></a><span class="k">def</span><span class="w"> </span><span class="nf">_fit</span><span class="p">(</span>
+</span><span id="L-360"><a href="#L-360"><span class="linenos">360</span></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="L-361"><a href="#L-361"><span class="linenos">361</span></a>    <span class="n">reference_image</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+</span><span id="L-362"><a href="#L-362"><span class="linenos">362</span></a>    <span class="n">current_image</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+</span><span id="L-363"><a href="#L-363"><span class="linenos">363</span></a>    <span class="n">reference_point</span><span class="p">:</span> <span class="n">PixelCoordinate</span><span class="p">,</span>
+</span><span id="L-364"><a href="#L-364"><span class="linenos">364</span></a>    <span class="n">search_center</span><span class="p">:</span> <span class="n">PixelCoordinate</span><span class="p">,</span>
+</span><span id="L-365"><a href="#L-365"><span class="linenos">365</span></a>    <span class="n">kernel_margin_width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="L-366"><a href="#L-366"><span class="linenos">366</span></a>    <span class="n">kernel_margin_height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="L-367"><a href="#L-367"><span class="linenos">367</span></a>    <span class="n">search_margin_width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="L-368"><a href="#L-368"><span class="linenos">368</span></a>    <span class="n">search_margin_height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="L-369"><a href="#L-369"><span class="linenos">369</span></a>    <span class="n">windowing</span><span class="p">:</span> <span class="n">WindowingMethod</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="L-370"><a href="#L-370"><span class="linenos">370</span></a>    <span class="n">max_iterations</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="L-371"><a href="#L-371"><span class="linenos">371</span></a>    <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
+</span><span id="L-372"><a href="#L-372"><span class="linenos">372</span></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+</span><span id="L-373"><a href="#L-373"><span class="linenos">373</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;`fit`&#39;s two stages, returning the fitted warp and its ZNSSD.</span>
+</span><span id="L-374"><a href="#L-374"><span class="linenos">374</span></a><span class="sd">    `fit` keeps only the warp, and `locate` keeps both.&quot;&quot;&quot;</span>
+</span><span id="L-375"><a href="#L-375"><span class="linenos">375</span></a>    <span class="k">if</span> <span class="n">max_iterations</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+</span><span id="L-376"><a href="#L-376"><span class="linenos">376</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;max_iterations </span><span class="si">{</span><span class="n">max_iterations</span><span class="si">}</span><span class="s2"> must be &gt;= 1&quot;</span><span class="p">)</span>
+</span><span id="L-377"><a href="#L-377"><span class="linenos">377</span></a>    <span class="k">if</span> <span class="n">tolerance</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+</span><span id="L-378"><a href="#L-378"><span class="linenos">378</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;tolerance </span><span class="si">{</span><span class="n">tolerance</span><span class="si">}</span><span class="s2"> must be &gt; 0&quot;</span><span class="p">)</span>
+</span><span id="L-379"><a href="#L-379"><span class="linenos">379</span></a>
+</span><span id="L-380"><a href="#L-380"><span class="linenos">380</span></a>    <span class="n">start</span> <span class="o">=</span> <span class="n">translation</span><span class="o">.</span><span class="n">locate</span><span class="p">(</span>
+</span><span id="L-381"><a href="#L-381"><span class="linenos">381</span></a>        <span class="n">reference_image</span><span class="o">=</span><span class="n">reference_image</span><span class="p">,</span>
+</span><span id="L-382"><a href="#L-382"><span class="linenos">382</span></a>        <span class="n">current_image</span><span class="o">=</span><span class="n">current_image</span><span class="p">,</span>
+</span><span id="L-383"><a href="#L-383"><span class="linenos">383</span></a>        <span class="n">reference_point</span><span class="o">=</span><span class="n">reference_point</span><span class="p">,</span>
+</span><span id="L-384"><a href="#L-384"><span class="linenos">384</span></a>        <span class="n">search_center</span><span class="o">=</span><span class="n">search_center</span><span class="p">,</span>
+</span><span id="L-385"><a href="#L-385"><span class="linenos">385</span></a>        <span class="n">kernel_margin_width</span><span class="o">=</span><span class="n">kernel_margin_width</span><span class="p">,</span>
+</span><span id="L-386"><a href="#L-386"><span class="linenos">386</span></a>        <span class="n">kernel_margin_height</span><span class="o">=</span><span class="n">kernel_margin_height</span><span class="p">,</span>
+</span><span id="L-387"><a href="#L-387"><span class="linenos">387</span></a>        <span class="n">search_margin_width</span><span class="o">=</span><span class="n">search_margin_width</span><span class="p">,</span>
+</span><span id="L-388"><a href="#L-388"><span class="linenos">388</span></a>        <span class="n">search_margin_height</span><span class="o">=</span><span class="n">search_margin_height</span><span class="p">,</span>
+</span><span id="L-389"><a href="#L-389"><span class="linenos">389</span></a>        <span class="n">windowing</span><span class="o">=</span><span class="n">windowing</span><span class="p">,</span>
+</span><span id="L-390"><a href="#L-390"><span class="linenos">390</span></a>    <span class="p">)</span>
+</span><span id="L-391"><a href="#L-391"><span class="linenos">391</span></a>    <span class="n">fitted</span><span class="p">,</span> <span class="n">znssd</span><span class="p">,</span> <span class="n">_iterations</span> <span class="o">=</span> <span class="n">_refine</span><span class="p">(</span>
+</span><span id="L-392"><a href="#L-392"><span class="linenos">392</span></a>        <span class="n">reference_image</span><span class="o">=</span><span class="n">reference_image</span><span class="p">,</span>
+</span><span id="L-393"><a href="#L-393"><span class="linenos">393</span></a>        <span class="n">reference_gradients</span><span class="o">=</span><span class="n">_gradients</span><span class="p">(</span><span class="n">reference_image</span><span class="p">),</span>
+</span><span id="L-394"><a href="#L-394"><span class="linenos">394</span></a>        <span class="n">current_coefficients</span><span class="o">=</span><span class="n">_spline_coefficients</span><span class="p">(</span><span class="n">current_image</span><span class="p">),</span>
+</span><span id="L-395"><a href="#L-395"><span class="linenos">395</span></a>        <span class="n">reference_point</span><span class="o">=</span><span class="n">reference_point</span><span class="p">,</span>
+</span><span id="L-396"><a href="#L-396"><span class="linenos">396</span></a>        <span class="n">initial_warp</span><span class="o">=</span><span class="n">_translation_warp</span><span class="p">(</span><span class="n">reference_point</span><span class="o">=</span><span class="n">reference_point</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">),</span>
+</span><span id="L-397"><a href="#L-397"><span class="linenos">397</span></a>        <span class="n">kernel_margin_width</span><span class="o">=</span><span class="n">kernel_margin_width</span><span class="p">,</span>
+</span><span id="L-398"><a href="#L-398"><span class="linenos">398</span></a>        <span class="n">kernel_margin_height</span><span class="o">=</span><span class="n">kernel_margin_height</span><span class="p">,</span>
+</span><span id="L-399"><a href="#L-399"><span class="linenos">399</span></a>        <span class="n">max_iterations</span><span class="o">=</span><span class="n">max_iterations</span><span class="p">,</span>
+</span><span id="L-400"><a href="#L-400"><span class="linenos">400</span></a>        <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span><span class="p">,</span>
+</span><span id="L-401"><a href="#L-401"><span class="linenos">401</span></a>    <span class="p">)</span>
+</span><span id="L-402"><a href="#L-402"><span class="linenos">402</span></a>    <span class="k">return</span> <span class="n">fitted</span><span class="p">,</span> <span class="n">znssd</span>
+</span><span id="L-403"><a href="#L-403"><span class="linenos">403</span></a>
+</span><span id="L-404"><a href="#L-404"><span class="linenos">404</span></a>
+</span><span id="L-405"><a href="#L-405"><span class="linenos">405</span></a><span class="k">def</span><span class="w"> </span><span class="nf">locate</span><span class="p">(</span>
+</span><span id="L-406"><a href="#L-406"><span class="linenos">406</span></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="L-407"><a href="#L-407"><span class="linenos">407</span></a>    <span class="n">reference_image</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+</span><span id="L-408"><a href="#L-408"><span class="linenos">408</span></a>    <span class="n">current_image</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+</span><span id="L-409"><a href="#L-409"><span class="linenos">409</span></a>    <span class="n">reference_point</span><span class="p">:</span> <span class="n">PixelCoordinate</span><span class="p">,</span>
+</span><span id="L-410"><a href="#L-410"><span class="linenos">410</span></a>    <span class="n">search_center</span><span class="p">:</span> <span class="n">PixelCoordinate</span><span class="p">,</span>
+</span><span id="L-411"><a href="#L-411"><span class="linenos">411</span></a>    <span class="n">kernel_margin_width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="L-412"><a href="#L-412"><span class="linenos">412</span></a>    <span class="n">kernel_margin_height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="L-413"><a href="#L-413"><span class="linenos">413</span></a>    <span class="n">search_margin_width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="L-414"><a href="#L-414"><span class="linenos">414</span></a>    <span class="n">search_margin_height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="L-415"><a href="#L-415"><span class="linenos">415</span></a>    <span class="n">windowing</span><span class="p">:</span> <span class="n">WindowingMethod</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="L-416"><a href="#L-416"><span class="linenos">416</span></a>    <span class="n">max_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+</span><span id="L-417"><a href="#L-417"><span class="linenos">417</span></a>    <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-6</span><span class="p">,</span>
+</span><span id="L-418"><a href="#L-418"><span class="linenos">418</span></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">SubpixelCoordinate</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+</span><span id="L-419"><a href="#L-419"><span class="linenos">419</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Subpixel point tracking by warping an affine kernel, free of the</span>
+</span><span id="L-420"><a href="#L-420"><span class="linenos">420</span></a><span class="sd">    pixel-locking bias of</span>
+</span><span id="L-421"><a href="#L-421"><span class="linenos">421</span></a><span class="sd">    [`dictk.translation.locate_subpixel`](./translation.html#locate_subpixel).</span>
+</span><span id="L-422"><a href="#L-422"><span class="linenos">422</span></a>
+</span><span id="L-423"><a href="#L-423"><span class="linenos">423</span></a><span class="sd">    Runs [`fit`](#fit) and returns the fitted warp&#39;s translation, as a</span>
+</span><span id="L-424"><a href="#L-424"><span class="linenos">424</span></a><span class="sd">    position, with the fit&#39;s ZNSSD. Every argument passes straight</span>
+</span><span id="L-425"><a href="#L-425"><span class="linenos">425</span></a><span class="sd">    through to `fit` -- see its own docstring for each one, and for the</span>
+</span><span id="L-426"><a href="#L-426"><span class="linenos">426</span></a><span class="sd">    method.</span>
+</span><span id="L-427"><a href="#L-427"><span class="linenos">427</span></a>
+</span><span id="L-428"><a href="#L-428"><span class="linenos">428</span></a><span class="sd">    The ZNSSD compares the reference kernel with `current_image`</span>
+</span><span id="L-429"><a href="#L-429"><span class="linenos">429</span></a><span class="sd">    sampled through the fitted warp. It measures how well the fit</span>
+</span><span id="L-430"><a href="#L-430"><span class="linenos">430</span></a><span class="sd">    matches, so a large value flags a position not to trust. See</span>
+</span><span id="L-431"><a href="#L-431"><span class="linenos">431</span></a><span class="sd">    [Kernel Warping](../../prediction_improvement/kernel_warping.html#failed-fits).</span>
+</span><span id="L-432"><a href="#L-432"><span class="linenos">432</span></a>
+</span><span id="L-433"><a href="#L-433"><span class="linenos">433</span></a><span class="sd">    Returns:</span>
+</span><span id="L-434"><a href="#L-434"><span class="linenos">434</span></a><span class="sd">        Two items:</span>
+</span><span id="L-435"><a href="#L-435"><span class="linenos">435</span></a>
+</span><span id="L-436"><a href="#L-436"><span class="linenos">436</span></a><span class="sd">        - The point&#39;s location, in `current_image`&#39;s pixel reference</span>
+</span><span id="L-437"><a href="#L-437"><span class="linenos">437</span></a><span class="sd">          frame, generally fractional. A failed fit, as `fit` defines</span>
+</span><span id="L-438"><a href="#L-438"><span class="linenos">438</span></a><span class="sd">          it, returns `nan` for both `x` and `y`.</span>
+</span><span id="L-439"><a href="#L-439"><span class="linenos">439</span></a><span class="sd">        - The fit&#39;s ZNSSD, from 0 for a perfect match to 4 for a</span>
+</span><span id="L-440"><a href="#L-440"><span class="linenos">440</span></a><span class="sd">          perfectly inverted pattern, or `inf` for a failed fit.</span>
+</span><span id="L-441"><a href="#L-441"><span class="linenos">441</span></a>
+</span><span id="L-442"><a href="#L-442"><span class="linenos">442</span></a><span class="sd">    Raises:</span>
+</span><span id="L-443"><a href="#L-443"><span class="linenos">443</span></a><span class="sd">        ValueError: Under the same conditions as `fit`. A failed fit</span>
+</span><span id="L-444"><a href="#L-444"><span class="linenos">444</span></a><span class="sd">            does not raise.</span>
+</span><span id="L-445"><a href="#L-445"><span class="linenos">445</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="L-446"><a href="#L-446"><span class="linenos">446</span></a>    <span class="n">warp</span><span class="p">,</span> <span class="n">znssd</span> <span class="o">=</span> <span class="n">_fit</span><span class="p">(</span>
+</span><span id="L-447"><a href="#L-447"><span class="linenos">447</span></a>        <span class="n">reference_image</span><span class="o">=</span><span class="n">reference_image</span><span class="p">,</span>
+</span><span id="L-448"><a href="#L-448"><span class="linenos">448</span></a>        <span class="n">current_image</span><span class="o">=</span><span class="n">current_image</span><span class="p">,</span>
+</span><span id="L-449"><a href="#L-449"><span class="linenos">449</span></a>        <span class="n">reference_point</span><span class="o">=</span><span class="n">reference_point</span><span class="p">,</span>
+</span><span id="L-450"><a href="#L-450"><span class="linenos">450</span></a>        <span class="n">search_center</span><span class="o">=</span><span class="n">search_center</span><span class="p">,</span>
+</span><span id="L-451"><a href="#L-451"><span class="linenos">451</span></a>        <span class="n">kernel_margin_width</span><span class="o">=</span><span class="n">kernel_margin_width</span><span class="p">,</span>
+</span><span id="L-452"><a href="#L-452"><span class="linenos">452</span></a>        <span class="n">kernel_margin_height</span><span class="o">=</span><span class="n">kernel_margin_height</span><span class="p">,</span>
+</span><span id="L-453"><a href="#L-453"><span class="linenos">453</span></a>        <span class="n">search_margin_width</span><span class="o">=</span><span class="n">search_margin_width</span><span class="p">,</span>
+</span><span id="L-454"><a href="#L-454"><span class="linenos">454</span></a>        <span class="n">search_margin_height</span><span class="o">=</span><span class="n">search_margin_height</span><span class="p">,</span>
+</span><span id="L-455"><a href="#L-455"><span class="linenos">455</span></a>        <span class="n">windowing</span><span class="o">=</span><span class="n">windowing</span><span class="p">,</span>
+</span><span id="L-456"><a href="#L-456"><span class="linenos">456</span></a>        <span class="n">max_iterations</span><span class="o">=</span><span class="n">max_iterations</span><span class="p">,</span>
+</span><span id="L-457"><a href="#L-457"><span class="linenos">457</span></a>        <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span><span class="p">,</span>
+</span><span id="L-458"><a href="#L-458"><span class="linenos">458</span></a>    <span class="p">)</span>
+</span><span id="L-459"><a href="#L-459"><span class="linenos">459</span></a>    <span class="n">position</span> <span class="o">=</span> <span class="n">SubpixelCoordinate</span><span class="p">(</span>
+</span><span id="L-460"><a href="#L-460"><span class="linenos">460</span></a>        <span class="n">x</span><span class="o">=</span><span class="n">reference_point</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">warp</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">y</span><span class="o">=</span><span class="n">reference_point</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">warp</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+</span><span id="L-461"><a href="#L-461"><span class="linenos">461</span></a>    <span class="p">)</span>
+</span><span id="L-462"><a href="#L-462"><span class="linenos">462</span></a>    <span class="k">return</span> <span class="n">position</span><span class="p">,</span> <span class="n">znssd</span>
 </span></pre></div>
 
 
@@ -454,117 +559,121 @@ compositional Gauss-Newton (IC-GN).</p>
 
     </div>
     <a class="headerlink" href="#fit"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="fit-201"><a href="#fit-201"><span class="linenos">201</span></a><span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span>
-</span><span id="fit-202"><a href="#fit-202"><span class="linenos">202</span></a>    <span class="o">*</span><span class="p">,</span>
-</span><span id="fit-203"><a href="#fit-203"><span class="linenos">203</span></a>    <span class="n">reference_image</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-</span><span id="fit-204"><a href="#fit-204"><span class="linenos">204</span></a>    <span class="n">current_image</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-</span><span id="fit-205"><a href="#fit-205"><span class="linenos">205</span></a>    <span class="n">reference_point</span><span class="p">:</span> <span class="n">PixelCoordinate</span><span class="p">,</span>
-</span><span id="fit-206"><a href="#fit-206"><span class="linenos">206</span></a>    <span class="n">search_center</span><span class="p">:</span> <span class="n">PixelCoordinate</span><span class="p">,</span>
-</span><span id="fit-207"><a href="#fit-207"><span class="linenos">207</span></a>    <span class="n">kernel_margin_width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="fit-208"><a href="#fit-208"><span class="linenos">208</span></a>    <span class="n">kernel_margin_height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="fit-209"><a href="#fit-209"><span class="linenos">209</span></a>    <span class="n">search_margin_width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="fit-210"><a href="#fit-210"><span class="linenos">210</span></a>    <span class="n">search_margin_height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="fit-211"><a href="#fit-211"><span class="linenos">211</span></a>    <span class="n">windowing</span><span class="p">:</span> <span class="n">WindowingMethod</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="fit-212"><a href="#fit-212"><span class="linenos">212</span></a>    <span class="n">max_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
-</span><span id="fit-213"><a href="#fit-213"><span class="linenos">213</span></a>    <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-6</span><span class="p">,</span>
-</span><span id="fit-214"><a href="#fit-214"><span class="linenos">214</span></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-</span><span id="fit-215"><a href="#fit-215"><span class="linenos">215</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Fit the affine warp that carries a kernel of `reference_image`</span>
-</span><span id="fit-216"><a href="#fit-216"><span class="linenos">216</span></a><span class="sd">    onto `current_image`.</span>
-</span><span id="fit-217"><a href="#fit-217"><span class="linenos">217</span></a>
-</span><span id="fit-218"><a href="#fit-218"><span class="linenos">218</span></a><span class="sd">    Two stages. First,</span>
-</span><span id="fit-219"><a href="#fit-219"><span class="linenos">219</span></a><span class="sd">    [`dictk.translation.locate`](./translation.html#locate) finds the</span>
-</span><span id="fit-220"><a href="#fit-220"><span class="linenos">220</span></a><span class="sd">    nearest whole-pixel position. Second, inverse compositional</span>
-</span><span id="fit-221"><a href="#fit-221"><span class="linenos">221</span></a><span class="sd">    Gauss-Newton (IC-GN) refines it. IC-GN deforms a square kernel of</span>
-</span><span id="fit-222"><a href="#fit-222"><span class="linenos">222</span></a><span class="sd">    `reference_image`, centered on `reference_point`, by a six-parameter</span>
-</span><span id="fit-223"><a href="#fit-223"><span class="linenos">223</span></a><span class="sd">    affine warp. It then adjusts that warp until the warped kernel best</span>
-</span><span id="fit-224"><a href="#fit-224"><span class="linenos">224</span></a><span class="sd">    matches `current_image`, by zero-normalized sum of squared</span>
-</span><span id="fit-225"><a href="#fit-225"><span class="linenos">225</span></a><span class="sd">    differences (ZNSSD). Cubic B-spline interpolation samples</span>
-</span><span id="fit-226"><a href="#fit-226"><span class="linenos">226</span></a><span class="sd">    `current_image` at the warped, fractional positions.</span>
-</span><span id="fit-227"><a href="#fit-227"><span class="linenos">227</span></a>
-</span><span id="fit-228"><a href="#fit-228"><span class="linenos">228</span></a><span class="sd">    The whole-pixel stage still matches a rigid, unwarped kernel. A</span>
-</span><span id="fit-229"><a href="#fit-229"><span class="linenos">229</span></a><span class="sd">    deformation large enough to defeat that match, such as a stretch of</span>
-</span><span id="fit-230"><a href="#fit-230"><span class="linenos">230</span></a><span class="sd">    about 10% or more with shear on a fine speckle pattern, leaves IC-GN</span>
-</span><span id="fit-231"><a href="#fit-231"><span class="linenos">231</span></a><span class="sd">    starting too far away to converge. `fit` has no check for this.</span>
-</span><span id="fit-232"><a href="#fit-232"><span class="linenos">232</span></a>
-</span><span id="fit-233"><a href="#fit-233"><span class="linenos">233</span></a><span class="sd">    See [Kernel Warping](../getting_started/kernel_warping.html) for why</span>
-</span><span id="fit-234"><a href="#fit-234"><span class="linenos">234</span></a><span class="sd">    this beats phase correlation&#39;s upsampled peak, and</span>
-</span><span id="fit-235"><a href="#fit-235"><span class="linenos">235</span></a><span class="sd">    [`locate`](#locate) for the tracked position alone.</span>
-</span><span id="fit-236"><a href="#fit-236"><span class="linenos">236</span></a>
-</span><span id="fit-237"><a href="#fit-237"><span class="linenos">237</span></a><span class="sd">    This kernel is `2 * kernel_margin_width + 1` wide and</span>
-</span><span id="fit-238"><a href="#fit-238"><span class="linenos">238</span></a><span class="sd">    `2 * kernel_margin_height + 1` tall, centered exactly on</span>
-</span><span id="fit-239"><a href="#fit-239"><span class="linenos">239</span></a><span class="sd">    `reference_point`. That is one pixel larger than `translation.locate`&#39;s</span>
-</span><span id="fit-240"><a href="#fit-240"><span class="linenos">240</span></a><span class="sd">    own even kernel in each direction.</span>
-</span><span id="fit-241"><a href="#fit-241"><span class="linenos">241</span></a>
-</span><span id="fit-242"><a href="#fit-242"><span class="linenos">242</span></a><span class="sd">    Args:</span>
-</span><span id="fit-243"><a href="#fit-243"><span class="linenos">243</span></a><span class="sd">        reference_image: The reference (undeformed) 2D grayscale image.</span>
-</span><span id="fit-244"><a href="#fit-244"><span class="linenos">244</span></a><span class="sd">        current_image: The current (deformed) 2D grayscale image.</span>
-</span><span id="fit-245"><a href="#fit-245"><span class="linenos">245</span></a><span class="sd">        reference_point: The point&#39;s fixed, known position, in</span>
-</span><span id="fit-246"><a href="#fit-246"><span class="linenos">246</span></a><span class="sd">            `reference_image`&#39;s pixel reference frame.</span>
-</span><span id="fit-247"><a href="#fit-247"><span class="linenos">247</span></a><span class="sd">        search_center: Where to center the whole-pixel search, in</span>
-</span><span id="fit-248"><a href="#fit-248"><span class="linenos">248</span></a><span class="sd">            `current_image`&#39;s pixel reference frame -- see</span>
-</span><span id="fit-249"><a href="#fit-249"><span class="linenos">249</span></a><span class="sd">            `translation.locate`&#39;s own docstring.</span>
-</span><span id="fit-250"><a href="#fit-250"><span class="linenos">250</span></a><span class="sd">        kernel_margin_width: Half the kernel&#39;s width, in pixels, not</span>
-</span><span id="fit-251"><a href="#fit-251"><span class="linenos">251</span></a><span class="sd">            counting its center column. Must be &gt;= 1.</span>
-</span><span id="fit-252"><a href="#fit-252"><span class="linenos">252</span></a><span class="sd">        kernel_margin_height: Half the kernel&#39;s height, in pixels, not</span>
-</span><span id="fit-253"><a href="#fit-253"><span class="linenos">253</span></a><span class="sd">            counting its center row. Must be &gt;= 1.</span>
-</span><span id="fit-254"><a href="#fit-254"><span class="linenos">254</span></a><span class="sd">        search_margin_width: Half the whole-pixel search area&#39;s width,</span>
-</span><span id="fit-255"><a href="#fit-255"><span class="linenos">255</span></a><span class="sd">            in pixels. Must be greater than `kernel_margin_width`.</span>
-</span><span id="fit-256"><a href="#fit-256"><span class="linenos">256</span></a><span class="sd">        search_margin_height: Half the whole-pixel search area&#39;s height,</span>
-</span><span id="fit-257"><a href="#fit-257"><span class="linenos">257</span></a><span class="sd">            in pixels. Must be greater than `kernel_margin_height`.</span>
-</span><span id="fit-258"><a href="#fit-258"><span class="linenos">258</span></a><span class="sd">        windowing: Passed straight through to the whole-pixel</span>
-</span><span id="fit-259"><a href="#fit-259"><span class="linenos">259</span></a><span class="sd">            `translation.locate` stage. Default `None` applies no</span>
-</span><span id="fit-260"><a href="#fit-260"><span class="linenos">260</span></a><span class="sd">            windowing. IC-GN itself never windows.</span>
-</span><span id="fit-261"><a href="#fit-261"><span class="linenos">261</span></a><span class="sd">        max_iterations: The most IC-GN updates to apply. Default `50`.</span>
-</span><span id="fit-262"><a href="#fit-262"><span class="linenos">262</span></a><span class="sd">            Must be &gt;= 1.</span>
-</span><span id="fit-263"><a href="#fit-263"><span class="linenos">263</span></a><span class="sd">        tolerance: IC-GN stops once every warp parameter&#39;s update falls</span>
-</span><span id="fit-264"><a href="#fit-264"><span class="linenos">264</span></a><span class="sd">            below this. Default `1e-6`. Must be &gt; 0.</span>
-</span><span id="fit-265"><a href="#fit-265"><span class="linenos">265</span></a>
-</span><span id="fit-266"><a href="#fit-266"><span class="linenos">266</span></a><span class="sd">    Returns:</span>
-</span><span id="fit-267"><a href="#fit-267"><span class="linenos">267</span></a><span class="sd">        The 3x3 warp matrix</span>
-</span><span id="fit-268"><a href="#fit-268"><span class="linenos">268</span></a>
-</span><span id="fit-269"><a href="#fit-269"><span class="linenos">269</span></a><span class="sd">            [[1 + u_x, u_y,     u],</span>
-</span><span id="fit-270"><a href="#fit-270"><span class="linenos">270</span></a><span class="sd">             [v_x,     1 + v_y, v],</span>
-</span><span id="fit-271"><a href="#fit-271"><span class="linenos">271</span></a><span class="sd">             [0,       0,       1]]</span>
-</span><span id="fit-272"><a href="#fit-272"><span class="linenos">272</span></a>
-</span><span id="fit-273"><a href="#fit-273"><span class="linenos">273</span></a><span class="sd">        It maps a pixel&#39;s offset `(dx, dy, 1)` from `reference_point`</span>
-</span><span id="fit-274"><a href="#fit-274"><span class="linenos">274</span></a><span class="sd">        in `reference_image` to that pixel&#39;s offset from</span>
-</span><span id="fit-275"><a href="#fit-275"><span class="linenos">275</span></a><span class="sd">        `reference_point` in `current_image`. `(u, v)` is the tracked</span>
-</span><span id="fit-276"><a href="#fit-276"><span class="linenos">276</span></a><span class="sd">        displacement. `u_x`, `u_y`, `v_x`, `v_y` are the displacement</span>
-</span><span id="fit-277"><a href="#fit-277"><span class="linenos">277</span></a><span class="sd">        gradients across the kernel.</span>
-</span><span id="fit-278"><a href="#fit-278"><span class="linenos">278</span></a>
-</span><span id="fit-279"><a href="#fit-279"><span class="linenos">279</span></a><span class="sd">    Raises:</span>
-</span><span id="fit-280"><a href="#fit-280"><span class="linenos">280</span></a><span class="sd">        ValueError: If any margin fails `translation.locate`&#39;s own</span>
-</span><span id="fit-281"><a href="#fit-281"><span class="linenos">281</span></a><span class="sd">            checks, `max_iterations` is less than 1, or `tolerance` is</span>
-</span><span id="fit-282"><a href="#fit-282"><span class="linenos">282</span></a><span class="sd">            not positive.</span>
-</span><span id="fit-283"><a href="#fit-283"><span class="linenos">283</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="fit-284"><a href="#fit-284"><span class="linenos">284</span></a>    <span class="k">if</span> <span class="n">max_iterations</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
-</span><span id="fit-285"><a href="#fit-285"><span class="linenos">285</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;max_iterations </span><span class="si">{</span><span class="n">max_iterations</span><span class="si">}</span><span class="s2"> must be &gt;= 1&quot;</span><span class="p">)</span>
-</span><span id="fit-286"><a href="#fit-286"><span class="linenos">286</span></a>    <span class="k">if</span> <span class="n">tolerance</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-</span><span id="fit-287"><a href="#fit-287"><span class="linenos">287</span></a>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;tolerance </span><span class="si">{</span><span class="n">tolerance</span><span class="si">}</span><span class="s2"> must be &gt; 0&quot;</span><span class="p">)</span>
-</span><span id="fit-288"><a href="#fit-288"><span class="linenos">288</span></a>
-</span><span id="fit-289"><a href="#fit-289"><span class="linenos">289</span></a>    <span class="n">start</span> <span class="o">=</span> <span class="n">translation</span><span class="o">.</span><span class="n">locate</span><span class="p">(</span>
-</span><span id="fit-290"><a href="#fit-290"><span class="linenos">290</span></a>        <span class="n">reference_image</span><span class="o">=</span><span class="n">reference_image</span><span class="p">,</span>
-</span><span id="fit-291"><a href="#fit-291"><span class="linenos">291</span></a>        <span class="n">current_image</span><span class="o">=</span><span class="n">current_image</span><span class="p">,</span>
-</span><span id="fit-292"><a href="#fit-292"><span class="linenos">292</span></a>        <span class="n">reference_point</span><span class="o">=</span><span class="n">reference_point</span><span class="p">,</span>
-</span><span id="fit-293"><a href="#fit-293"><span class="linenos">293</span></a>        <span class="n">search_center</span><span class="o">=</span><span class="n">search_center</span><span class="p">,</span>
-</span><span id="fit-294"><a href="#fit-294"><span class="linenos">294</span></a>        <span class="n">kernel_margin_width</span><span class="o">=</span><span class="n">kernel_margin_width</span><span class="p">,</span>
-</span><span id="fit-295"><a href="#fit-295"><span class="linenos">295</span></a>        <span class="n">kernel_margin_height</span><span class="o">=</span><span class="n">kernel_margin_height</span><span class="p">,</span>
-</span><span id="fit-296"><a href="#fit-296"><span class="linenos">296</span></a>        <span class="n">search_margin_width</span><span class="o">=</span><span class="n">search_margin_width</span><span class="p">,</span>
-</span><span id="fit-297"><a href="#fit-297"><span class="linenos">297</span></a>        <span class="n">search_margin_height</span><span class="o">=</span><span class="n">search_margin_height</span><span class="p">,</span>
-</span><span id="fit-298"><a href="#fit-298"><span class="linenos">298</span></a>        <span class="n">windowing</span><span class="o">=</span><span class="n">windowing</span><span class="p">,</span>
-</span><span id="fit-299"><a href="#fit-299"><span class="linenos">299</span></a>    <span class="p">)</span>
-</span><span id="fit-300"><a href="#fit-300"><span class="linenos">300</span></a>    <span class="n">fitted</span><span class="p">,</span> <span class="n">_znssd</span><span class="p">,</span> <span class="n">_iterations</span> <span class="o">=</span> <span class="n">_refine</span><span class="p">(</span>
-</span><span id="fit-301"><a href="#fit-301"><span class="linenos">301</span></a>        <span class="n">reference_image</span><span class="o">=</span><span class="n">reference_image</span><span class="p">,</span>
-</span><span id="fit-302"><a href="#fit-302"><span class="linenos">302</span></a>        <span class="n">reference_gradients</span><span class="o">=</span><span class="n">_gradients</span><span class="p">(</span><span class="n">reference_image</span><span class="p">),</span>
-</span><span id="fit-303"><a href="#fit-303"><span class="linenos">303</span></a>        <span class="n">current_coefficients</span><span class="o">=</span><span class="n">_spline_coefficients</span><span class="p">(</span><span class="n">current_image</span><span class="p">),</span>
-</span><span id="fit-304"><a href="#fit-304"><span class="linenos">304</span></a>        <span class="n">reference_point</span><span class="o">=</span><span class="n">reference_point</span><span class="p">,</span>
-</span><span id="fit-305"><a href="#fit-305"><span class="linenos">305</span></a>        <span class="n">initial_warp</span><span class="o">=</span><span class="n">_translation_warp</span><span class="p">(</span><span class="n">reference_point</span><span class="o">=</span><span class="n">reference_point</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="n">start</span><span class="p">),</span>
-</span><span id="fit-306"><a href="#fit-306"><span class="linenos">306</span></a>        <span class="n">kernel_margin_width</span><span class="o">=</span><span class="n">kernel_margin_width</span><span class="p">,</span>
-</span><span id="fit-307"><a href="#fit-307"><span class="linenos">307</span></a>        <span class="n">kernel_margin_height</span><span class="o">=</span><span class="n">kernel_margin_height</span><span class="p">,</span>
-</span><span id="fit-308"><a href="#fit-308"><span class="linenos">308</span></a>        <span class="n">max_iterations</span><span class="o">=</span><span class="n">max_iterations</span><span class="p">,</span>
-</span><span id="fit-309"><a href="#fit-309"><span class="linenos">309</span></a>        <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span><span class="p">,</span>
-</span><span id="fit-310"><a href="#fit-310"><span class="linenos">310</span></a>    <span class="p">)</span>
-</span><span id="fit-311"><a href="#fit-311"><span class="linenos">311</span></a>    <span class="k">return</span> <span class="n">fitted</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="fit-243"><a href="#fit-243"><span class="linenos">243</span></a><span class="k">def</span><span class="w"> </span><span class="nf">fit</span><span class="p">(</span>
+</span><span id="fit-244"><a href="#fit-244"><span class="linenos">244</span></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="fit-245"><a href="#fit-245"><span class="linenos">245</span></a>    <span class="n">reference_image</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+</span><span id="fit-246"><a href="#fit-246"><span class="linenos">246</span></a>    <span class="n">current_image</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+</span><span id="fit-247"><a href="#fit-247"><span class="linenos">247</span></a>    <span class="n">reference_point</span><span class="p">:</span> <span class="n">PixelCoordinate</span><span class="p">,</span>
+</span><span id="fit-248"><a href="#fit-248"><span class="linenos">248</span></a>    <span class="n">search_center</span><span class="p">:</span> <span class="n">PixelCoordinate</span><span class="p">,</span>
+</span><span id="fit-249"><a href="#fit-249"><span class="linenos">249</span></a>    <span class="n">kernel_margin_width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="fit-250"><a href="#fit-250"><span class="linenos">250</span></a>    <span class="n">kernel_margin_height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="fit-251"><a href="#fit-251"><span class="linenos">251</span></a>    <span class="n">search_margin_width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="fit-252"><a href="#fit-252"><span class="linenos">252</span></a>    <span class="n">search_margin_height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="fit-253"><a href="#fit-253"><span class="linenos">253</span></a>    <span class="n">windowing</span><span class="p">:</span> <span class="n">WindowingMethod</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="fit-254"><a href="#fit-254"><span class="linenos">254</span></a>    <span class="n">max_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+</span><span id="fit-255"><a href="#fit-255"><span class="linenos">255</span></a>    <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-6</span><span class="p">,</span>
+</span><span id="fit-256"><a href="#fit-256"><span class="linenos">256</span></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+</span><span id="fit-257"><a href="#fit-257"><span class="linenos">257</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Fit the affine warp that carries a kernel of `reference_image`</span>
+</span><span id="fit-258"><a href="#fit-258"><span class="linenos">258</span></a><span class="sd">    onto `current_image`.</span>
+</span><span id="fit-259"><a href="#fit-259"><span class="linenos">259</span></a>
+</span><span id="fit-260"><a href="#fit-260"><span class="linenos">260</span></a><span class="sd">    Two stages. First,</span>
+</span><span id="fit-261"><a href="#fit-261"><span class="linenos">261</span></a><span class="sd">    [`dictk.translation.locate`](./translation.html#locate) finds the</span>
+</span><span id="fit-262"><a href="#fit-262"><span class="linenos">262</span></a><span class="sd">    nearest whole-pixel position. Second, inverse compositional</span>
+</span><span id="fit-263"><a href="#fit-263"><span class="linenos">263</span></a><span class="sd">    Gauss-Newton (IC-GN) refines it. IC-GN deforms a square kernel of</span>
+</span><span id="fit-264"><a href="#fit-264"><span class="linenos">264</span></a><span class="sd">    `reference_image`, centered on `reference_point`, by a six-parameter</span>
+</span><span id="fit-265"><a href="#fit-265"><span class="linenos">265</span></a><span class="sd">    affine warp. It then adjusts that warp until the warped kernel best</span>
+</span><span id="fit-266"><a href="#fit-266"><span class="linenos">266</span></a><span class="sd">    matches `current_image`, by zero-normalized sum of squared</span>
+</span><span id="fit-267"><a href="#fit-267"><span class="linenos">267</span></a><span class="sd">    differences (ZNSSD). Cubic B-spline interpolation samples</span>
+</span><span id="fit-268"><a href="#fit-268"><span class="linenos">268</span></a><span class="sd">    `current_image` at the warped, fractional positions.</span>
+</span><span id="fit-269"><a href="#fit-269"><span class="linenos">269</span></a>
+</span><span id="fit-270"><a href="#fit-270"><span class="linenos">270</span></a><span class="sd">    The whole-pixel stage still matches a rigid, unwarped kernel. A</span>
+</span><span id="fit-271"><a href="#fit-271"><span class="linenos">271</span></a><span class="sd">    deformation large enough to defeat that match, such as a stretch of</span>
+</span><span id="fit-272"><a href="#fit-272"><span class="linenos">272</span></a><span class="sd">    about 10% or more with shear on a fine speckle pattern, leaves IC-GN</span>
+</span><span id="fit-273"><a href="#fit-273"><span class="linenos">273</span></a><span class="sd">    starting too far away to converge. `fit` has no check for this.</span>
+</span><span id="fit-274"><a href="#fit-274"><span class="linenos">274</span></a>
+</span><span id="fit-275"><a href="#fit-275"><span class="linenos">275</span></a><span class="sd">    Failed fits: some fits cannot finish. The reference kernel may be</span>
+</span><span id="fit-276"><a href="#fit-276"><span class="linenos">276</span></a><span class="sd">    flat, with no texture to fit. IC-GN may also diverge and carry the</span>
+</span><span id="fit-277"><a href="#fit-277"><span class="linenos">277</span></a><span class="sd">    kernel onto a flat patch of `current_image`, or off the image,</span>
+</span><span id="fit-278"><a href="#fit-278"><span class="linenos">278</span></a><span class="sd">    where every sample reads 0. Either way the kernel&#39;s intensities</span>
+</span><span id="fit-279"><a href="#fit-279"><span class="linenos">279</span></a><span class="sd">    cannot be normalized and the update cannot be solved. `fit` then</span>
+</span><span id="fit-280"><a href="#fit-280"><span class="linenos">280</span></a><span class="sd">    returns a 3x3 matrix of all `nan` rather than raising, so a batch</span>
+</span><span id="fit-281"><a href="#fit-281"><span class="linenos">281</span></a><span class="sd">    caller such as</span>
+</span><span id="fit-282"><a href="#fit-282"><span class="linenos">282</span></a><span class="sd">    [`dictk.grid.locate_warp`](./grid.html#locate_warp) keeps every</span>
+</span><span id="fit-283"><a href="#fit-283"><span class="linenos">283</span></a><span class="sd">    other point&#39;s result. Test for it with `np.isnan(warp).any()`.</span>
+</span><span id="fit-284"><a href="#fit-284"><span class="linenos">284</span></a>
+</span><span id="fit-285"><a href="#fit-285"><span class="linenos">285</span></a><span class="sd">    A fit that finishes is not always correct. IC-GN can converge on</span>
+</span><span id="fit-286"><a href="#fit-286"><span class="linenos">286</span></a><span class="sd">    the wrong speckles and return finite, wrong numbers. `fit` has no</span>
+</span><span id="fit-287"><a href="#fit-287"><span class="linenos">287</span></a><span class="sd">    check for that either. See [Kernel</span>
+</span><span id="fit-288"><a href="#fit-288"><span class="linenos">288</span></a><span class="sd">    Warping](../../prediction_improvement/kernel_warping.html#failed-fits).</span>
+</span><span id="fit-289"><a href="#fit-289"><span class="linenos">289</span></a>
+</span><span id="fit-290"><a href="#fit-290"><span class="linenos">290</span></a><span class="sd">    See [Kernel Warping](../../prediction_improvement/kernel_warping.html) for why</span>
+</span><span id="fit-291"><a href="#fit-291"><span class="linenos">291</span></a><span class="sd">    this beats phase correlation&#39;s upsampled peak, and</span>
+</span><span id="fit-292"><a href="#fit-292"><span class="linenos">292</span></a><span class="sd">    [`locate`](#locate) for the tracked position alone.</span>
+</span><span id="fit-293"><a href="#fit-293"><span class="linenos">293</span></a>
+</span><span id="fit-294"><a href="#fit-294"><span class="linenos">294</span></a><span class="sd">    This kernel is `2 * kernel_margin_width + 1` wide and</span>
+</span><span id="fit-295"><a href="#fit-295"><span class="linenos">295</span></a><span class="sd">    `2 * kernel_margin_height + 1` tall, centered exactly on</span>
+</span><span id="fit-296"><a href="#fit-296"><span class="linenos">296</span></a><span class="sd">    `reference_point`. That is one pixel larger than `translation.locate`&#39;s</span>
+</span><span id="fit-297"><a href="#fit-297"><span class="linenos">297</span></a><span class="sd">    own even kernel in each direction.</span>
+</span><span id="fit-298"><a href="#fit-298"><span class="linenos">298</span></a>
+</span><span id="fit-299"><a href="#fit-299"><span class="linenos">299</span></a><span class="sd">    Args:</span>
+</span><span id="fit-300"><a href="#fit-300"><span class="linenos">300</span></a><span class="sd">        reference_image: The reference (undeformed) 2D grayscale image.</span>
+</span><span id="fit-301"><a href="#fit-301"><span class="linenos">301</span></a><span class="sd">        current_image: The current (deformed) 2D grayscale image.</span>
+</span><span id="fit-302"><a href="#fit-302"><span class="linenos">302</span></a><span class="sd">        reference_point: The point&#39;s fixed, known position, in</span>
+</span><span id="fit-303"><a href="#fit-303"><span class="linenos">303</span></a><span class="sd">            `reference_image`&#39;s pixel reference frame.</span>
+</span><span id="fit-304"><a href="#fit-304"><span class="linenos">304</span></a><span class="sd">        search_center: Where to center the whole-pixel search, in</span>
+</span><span id="fit-305"><a href="#fit-305"><span class="linenos">305</span></a><span class="sd">            `current_image`&#39;s pixel reference frame -- see</span>
+</span><span id="fit-306"><a href="#fit-306"><span class="linenos">306</span></a><span class="sd">            `translation.locate`&#39;s own docstring.</span>
+</span><span id="fit-307"><a href="#fit-307"><span class="linenos">307</span></a><span class="sd">        kernel_margin_width: Half the kernel&#39;s width, in pixels, not</span>
+</span><span id="fit-308"><a href="#fit-308"><span class="linenos">308</span></a><span class="sd">            counting its center column. Must be &gt;= 1.</span>
+</span><span id="fit-309"><a href="#fit-309"><span class="linenos">309</span></a><span class="sd">        kernel_margin_height: Half the kernel&#39;s height, in pixels, not</span>
+</span><span id="fit-310"><a href="#fit-310"><span class="linenos">310</span></a><span class="sd">            counting its center row. Must be &gt;= 1.</span>
+</span><span id="fit-311"><a href="#fit-311"><span class="linenos">311</span></a><span class="sd">        search_margin_width: Half the whole-pixel search area&#39;s width,</span>
+</span><span id="fit-312"><a href="#fit-312"><span class="linenos">312</span></a><span class="sd">            in pixels. Must be greater than `kernel_margin_width`.</span>
+</span><span id="fit-313"><a href="#fit-313"><span class="linenos">313</span></a><span class="sd">        search_margin_height: Half the whole-pixel search area&#39;s height,</span>
+</span><span id="fit-314"><a href="#fit-314"><span class="linenos">314</span></a><span class="sd">            in pixels. Must be greater than `kernel_margin_height`.</span>
+</span><span id="fit-315"><a href="#fit-315"><span class="linenos">315</span></a><span class="sd">        windowing: Passed straight through to the whole-pixel</span>
+</span><span id="fit-316"><a href="#fit-316"><span class="linenos">316</span></a><span class="sd">            `translation.locate` stage. Default `None` applies no</span>
+</span><span id="fit-317"><a href="#fit-317"><span class="linenos">317</span></a><span class="sd">            windowing. IC-GN itself never windows.</span>
+</span><span id="fit-318"><a href="#fit-318"><span class="linenos">318</span></a><span class="sd">        max_iterations: The most IC-GN updates to apply. Default `50`.</span>
+</span><span id="fit-319"><a href="#fit-319"><span class="linenos">319</span></a><span class="sd">            Must be &gt;= 1.</span>
+</span><span id="fit-320"><a href="#fit-320"><span class="linenos">320</span></a><span class="sd">        tolerance: IC-GN stops once every warp parameter&#39;s update falls</span>
+</span><span id="fit-321"><a href="#fit-321"><span class="linenos">321</span></a><span class="sd">            below this. Default `1e-6`. Must be &gt; 0.</span>
+</span><span id="fit-322"><a href="#fit-322"><span class="linenos">322</span></a>
+</span><span id="fit-323"><a href="#fit-323"><span class="linenos">323</span></a><span class="sd">    Returns:</span>
+</span><span id="fit-324"><a href="#fit-324"><span class="linenos">324</span></a><span class="sd">        The 3x3 warp matrix</span>
+</span><span id="fit-325"><a href="#fit-325"><span class="linenos">325</span></a>
+</span><span id="fit-326"><a href="#fit-326"><span class="linenos">326</span></a><span class="sd">            [[1 + u_x, u_y,     u],</span>
+</span><span id="fit-327"><a href="#fit-327"><span class="linenos">327</span></a><span class="sd">             [v_x,     1 + v_y, v],</span>
+</span><span id="fit-328"><a href="#fit-328"><span class="linenos">328</span></a><span class="sd">             [0,       0,       1]]</span>
+</span><span id="fit-329"><a href="#fit-329"><span class="linenos">329</span></a>
+</span><span id="fit-330"><a href="#fit-330"><span class="linenos">330</span></a><span class="sd">        It maps a pixel&#39;s offset `(dx, dy, 1)` from `reference_point`</span>
+</span><span id="fit-331"><a href="#fit-331"><span class="linenos">331</span></a><span class="sd">        in `reference_image` to that pixel&#39;s offset from</span>
+</span><span id="fit-332"><a href="#fit-332"><span class="linenos">332</span></a><span class="sd">        `reference_point` in `current_image`. `(u, v)` is the tracked</span>
+</span><span id="fit-333"><a href="#fit-333"><span class="linenos">333</span></a><span class="sd">        displacement. `u_x`, `u_y`, `v_x`, `v_y` are the displacement</span>
+</span><span id="fit-334"><a href="#fit-334"><span class="linenos">334</span></a><span class="sd">        gradients across the kernel.</span>
+</span><span id="fit-335"><a href="#fit-335"><span class="linenos">335</span></a>
+</span><span id="fit-336"><a href="#fit-336"><span class="linenos">336</span></a><span class="sd">        A failed fit returns a matrix of all `nan` instead. See</span>
+</span><span id="fit-337"><a href="#fit-337"><span class="linenos">337</span></a><span class="sd">        &quot;Failed fits&quot; above.</span>
+</span><span id="fit-338"><a href="#fit-338"><span class="linenos">338</span></a>
+</span><span id="fit-339"><a href="#fit-339"><span class="linenos">339</span></a><span class="sd">    Raises:</span>
+</span><span id="fit-340"><a href="#fit-340"><span class="linenos">340</span></a><span class="sd">        ValueError: If any margin fails `translation.locate`&#39;s own</span>
+</span><span id="fit-341"><a href="#fit-341"><span class="linenos">341</span></a><span class="sd">            checks, `max_iterations` is less than 1, or `tolerance` is</span>
+</span><span id="fit-342"><a href="#fit-342"><span class="linenos">342</span></a><span class="sd">            not positive. A failed fit does not raise.</span>
+</span><span id="fit-343"><a href="#fit-343"><span class="linenos">343</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="fit-344"><a href="#fit-344"><span class="linenos">344</span></a>    <span class="n">fitted</span><span class="p">,</span> <span class="n">_znssd</span> <span class="o">=</span> <span class="n">_fit</span><span class="p">(</span>
+</span><span id="fit-345"><a href="#fit-345"><span class="linenos">345</span></a>        <span class="n">reference_image</span><span class="o">=</span><span class="n">reference_image</span><span class="p">,</span>
+</span><span id="fit-346"><a href="#fit-346"><span class="linenos">346</span></a>        <span class="n">current_image</span><span class="o">=</span><span class="n">current_image</span><span class="p">,</span>
+</span><span id="fit-347"><a href="#fit-347"><span class="linenos">347</span></a>        <span class="n">reference_point</span><span class="o">=</span><span class="n">reference_point</span><span class="p">,</span>
+</span><span id="fit-348"><a href="#fit-348"><span class="linenos">348</span></a>        <span class="n">search_center</span><span class="o">=</span><span class="n">search_center</span><span class="p">,</span>
+</span><span id="fit-349"><a href="#fit-349"><span class="linenos">349</span></a>        <span class="n">kernel_margin_width</span><span class="o">=</span><span class="n">kernel_margin_width</span><span class="p">,</span>
+</span><span id="fit-350"><a href="#fit-350"><span class="linenos">350</span></a>        <span class="n">kernel_margin_height</span><span class="o">=</span><span class="n">kernel_margin_height</span><span class="p">,</span>
+</span><span id="fit-351"><a href="#fit-351"><span class="linenos">351</span></a>        <span class="n">search_margin_width</span><span class="o">=</span><span class="n">search_margin_width</span><span class="p">,</span>
+</span><span id="fit-352"><a href="#fit-352"><span class="linenos">352</span></a>        <span class="n">search_margin_height</span><span class="o">=</span><span class="n">search_margin_height</span><span class="p">,</span>
+</span><span id="fit-353"><a href="#fit-353"><span class="linenos">353</span></a>        <span class="n">windowing</span><span class="o">=</span><span class="n">windowing</span><span class="p">,</span>
+</span><span id="fit-354"><a href="#fit-354"><span class="linenos">354</span></a>        <span class="n">max_iterations</span><span class="o">=</span><span class="n">max_iterations</span><span class="p">,</span>
+</span><span id="fit-355"><a href="#fit-355"><span class="linenos">355</span></a>        <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span><span class="p">,</span>
+</span><span id="fit-356"><a href="#fit-356"><span class="linenos">356</span></a>    <span class="p">)</span>
+</span><span id="fit-357"><a href="#fit-357"><span class="linenos">357</span></a>    <span class="k">return</span> <span class="n">fitted</span>
 </span></pre></div>
 
 
@@ -586,7 +695,22 @@ deformation large enough to defeat that match, such as a stretch of
 about 10% or more with shear on a fine speckle pattern, leaves IC-GN
 starting too far away to converge. <code><a href="#fit">fit</a></code> has no check for this.</p>
 
-<p>See <a href="../getting_started/kernel_warping.html">Kernel Warping</a> for why
+<p>Failed fits: some fits cannot finish. The reference kernel may be
+flat, with no texture to fit. IC-GN may also diverge and carry the
+kernel onto a flat patch of <code>current_image</code>, or off the image,
+where every sample reads 0. Either way the kernel's intensities
+cannot be normalized and the update cannot be solved. <code><a href="#fit">fit</a></code> then
+returns a 3x3 matrix of all <code>nan</code> rather than raising, so a batch
+caller such as
+<a href="./grid.html#locate_warp"><code><a href="grid.html#locate_warp">dictk.grid.locate_warp</a></code></a> keeps every
+other point's result. Test for it with <code>np.isnan(warp).any()</code>.</p>
+
+<p>A fit that finishes is not always correct. IC-GN can converge on
+the wrong speckles and return finite, wrong numbers. <code><a href="#fit">fit</a></code> has no
+check for that either. See <a href="../../prediction_improvement/kernel_warping.html#failed-fits">Kernel
+Warping</a>.</p>
+
+<p>See <a href="../../prediction_improvement/kernel_warping.html">Kernel Warping</a> for why
 this beats phase correlation's upsampled peak, and
 <a href="#locate"><code>locate</code></a> for the tracked position alone.</p>
 
@@ -637,6 +761,9 @@ below this. Default <code>1e-6</code>. Must be &gt; 0.</li>
   <code>reference_point</code> in <code>current_image</code>. <code>(u, v)</code> is the tracked
   displacement. <code>u_x</code>, <code>u_y</code>, <code>v_x</code>, <code>v_y</code> are the displacement
   gradients across the kernel.</p>
+  
+  <p>A failed fit returns a matrix of all <code>nan</code> instead. See
+  "Failed fits" above.</p>
 </blockquote>
 
 <h6 id="raises">Raises:</h6>
@@ -644,7 +771,7 @@ below this. Default <code>1e-6</code>. Must be &gt; 0.</li>
 <ul>
 <li><strong>ValueError:</strong>  If any margin fails <code>translation.locate</code>'s own
 checks, <code>max_iterations</code> is less than 1, or <code>tolerance</code> is
-not positive.</li>
+not positive. A failed fit does not raise.</li>
 </ul>
 </div>
 
@@ -655,57 +782,70 @@ not positive.</li>
 <div class="attr function">
             
         <span class="def">def</span>
-        <span class="name">locate</span><span class="signature pdoc-code multiline">(<span class="param">	<span class="o">*</span>,</span><span class="param">	<span class="n">reference_image</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span>,</span><span class="param">	<span class="n">current_image</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span>,</span><span class="param">	<span class="n">reference_point</span><span class="p">:</span> <span class="n"><a href="image.html#PixelCoordinate">dictk.image.PixelCoordinate</a></span>,</span><span class="param">	<span class="n">search_center</span><span class="p">:</span> <span class="n"><a href="image.html#PixelCoordinate">dictk.image.PixelCoordinate</a></span>,</span><span class="param">	<span class="n">kernel_margin_width</span><span class="p">:</span> <span class="nb">int</span>,</span><span class="param">	<span class="n">kernel_margin_height</span><span class="p">:</span> <span class="nb">int</span>,</span><span class="param">	<span class="n">search_margin_width</span><span class="p">:</span> <span class="nb">int</span>,</span><span class="param">	<span class="n">search_margin_height</span><span class="p">:</span> <span class="nb">int</span>,</span><span class="param">	<span class="n">windowing</span><span class="p">:</span> <span class="n"><a href="correlation.html#WindowingMethod">dictk.correlation.WindowingMethod</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">max_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span>,</span><span class="param">	<span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-06</span></span><span class="return-annotation">) -> <span class="n"><a href="image.html#SubpixelCoordinate">dictk.image.SubpixelCoordinate</a></span>:</span></span>
+        <span class="name">locate</span><span class="signature pdoc-code multiline">(<span class="param">	<span class="o">*</span>,</span><span class="param">	<span class="n">reference_image</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span>,</span><span class="param">	<span class="n">current_image</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">ndarray</span>,</span><span class="param">	<span class="n">reference_point</span><span class="p">:</span> <span class="n"><a href="image.html#PixelCoordinate">dictk.image.PixelCoordinate</a></span>,</span><span class="param">	<span class="n">search_center</span><span class="p">:</span> <span class="n"><a href="image.html#PixelCoordinate">dictk.image.PixelCoordinate</a></span>,</span><span class="param">	<span class="n">kernel_margin_width</span><span class="p">:</span> <span class="nb">int</span>,</span><span class="param">	<span class="n">kernel_margin_height</span><span class="p">:</span> <span class="nb">int</span>,</span><span class="param">	<span class="n">search_margin_width</span><span class="p">:</span> <span class="nb">int</span>,</span><span class="param">	<span class="n">search_margin_height</span><span class="p">:</span> <span class="nb">int</span>,</span><span class="param">	<span class="n">windowing</span><span class="p">:</span> <span class="n"><a href="correlation.html#WindowingMethod">dictk.correlation.WindowingMethod</a></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>,</span><span class="param">	<span class="n">max_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span>,</span><span class="param">	<span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-06</span></span><span class="return-annotation">) -> <span class="nb">tuple</span><span class="p">[</span><span class="n"><a href="image.html#SubpixelCoordinate">dictk.image.SubpixelCoordinate</a></span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>:</span></span>
 
                 <label class="view-source-button" for="locate-view-source"><span>View Source</span></label>
 
     </div>
     <a class="headerlink" href="#locate"></a>
-            <div class="pdoc-code codehilite"><pre><span></span><span id="locate-314"><a href="#locate-314"><span class="linenos">314</span></a><span class="k">def</span><span class="w"> </span><span class="nf">locate</span><span class="p">(</span>
-</span><span id="locate-315"><a href="#locate-315"><span class="linenos">315</span></a>    <span class="o">*</span><span class="p">,</span>
-</span><span id="locate-316"><a href="#locate-316"><span class="linenos">316</span></a>    <span class="n">reference_image</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-</span><span id="locate-317"><a href="#locate-317"><span class="linenos">317</span></a>    <span class="n">current_image</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
-</span><span id="locate-318"><a href="#locate-318"><span class="linenos">318</span></a>    <span class="n">reference_point</span><span class="p">:</span> <span class="n">PixelCoordinate</span><span class="p">,</span>
-</span><span id="locate-319"><a href="#locate-319"><span class="linenos">319</span></a>    <span class="n">search_center</span><span class="p">:</span> <span class="n">PixelCoordinate</span><span class="p">,</span>
-</span><span id="locate-320"><a href="#locate-320"><span class="linenos">320</span></a>    <span class="n">kernel_margin_width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="locate-321"><a href="#locate-321"><span class="linenos">321</span></a>    <span class="n">kernel_margin_height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="locate-322"><a href="#locate-322"><span class="linenos">322</span></a>    <span class="n">search_margin_width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="locate-323"><a href="#locate-323"><span class="linenos">323</span></a>    <span class="n">search_margin_height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
-</span><span id="locate-324"><a href="#locate-324"><span class="linenos">324</span></a>    <span class="n">windowing</span><span class="p">:</span> <span class="n">WindowingMethod</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="locate-325"><a href="#locate-325"><span class="linenos">325</span></a>    <span class="n">max_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
-</span><span id="locate-326"><a href="#locate-326"><span class="linenos">326</span></a>    <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-6</span><span class="p">,</span>
-</span><span id="locate-327"><a href="#locate-327"><span class="linenos">327</span></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">SubpixelCoordinate</span><span class="p">:</span>
-</span><span id="locate-328"><a href="#locate-328"><span class="linenos">328</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Subpixel point tracking by warping an affine kernel, free of the</span>
-</span><span id="locate-329"><a href="#locate-329"><span class="linenos">329</span></a><span class="sd">    pixel-locking bias of</span>
-</span><span id="locate-330"><a href="#locate-330"><span class="linenos">330</span></a><span class="sd">    [`dictk.translation.locate_subpixel`](./translation.html#locate_subpixel).</span>
-</span><span id="locate-331"><a href="#locate-331"><span class="linenos">331</span></a>
-</span><span id="locate-332"><a href="#locate-332"><span class="linenos">332</span></a><span class="sd">    Runs [`fit`](#fit) and returns only the fitted warp&#39;s translation,</span>
-</span><span id="locate-333"><a href="#locate-333"><span class="linenos">333</span></a><span class="sd">    as a position. Every argument passes straight through to `fit` --</span>
-</span><span id="locate-334"><a href="#locate-334"><span class="linenos">334</span></a><span class="sd">    see its own docstring for each one, and for the method.</span>
-</span><span id="locate-335"><a href="#locate-335"><span class="linenos">335</span></a>
-</span><span id="locate-336"><a href="#locate-336"><span class="linenos">336</span></a><span class="sd">    Returns:</span>
-</span><span id="locate-337"><a href="#locate-337"><span class="linenos">337</span></a><span class="sd">        The point&#39;s location, in `current_image`&#39;s pixel reference</span>
-</span><span id="locate-338"><a href="#locate-338"><span class="linenos">338</span></a><span class="sd">        frame, generally fractional.</span>
-</span><span id="locate-339"><a href="#locate-339"><span class="linenos">339</span></a>
-</span><span id="locate-340"><a href="#locate-340"><span class="linenos">340</span></a><span class="sd">    Raises:</span>
-</span><span id="locate-341"><a href="#locate-341"><span class="linenos">341</span></a><span class="sd">        ValueError: Under the same conditions as `fit`.</span>
-</span><span id="locate-342"><a href="#locate-342"><span class="linenos">342</span></a><span class="sd">    &quot;&quot;&quot;</span>
-</span><span id="locate-343"><a href="#locate-343"><span class="linenos">343</span></a>    <span class="n">warp</span> <span class="o">=</span> <span class="n">fit</span><span class="p">(</span>
-</span><span id="locate-344"><a href="#locate-344"><span class="linenos">344</span></a>        <span class="n">reference_image</span><span class="o">=</span><span class="n">reference_image</span><span class="p">,</span>
-</span><span id="locate-345"><a href="#locate-345"><span class="linenos">345</span></a>        <span class="n">current_image</span><span class="o">=</span><span class="n">current_image</span><span class="p">,</span>
-</span><span id="locate-346"><a href="#locate-346"><span class="linenos">346</span></a>        <span class="n">reference_point</span><span class="o">=</span><span class="n">reference_point</span><span class="p">,</span>
-</span><span id="locate-347"><a href="#locate-347"><span class="linenos">347</span></a>        <span class="n">search_center</span><span class="o">=</span><span class="n">search_center</span><span class="p">,</span>
-</span><span id="locate-348"><a href="#locate-348"><span class="linenos">348</span></a>        <span class="n">kernel_margin_width</span><span class="o">=</span><span class="n">kernel_margin_width</span><span class="p">,</span>
-</span><span id="locate-349"><a href="#locate-349"><span class="linenos">349</span></a>        <span class="n">kernel_margin_height</span><span class="o">=</span><span class="n">kernel_margin_height</span><span class="p">,</span>
-</span><span id="locate-350"><a href="#locate-350"><span class="linenos">350</span></a>        <span class="n">search_margin_width</span><span class="o">=</span><span class="n">search_margin_width</span><span class="p">,</span>
-</span><span id="locate-351"><a href="#locate-351"><span class="linenos">351</span></a>        <span class="n">search_margin_height</span><span class="o">=</span><span class="n">search_margin_height</span><span class="p">,</span>
-</span><span id="locate-352"><a href="#locate-352"><span class="linenos">352</span></a>        <span class="n">windowing</span><span class="o">=</span><span class="n">windowing</span><span class="p">,</span>
-</span><span id="locate-353"><a href="#locate-353"><span class="linenos">353</span></a>        <span class="n">max_iterations</span><span class="o">=</span><span class="n">max_iterations</span><span class="p">,</span>
-</span><span id="locate-354"><a href="#locate-354"><span class="linenos">354</span></a>        <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span><span class="p">,</span>
-</span><span id="locate-355"><a href="#locate-355"><span class="linenos">355</span></a>    <span class="p">)</span>
-</span><span id="locate-356"><a href="#locate-356"><span class="linenos">356</span></a>    <span class="k">return</span> <span class="n">SubpixelCoordinate</span><span class="p">(</span>
-</span><span id="locate-357"><a href="#locate-357"><span class="linenos">357</span></a>        <span class="n">x</span><span class="o">=</span><span class="n">reference_point</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">warp</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">y</span><span class="o">=</span><span class="n">reference_point</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">warp</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
-</span><span id="locate-358"><a href="#locate-358"><span class="linenos">358</span></a>    <span class="p">)</span>
+            <div class="pdoc-code codehilite"><pre><span></span><span id="locate-406"><a href="#locate-406"><span class="linenos">406</span></a><span class="k">def</span><span class="w"> </span><span class="nf">locate</span><span class="p">(</span>
+</span><span id="locate-407"><a href="#locate-407"><span class="linenos">407</span></a>    <span class="o">*</span><span class="p">,</span>
+</span><span id="locate-408"><a href="#locate-408"><span class="linenos">408</span></a>    <span class="n">reference_image</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+</span><span id="locate-409"><a href="#locate-409"><span class="linenos">409</span></a>    <span class="n">current_image</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+</span><span id="locate-410"><a href="#locate-410"><span class="linenos">410</span></a>    <span class="n">reference_point</span><span class="p">:</span> <span class="n">PixelCoordinate</span><span class="p">,</span>
+</span><span id="locate-411"><a href="#locate-411"><span class="linenos">411</span></a>    <span class="n">search_center</span><span class="p">:</span> <span class="n">PixelCoordinate</span><span class="p">,</span>
+</span><span id="locate-412"><a href="#locate-412"><span class="linenos">412</span></a>    <span class="n">kernel_margin_width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="locate-413"><a href="#locate-413"><span class="linenos">413</span></a>    <span class="n">kernel_margin_height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="locate-414"><a href="#locate-414"><span class="linenos">414</span></a>    <span class="n">search_margin_width</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="locate-415"><a href="#locate-415"><span class="linenos">415</span></a>    <span class="n">search_margin_height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
+</span><span id="locate-416"><a href="#locate-416"><span class="linenos">416</span></a>    <span class="n">windowing</span><span class="p">:</span> <span class="n">WindowingMethod</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="locate-417"><a href="#locate-417"><span class="linenos">417</span></a>    <span class="n">max_iterations</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">,</span>
+</span><span id="locate-418"><a href="#locate-418"><span class="linenos">418</span></a>    <span class="n">tolerance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1e-6</span><span class="p">,</span>
+</span><span id="locate-419"><a href="#locate-419"><span class="linenos">419</span></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">SubpixelCoordinate</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+</span><span id="locate-420"><a href="#locate-420"><span class="linenos">420</span></a><span class="w">    </span><span class="sd">&quot;&quot;&quot;Subpixel point tracking by warping an affine kernel, free of the</span>
+</span><span id="locate-421"><a href="#locate-421"><span class="linenos">421</span></a><span class="sd">    pixel-locking bias of</span>
+</span><span id="locate-422"><a href="#locate-422"><span class="linenos">422</span></a><span class="sd">    [`dictk.translation.locate_subpixel`](./translation.html#locate_subpixel).</span>
+</span><span id="locate-423"><a href="#locate-423"><span class="linenos">423</span></a>
+</span><span id="locate-424"><a href="#locate-424"><span class="linenos">424</span></a><span class="sd">    Runs [`fit`](#fit) and returns the fitted warp&#39;s translation, as a</span>
+</span><span id="locate-425"><a href="#locate-425"><span class="linenos">425</span></a><span class="sd">    position, with the fit&#39;s ZNSSD. Every argument passes straight</span>
+</span><span id="locate-426"><a href="#locate-426"><span class="linenos">426</span></a><span class="sd">    through to `fit` -- see its own docstring for each one, and for the</span>
+</span><span id="locate-427"><a href="#locate-427"><span class="linenos">427</span></a><span class="sd">    method.</span>
+</span><span id="locate-428"><a href="#locate-428"><span class="linenos">428</span></a>
+</span><span id="locate-429"><a href="#locate-429"><span class="linenos">429</span></a><span class="sd">    The ZNSSD compares the reference kernel with `current_image`</span>
+</span><span id="locate-430"><a href="#locate-430"><span class="linenos">430</span></a><span class="sd">    sampled through the fitted warp. It measures how well the fit</span>
+</span><span id="locate-431"><a href="#locate-431"><span class="linenos">431</span></a><span class="sd">    matches, so a large value flags a position not to trust. See</span>
+</span><span id="locate-432"><a href="#locate-432"><span class="linenos">432</span></a><span class="sd">    [Kernel Warping](../../prediction_improvement/kernel_warping.html#failed-fits).</span>
+</span><span id="locate-433"><a href="#locate-433"><span class="linenos">433</span></a>
+</span><span id="locate-434"><a href="#locate-434"><span class="linenos">434</span></a><span class="sd">    Returns:</span>
+</span><span id="locate-435"><a href="#locate-435"><span class="linenos">435</span></a><span class="sd">        Two items:</span>
+</span><span id="locate-436"><a href="#locate-436"><span class="linenos">436</span></a>
+</span><span id="locate-437"><a href="#locate-437"><span class="linenos">437</span></a><span class="sd">        - The point&#39;s location, in `current_image`&#39;s pixel reference</span>
+</span><span id="locate-438"><a href="#locate-438"><span class="linenos">438</span></a><span class="sd">          frame, generally fractional. A failed fit, as `fit` defines</span>
+</span><span id="locate-439"><a href="#locate-439"><span class="linenos">439</span></a><span class="sd">          it, returns `nan` for both `x` and `y`.</span>
+</span><span id="locate-440"><a href="#locate-440"><span class="linenos">440</span></a><span class="sd">        - The fit&#39;s ZNSSD, from 0 for a perfect match to 4 for a</span>
+</span><span id="locate-441"><a href="#locate-441"><span class="linenos">441</span></a><span class="sd">          perfectly inverted pattern, or `inf` for a failed fit.</span>
+</span><span id="locate-442"><a href="#locate-442"><span class="linenos">442</span></a>
+</span><span id="locate-443"><a href="#locate-443"><span class="linenos">443</span></a><span class="sd">    Raises:</span>
+</span><span id="locate-444"><a href="#locate-444"><span class="linenos">444</span></a><span class="sd">        ValueError: Under the same conditions as `fit`. A failed fit</span>
+</span><span id="locate-445"><a href="#locate-445"><span class="linenos">445</span></a><span class="sd">            does not raise.</span>
+</span><span id="locate-446"><a href="#locate-446"><span class="linenos">446</span></a><span class="sd">    &quot;&quot;&quot;</span>
+</span><span id="locate-447"><a href="#locate-447"><span class="linenos">447</span></a>    <span class="n">warp</span><span class="p">,</span> <span class="n">znssd</span> <span class="o">=</span> <span class="n">_fit</span><span class="p">(</span>
+</span><span id="locate-448"><a href="#locate-448"><span class="linenos">448</span></a>        <span class="n">reference_image</span><span class="o">=</span><span class="n">reference_image</span><span class="p">,</span>
+</span><span id="locate-449"><a href="#locate-449"><span class="linenos">449</span></a>        <span class="n">current_image</span><span class="o">=</span><span class="n">current_image</span><span class="p">,</span>
+</span><span id="locate-450"><a href="#locate-450"><span class="linenos">450</span></a>        <span class="n">reference_point</span><span class="o">=</span><span class="n">reference_point</span><span class="p">,</span>
+</span><span id="locate-451"><a href="#locate-451"><span class="linenos">451</span></a>        <span class="n">search_center</span><span class="o">=</span><span class="n">search_center</span><span class="p">,</span>
+</span><span id="locate-452"><a href="#locate-452"><span class="linenos">452</span></a>        <span class="n">kernel_margin_width</span><span class="o">=</span><span class="n">kernel_margin_width</span><span class="p">,</span>
+</span><span id="locate-453"><a href="#locate-453"><span class="linenos">453</span></a>        <span class="n">kernel_margin_height</span><span class="o">=</span><span class="n">kernel_margin_height</span><span class="p">,</span>
+</span><span id="locate-454"><a href="#locate-454"><span class="linenos">454</span></a>        <span class="n">search_margin_width</span><span class="o">=</span><span class="n">search_margin_width</span><span class="p">,</span>
+</span><span id="locate-455"><a href="#locate-455"><span class="linenos">455</span></a>        <span class="n">search_margin_height</span><span class="o">=</span><span class="n">search_margin_height</span><span class="p">,</span>
+</span><span id="locate-456"><a href="#locate-456"><span class="linenos">456</span></a>        <span class="n">windowing</span><span class="o">=</span><span class="n">windowing</span><span class="p">,</span>
+</span><span id="locate-457"><a href="#locate-457"><span class="linenos">457</span></a>        <span class="n">max_iterations</span><span class="o">=</span><span class="n">max_iterations</span><span class="p">,</span>
+</span><span id="locate-458"><a href="#locate-458"><span class="linenos">458</span></a>        <span class="n">tolerance</span><span class="o">=</span><span class="n">tolerance</span><span class="p">,</span>
+</span><span id="locate-459"><a href="#locate-459"><span class="linenos">459</span></a>    <span class="p">)</span>
+</span><span id="locate-460"><a href="#locate-460"><span class="linenos">460</span></a>    <span class="n">position</span> <span class="o">=</span> <span class="n">SubpixelCoordinate</span><span class="p">(</span>
+</span><span id="locate-461"><a href="#locate-461"><span class="linenos">461</span></a>        <span class="n">x</span><span class="o">=</span><span class="n">reference_point</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">warp</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">y</span><span class="o">=</span><span class="n">reference_point</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">warp</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]</span>
+</span><span id="locate-462"><a href="#locate-462"><span class="linenos">462</span></a>    <span class="p">)</span>
+</span><span id="locate-463"><a href="#locate-463"><span class="linenos">463</span></a>    <span class="k">return</span> <span class="n">position</span><span class="p">,</span> <span class="n">znssd</span>
 </span></pre></div>
 
 
@@ -713,21 +853,35 @@ not positive.</li>
 pixel-locking bias of
 <a href="./translation.html#locate_subpixel"><code><a href="translation.html#locate_subpixel">dictk.translation.locate_subpixel</a></code></a>.</p>
 
-<p>Runs <a href="#fit"><code>fit</code></a> and returns only the fitted warp's translation,
-as a position. Every argument passes straight through to <code><a href="#fit">fit</a></code> --
-see its own docstring for each one, and for the method.</p>
+<p>Runs <a href="#fit"><code>fit</code></a> and returns the fitted warp's translation, as a
+position, with the fit's ZNSSD. Every argument passes straight
+through to <code><a href="#fit">fit</a></code> -- see its own docstring for each one, and for the
+method.</p>
+
+<p>The ZNSSD compares the reference kernel with <code>current_image</code>
+sampled through the fitted warp. It measures how well the fit
+matches, so a large value flags a position not to trust. See
+<a href="../../prediction_improvement/kernel_warping.html#failed-fits">Kernel Warping</a>.</p>
 
 <h6 id="returns">Returns:</h6>
 
 <blockquote>
-  <p>The point's location, in <code>current_image</code>'s pixel reference
-  frame, generally fractional.</p>
+  <p>Two items:</p>
+  
+  <ul>
+  <li>The point's location, in <code>current_image</code>'s pixel reference
+  frame, generally fractional. A failed fit, as <code><a href="#fit">fit</a></code> defines
+  it, returns <code>nan</code> for both <code>x</code> and <code>y</code>.</li>
+  <li>The fit's ZNSSD, from 0 for a perfect match to 4 for a
+  perfectly inverted pattern, or <code>inf</code> for a failed fit.</li>
+  </ul>
 </blockquote>
 
 <h6 id="raises">Raises:</h6>
 
 <ul>
-<li><strong>ValueError:</strong>  Under the same conditions as <code><a href="#fit">fit</a></code>.</li>
+<li><strong>ValueError:</strong>  Under the same conditions as <code><a href="#fit">fit</a></code>. A failed fit
+does not raise.</li>
 </ul>
 </div>
 

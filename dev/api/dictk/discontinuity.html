@@ -117,9 +117,9 @@
 </span><span id="L-16"><a href="#L-16"><span class="linenos"> 16</span></a>
 </span><span id="L-17"><a href="#L-17"><span class="linenos"> 17</span></a><span class="sd">    A correlation surface computed from a window straddling a</span>
 </span><span id="L-18"><a href="#L-18"><span class="linenos"> 18</span></a><span class="sd">    discontinuity shows two comparably-tall peaks, not one -- see</span>
-</span><span id="L-19"><a href="#L-19"><span class="linenos"> 19</span></a><span class="sd">    [Synthetic Dislocation](../getting_started/synthetic_dislocation.html)</span>
+</span><span id="L-19"><a href="#L-19"><span class="linenos"> 19</span></a><span class="sd">    [Synthetic Dislocation](../../discontinuity/synthetic_dislocation.html)</span>
 </span><span id="L-20"><a href="#L-20"><span class="linenos"> 20</span></a><span class="sd">    and [Experimental</span>
-</span><span id="L-21"><a href="#L-21"><span class="linenos"> 21</span></a><span class="sd">    Dislocation](../getting_started/experimental_dislocation.html). This</span>
+</span><span id="L-21"><a href="#L-21"><span class="linenos"> 21</span></a><span class="sd">    Dislocation](../../discontinuity/experimental_dislocation.html). This</span>
 </span><span id="L-22"><a href="#L-22"><span class="linenos"> 22</span></a><span class="sd">    turns that qualitative signature into a single number, generalizing</span>
 </span><span id="L-23"><a href="#L-23"><span class="linenos"> 23</span></a><span class="sd">    `two_peak_separation` (Synthetic Dislocation&#39;s own sweep script,</span>
 </span><span id="L-24"><a href="#L-24"><span class="linenos"> 24</span></a><span class="sd">    which reports the two peaks&#39; separation, not their heights, and</span>
@@ -238,7 +238,7 @@
 </span><span id="L-137"><a href="#L-137"><span class="linenos">137</span></a><span class="sd">    At each position, extracts a kernel from `reference_image` and a</span>
 </span><span id="L-138"><a href="#L-138"><span class="linenos">138</span></a><span class="sd">    search area from `current_image`, both centered on that position</span>
 </span><span id="L-139"><a href="#L-139"><span class="linenos">139</span></a><span class="sd">    (the same &quot;center a window here&quot; step [Synthetic</span>
-</span><span id="L-140"><a href="#L-140"><span class="linenos">140</span></a><span class="sd">    Dislocation](../getting_started/synthetic_dislocation.html#moving-the-window-off-the-crack)</span>
+</span><span id="L-140"><a href="#L-140"><span class="linenos">140</span></a><span class="sd">    Dislocation](../../discontinuity/synthetic_dislocation.html#moving-the-window-off-the-crack)</span>
 </span><span id="L-141"><a href="#L-141"><span class="linenos">141</span></a><span class="sd">    does by hand at one fixed row), computes their ZNCC surface, and</span>
 </span><span id="L-142"><a href="#L-142"><span class="linenos">142</span></a><span class="sd">    reads its `peak_ratio`. A discontinuity crossing the `start`-`end`</span>
 </span><span id="L-143"><a href="#L-143"><span class="linenos">143</span></a><span class="sd">    line shows up as a rise in `peak_ratios` near the crossing, high on</span>
@@ -329,7 +329,7 @@
 </span><span id="L-228"><a href="#L-228"><span class="linenos">228</span></a><span class="sd">    Pure math, no DIC-specific meaning -- fits $y = a(n - n_0)^2 + c$</span>
 </span><span id="L-229"><a href="#L-229"><span class="linenos">229</span></a><span class="sd">    through `(0, y0)`, `(1, y1)`, `(2, y2)` and returns $n_0 - 1$, the</span>
 </span><span id="L-230"><a href="#L-230"><span class="linenos">230</span></a><span class="sd">    vertex&#39;s offset from the center sample. The same 3-point parabolic</span>
-</span><span id="L-231"><a href="#L-231"><span class="linenos">231</span></a><span class="sd">    refinement idea [Parallelism with PyTorch](../getting_started/parallelism_pytorch.html#subpixel-from-a-correlation-surface)</span>
+</span><span id="L-231"><a href="#L-231"><span class="linenos">231</span></a><span class="sd">    refinement idea [Parallelism with PyTorch](../../parallelization/parallelism_pytorch.html#subpixel-from-a-correlation-surface)</span>
 </span><span id="L-232"><a href="#L-232"><span class="linenos">232</span></a><span class="sd">    already found measurably more accurate than upsampling-based</span>
 </span><span id="L-233"><a href="#L-233"><span class="linenos">233</span></a><span class="sd">    subpixel refinement, applied here along a 1D `peak_ratio` sweep</span>
 </span><span id="L-234"><a href="#L-234"><span class="linenos">234</span></a><span class="sd">    instead of a 2D correlation surface.</span>
@@ -458,9 +458,9 @@
 </span><span id="peak_ratio-17"><a href="#peak_ratio-17"><span class="linenos">17</span></a>
 </span><span id="peak_ratio-18"><a href="#peak_ratio-18"><span class="linenos">18</span></a><span class="sd">    A correlation surface computed from a window straddling a</span>
 </span><span id="peak_ratio-19"><a href="#peak_ratio-19"><span class="linenos">19</span></a><span class="sd">    discontinuity shows two comparably-tall peaks, not one -- see</span>
-</span><span id="peak_ratio-20"><a href="#peak_ratio-20"><span class="linenos">20</span></a><span class="sd">    [Synthetic Dislocation](../getting_started/synthetic_dislocation.html)</span>
+</span><span id="peak_ratio-20"><a href="#peak_ratio-20"><span class="linenos">20</span></a><span class="sd">    [Synthetic Dislocation](../../discontinuity/synthetic_dislocation.html)</span>
 </span><span id="peak_ratio-21"><a href="#peak_ratio-21"><span class="linenos">21</span></a><span class="sd">    and [Experimental</span>
-</span><span id="peak_ratio-22"><a href="#peak_ratio-22"><span class="linenos">22</span></a><span class="sd">    Dislocation](../getting_started/experimental_dislocation.html). This</span>
+</span><span id="peak_ratio-22"><a href="#peak_ratio-22"><span class="linenos">22</span></a><span class="sd">    Dislocation](../../discontinuity/experimental_dislocation.html). This</span>
 </span><span id="peak_ratio-23"><a href="#peak_ratio-23"><span class="linenos">23</span></a><span class="sd">    turns that qualitative signature into a single number, generalizing</span>
 </span><span id="peak_ratio-24"><a href="#peak_ratio-24"><span class="linenos">24</span></a><span class="sd">    `two_peak_separation` (Synthetic Dislocation&#39;s own sweep script,</span>
 </span><span id="peak_ratio-25"><a href="#peak_ratio-25"><span class="linenos">25</span></a><span class="sd">    which reports the two peaks&#39; separation, not their heights, and</span>
@@ -525,8 +525,8 @@
 
 <p>A correlation surface computed from a window straddling a
 discontinuity shows two comparably-tall peaks, not one -- see
-<a href="../getting_started/synthetic_dislocation.html">Synthetic Dislocation</a>
-and <a href="../getting_started/experimental_dislocation.html">Experimental
+<a href="../../discontinuity/synthetic_dislocation.html">Synthetic Dislocation</a>
+and <a href="../../discontinuity/experimental_dislocation.html">Experimental
 Dislocation</a>. This
 turns that qualitative signature into a single number, generalizing
 <code>two_peak_separation</code> (Synthetic Dislocation's own sweep script,
@@ -692,7 +692,7 @@ with <code><a href="#DiscontinuitySweep.positions">positions</a></code>.</li>
 </span><span id="sweep-138"><a href="#sweep-138"><span class="linenos">138</span></a><span class="sd">    At each position, extracts a kernel from `reference_image` and a</span>
 </span><span id="sweep-139"><a href="#sweep-139"><span class="linenos">139</span></a><span class="sd">    search area from `current_image`, both centered on that position</span>
 </span><span id="sweep-140"><a href="#sweep-140"><span class="linenos">140</span></a><span class="sd">    (the same &quot;center a window here&quot; step [Synthetic</span>
-</span><span id="sweep-141"><a href="#sweep-141"><span class="linenos">141</span></a><span class="sd">    Dislocation](../getting_started/synthetic_dislocation.html#moving-the-window-off-the-crack)</span>
+</span><span id="sweep-141"><a href="#sweep-141"><span class="linenos">141</span></a><span class="sd">    Dislocation](../../discontinuity/synthetic_dislocation.html#moving-the-window-off-the-crack)</span>
 </span><span id="sweep-142"><a href="#sweep-142"><span class="linenos">142</span></a><span class="sd">    does by hand at one fixed row), computes their ZNCC surface, and</span>
 </span><span id="sweep-143"><a href="#sweep-143"><span class="linenos">143</span></a><span class="sd">    reads its `peak_ratio`. A discontinuity crossing the `start`-`end`</span>
 </span><span id="sweep-144"><a href="#sweep-144"><span class="linenos">144</span></a><span class="sd">    line shows up as a rise in `peak_ratios` near the crossing, high on</span>
@@ -782,7 +782,7 @@ with <code><a href="#DiscontinuitySweep.positions">positions</a></code>.</li>
 
 <p>At each position, extracts a kernel from <code>reference_image</code> and a
 search area from <code>current_image</code>, both centered on that position
-(the same "center a window here" step <a href="../getting_started/synthetic_dislocation.html#moving-the-window-off-the-crack">Synthetic
+(the same "center a window here" step <a href="../../discontinuity/synthetic_dislocation.html#moving-the-window-off-the-crack">Synthetic
 Dislocation</a>
 does by hand at one fixed row), computes their ZNCC surface, and
 reads its <code><a href="#peak_ratio">peak_ratio</a></code>. A discontinuity crossing the <code>start</code>-<code>end</code>
