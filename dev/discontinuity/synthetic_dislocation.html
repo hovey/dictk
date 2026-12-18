@@ -289,18 +289,32 @@ phase_correlation_quadrant_plot(
     <img src="synthetic_dislocation_phase.png" alt="Phase correlation quadrant plot: correlation surface is otherwise flat except for two isolated bright pixels at the same two locations the ZNCC surface found" />
     <figcaption><strong>Figure 11.1-4:</strong> Phase correlation's Correlation Surface panel shows the same pattern as <a href="../getting_started/correlation_visualization.html#phase-correlation">Phase Correlation</a>: flat except for one sharp pixel. Here, though, there are two sharp pixels, at (x=20, y=16) and (x=20, y=24), with heights 0.206 and 0.173, respectively. These are the same two locations ZNCC found.</figcaption>
 </figure>
-<p>Two comparably-tall peaks appear, not one, because a single-peak
-correlation answer can't represent two different true displacements at
-once. Neither is a false match. Each is exactly right for its own half
-of the window. The peaks sit at <code>y=16</code> and <code>y=24</code>, straddling the
-window's own zero-shift center (<code>y=20</code>) by exactly ∓4 pixels. That's the
-same 4-pixel offset <code>crack_dislocation</code> applied. Their separation, 8
-pixels, is exactly twice it. ZNCC (spatial) and phase correlation (FFT)
-agree: both land on the same two peaks.</p>
-<h2 id="does-this-hold-in-general"><a class="header" href="#does-this-hold-in-general">Does This Hold in General?</a></h2>
-<p>One offset proving the point isn't enough to trust it. Sweeping
-<code>crack_dislocation</code>'s offset from 1 to 32 pixels, and checking whether
-each surface's two-peak separation still equals twice the offset:</p>
+<p>The kernel straddles the crack, so each half of the kernel matches the
+current image at its own displacement, and the correlation surface has
+two peaks.
+The peak at (x=20, y=24) is the displacement of the left half,
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">δy</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">+</span><span class="mord">4</span></span></span></span> pixels.
+The peak at (x=20, y=16) is the displacement of the right half,
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">δy</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">4</span></span></span></span> pixels.
+Each peak sits 4 pixels from the zero-shift center at y=20, which is
+the <code>offset</code> that <code>crack_dislocation</code> applied.
+The two peaks are 8 pixels apart.
+This separation is the relative slip across the crack, twice the
+<code>offset</code>.
+Phase correlation finds its two peaks at the same locations.</p>
+<h2 id="offset-sweep"><a class="header" href="#offset-sweep">Offset Sweep</a></h2>
+<p>We repeat the measurement at 12 values of <code>offset</code>, from 1 to 32
+pixels.
+Recall that <code>offset</code> is the number of pixels the left half of the
+current image moves down.
+The right half of the current image moves up by the same number of
+pixels.
+At each <code>offset</code>, the search window grows to
+<code>kernel_margin + offset + 10</code> pixels, so both peaks stay inside the
+correlation surface.
+We measure the separation between the two tallest peaks along the
+column of the maximum, for ZNCC and for phase correlation.
+The table compares each separation to twice the <code>offset</code>.</p>
 <div class="table-wrapper"><table><thead><tr><th style="text-align: center">offset (px)</th><th style="text-align: center">2 x offset</th><th style="text-align: center">ZNCC separation</th><th style="text-align: center">ZNCC matches</th><th style="text-align: center">Phase separation</th><th style="text-align: center">Phase matches</th></tr></thead><tbody>
 <tr><td style="text-align: center">1</td><td style="text-align: center">2</td><td style="text-align: center">n/a</td><td style="text-align: center">False</td><td style="text-align: center">2</td><td style="text-align: center">True</td></tr>
 <tr><td style="text-align: center">2</td><td style="text-align: center">4</td><td style="text-align: center">4</td><td style="text-align: center">True</td><td style="text-align: center">4</td><td style="text-align: center">True</td></tr>
@@ -319,13 +333,18 @@ each surface's two-peak separation still equals twice the offset:</p>
 <p>Saved: synthetic_dislocation_sweep.png</p>
 <figure id="figure-11.1-5">
     <img src="synthetic_dislocation_sweep.png" alt="scatter plot of peak separation vs dislocation offset, both ZNCC circles and phase-correlation crosses landing exactly on a dashed separation-equals-two-times-offset reference line from 2 to 32 pixels" />
-    <figcaption><strong>Figure 11.1-5:</strong> Every offset from 2 to 32 pixels lands exactly on the separation = 2 x offset line, for both criteria. Only at offset=1 does ZNCC miss. There, the two peaks sit one pixel apart, too close for this integer-pixel surface to resolve as two separate local maxima. Phase correlation still resolves them at that offset.</figcaption>
+    <figcaption><strong>Figure 11.1-5:</strong> Separation between the two tallest peaks against <code>offset</code>, for ZNCC (circles) and phase correlation (crosses). The dashed line is separation = 2 x <code>offset</code>.</figcaption>
 </figure>
-<p>The encoding holds reliably across a 32x range of offsets, for both
-criteria. One exception sits at the low end: once the two true
-displacements are only a pixel apart, resolving them as two distinct
-peaks runs into the same integer-pixel resolution limit <a href="../prediction_improvement/subpixel_accuracy.html">Subpixel
-Accuracy</a> already covers for a single peak.</p>
+<p>For every <code>offset</code> from 2 to 32 pixels, both criteria measure a
+separation of twice the <code>offset</code>.
+At <code>offset=1</code>, the two peaks should sit 2 pixels apart, at y=19 and
+y=21.
+Phase correlation resolves both peaks there.
+ZNCC finds only one.
+Each ZNCC peak spans several pixels, so two peaks 2 pixels apart merge
+into one.
+Each phase correlation peak is a single pixel, so the two stay
+separate.</p>
 <h2 id="moving-the-window-off-the-crack"><a class="header" href="#moving-the-window-off-the-crack">Moving the Window Off the Crack</a></h2>
 <p>Every result so far centers the window exactly on the crack, at
 <code>x = 150</code>. What happens as that center slides away from it?</p>
@@ -584,6 +603,8 @@ rather than a person choosing where to look.</p>
 check whether the same signature survives on a real crack, where the
 ground truth isn't known in advance.</p>
 <h3 id="synthetic_dislocation_kernelpy"><a class="header" href="#synthetic_dislocation_kernelpy"><code>synthetic_dislocation_kernel.py</code></a></h3>
+<details>
+<summary>Show the code</summary>
 <pre><code class="language-python">"""Show the kernel window (green box) straddling the crack in
 `reference_image`, centered on the crack's own x = 150.
 """
@@ -620,7 +641,10 @@ subimage_comparison_plot(
 
 print("Saved: synthetic_dislocation_kernel.png")
 </code></pre>
+</details>
 <h3 id="synthetic_dislocation_quadrantpy"><a class="header" href="#synthetic_dislocation_quadrantpy"><code>synthetic_dislocation_quadrant.py</code></a></h3>
+<details>
+<summary>Show the code</summary>
 <pre><code class="language-python">"""Build a synthetic crack-dislocation image pair and plot the correlation
 surface a window straddling the crack produces, ZNCC and FFT side by side.
 """
@@ -681,7 +705,10 @@ print(
     "synthetic_dislocation_phase.png"
 )
 </code></pre>
+</details>
 <h3 id="synthetic_dislocation_sweeppy"><a class="header" href="#synthetic_dislocation_sweeppy"><code>synthetic_dislocation_sweep.py</code></a></h3>
+<details>
+<summary>Show the code</summary>
 <pre><code class="language-python">"""Sweep the crack_dislocation offset and check whether the correlation
 surface's two-peak separation reliably encodes 2x that offset, for both
 ZNCC (spatial) and phase correlation (FFT).
@@ -795,7 +822,10 @@ ax.legend()
 fig.savefig("synthetic_dislocation_sweep.png", dpi=300)
 print("Saved: synthetic_dislocation_sweep.png")
 </code></pre>
+</details>
 <h3 id="synthetic_dislocation_x_sweeppy"><a class="header" href="#synthetic_dislocation_x_sweeppy"><code>synthetic_dislocation_x_sweep.py</code></a></h3>
+<details>
+<summary>Show the code</summary>
 <pre><code class="language-python">"""Sweep the kernel window's center x position across the crack and
 watch the two ZNCC peaks trade dominance: a single peak away from the
 crack, both present and comparable near it.
@@ -873,7 +903,10 @@ ax.legend(loc="lower right")
 fig.savefig("synthetic_dislocation_x_sweep.png", dpi=300)
 print("Saved: synthetic_dislocation_x_sweep.png")
 </code></pre>
+</details>
 <h3 id="synthetic_dislocation_x_sweep_panelspy"><a class="header" href="#synthetic_dislocation_x_sweep_panelspy"><code>synthetic_dislocation_x_sweep_panels.py</code></a></h3>
+<details>
+<summary>Show the code</summary>
 <pre><code class="language-python">"""Show the ZNCC Correlation Surface panel itself, side by side, at five
 kernel window center x positions straddling the crack -- the single
 peak at x=130 splitting into two, crossing near the crack, and merging
@@ -948,7 +981,10 @@ fig.colorbar(im, ax=axes, shrink=0.8, label="ZNCC value")
 fig.savefig("synthetic_dislocation_x_sweep_panels.png", dpi=300)
 print("Saved: synthetic_dislocation_x_sweep_panels.png")
 </code></pre>
+</details>
 <h3 id="synthetic_dislocation_displacement_fieldpy"><a class="header" href="#synthetic_dislocation_displacement_fieldpy"><code>synthetic_dislocation_displacement_field.py</code></a></h3>
+<details>
+<summary>Show the code</summary>
 <pre><code class="language-python">"""Track a full grid of points across the crack. dx stays trivially
 near zero everywhere (checked, not assumed), and dy splits cleanly into
 a +4 group and a -4 group -- each examined on its own.
@@ -1091,7 +1127,10 @@ print(
     "synthetic_dislocation_displacement_field_dy_negative_histogram.png"
 )
 </code></pre>
+</details>
 <h3 id="synthetic_dislocation_grid_kernel_panelspy"><a class="header" href="#synthetic_dislocation_grid_kernel_panelspy"><code>synthetic_dislocation_grid_kernel_panels.py</code></a></h3>
+<details>
+<summary>Show the code</summary>
 <pre><code class="language-python">"""Show the two point grids from "VIC-2D-Style Point Density" side by
 side over `reference_image`: the current 43x43 grid on the left, the
 denser VIC-2D-style 53x54 grid on the right, each with a green box
@@ -1206,7 +1245,10 @@ axes[0].set_ylabel("y (pixels)")
 fig.savefig("synthetic_dislocation_grid_kernel_panels.png", dpi=300)
 print("Saved: synthetic_dislocation_grid_kernel_panels.png")
 </code></pre>
+</details>
 <h3 id="synthetic_dislocation_displacement_field_vic2dpy"><a class="header" href="#synthetic_dislocation_displacement_field_vic2dpy"><code>synthetic_dislocation_displacement_field_vic2d.py</code></a></h3>
+<details>
+<summary>Show the code</summary>
 <pre><code class="language-python">"""Compare the page's own displacement-field grid (43x43,
 kernel_margin=25) against a VIC-2D-style denser grid (53x54,
 kernel_margin=13, matching high_point_density.md's own convention):
@@ -1332,6 +1374,7 @@ print(
     f"{dev_vic2d.max():.4f} | {dev_vic2d.mean():.4f} |"
 )
 </code></pre>
+</details>
 
                     </main>
 
@@ -1379,6 +1422,8 @@ print(
         <script src="../book.js"></script>
 
         <!-- Custom JS scripts -->
+        <script src="../docs/userguide/theme/build_info.js"></script>
+        <script src="../docs/userguide/theme/build_footer.js"></script>
 
 
 
