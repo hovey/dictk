@@ -108,12 +108,14 @@ main .table-caption p {
 }
 
 /* The build footer that build_footer.js appends to every page. Same
- * size as the status dashboard's footer. The dashboard's fixed gray is
- * unreadable on the dark themes, so the color follows the theme's own
- * muted icon color instead.
+ * size as the status dashboard's footer: 0.9 of the 16 px body text,
+ * or 14.4 px. The units are em, not rem, because mdbook sets 1rem to
+ * 10 px, so the dashboard's 0.9rem would render here at 9 px. The
+ * dashboard's fixed gray is unreadable on the dark themes, so the
+ * color follows the theme's own muted icon color instead.
  */
 main .build-footer {
-    margin-top: 2rem;
+    margin-top: 2em;
     color: var(--icons);
-    font-size: 0.9rem;
+    font-size: 0.9em;
 }

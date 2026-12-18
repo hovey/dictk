@@ -315,22 +315,22 @@ compare the points that both kernels accept. We count the accepted
 points more than 1 px from the 45 px field, and the rejected points
 within 1 px of it. A gate that works makes both counts 0:</p>
 <div class="table-wrapper"><table><thead><tr><th>Host</th><th></th></tr></thead><tbody>
-<tr><td>Operating system</td><td>Linux 7.0.0-1021-aws</td></tr>
+<tr><td>Operating system</td><td>Linux 7.0.0-1024-azure</td></tr>
 <tr><td>Architecture</td><td>x86_64</td></tr>
-<tr><td>CPU</td><td>Intel(R) Xeon(R) 6975P-C</td></tr>
+<tr><td>CPU</td><td>AMD EPYC 7763 64-Core Processor</td></tr>
 <tr><td>Logical CPU cores</td><td>4</td></tr>
-<tr><td>Memory</td><td>15.3 GiB</td></tr>
+<tr><td>Memory</td><td>15.6 GiB</td></tr>
 <tr><td>Python</td><td>3.11.18</td></tr>
 <tr><td>NumPy</td><td>2.4.6</td></tr>
 <tr><td>Worker threads per kernel</td><td>4</td></tr>
 </tbody></table>
 </div><div class="table-wrapper"><table><thead><tr><th>Kernel width</th><th><code>kernel_margin_width</code></th><th>Points tracked</th><th>Failed fits</th><th>ZNSSD above 0.3</th><th>Accepted</th><th>Median ZNSSD</th><th>Wall time</th></tr></thead><tbody>
-<tr><td>15 px</td><td>7</td><td>22701</td><td>298</td><td>21597</td><td>806</td><td>1.276</td><td>90 s</td></tr>
-<tr><td>31 px</td><td>15</td><td>22701</td><td>0</td><td>5244</td><td>17457</td><td>0.103</td><td>73 s</td></tr>
-<tr><td>45 px</td><td>22</td><td>22701</td><td>0</td><td>141</td><td>22560</td><td>0.101</td><td>50 s</td></tr>
+<tr><td>15 px</td><td>7</td><td>22701</td><td>285</td><td>21611</td><td>805</td><td>1.276</td><td>146 s</td></tr>
+<tr><td>31 px</td><td>15</td><td>22701</td><td>0</td><td>5244</td><td>17457</td><td>0.103</td><td>143 s</td></tr>
+<tr><td>45 px</td><td>22</td><td>22701</td><td>0</td><td>141</td><td>22560</td><td>0.101</td><td>89 s</td></tr>
 </tbody></table>
 </div><div class="table-wrapper"><table><thead><tr><th>Kernel width</th><th>Accepted, more than 1 px from the 45 px field</th><th>Rejected, within 1 px of the 45 px field</th><th>Median distance, accepted</th></tr></thead><tbody>
-<tr><td>15 px</td><td>535 of 802</td><td>1 of 21465</td><td>34.351 px</td></tr>
+<tr><td>15 px</td><td>534 of 801</td><td>1 of 21479</td><td>34.346 px</td></tr>
 <tr><td>31 px</td><td>0 of 17441</td><td>0 of 5119</td><td>0.062 px</td></tr>
 </tbody></table>
 </div>

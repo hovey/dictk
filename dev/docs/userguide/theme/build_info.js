@@ -1,1 +1,1 @@
-window.dictkBuild = {"repository": "hovey/dictk", "ref_name": "dev", "sha": "35472a9f16df5bf56eb15e239c00700c61058bc7", "timestamp": "2026-12-18 15:39:23 UTC"};
+window.dictkBuild = {"repository": "hovey/dictk", "ref_name": "dev", "sha": "8ae175b4abcd20ae088498e77fea75eac3d27912", "timestamp": "2026-12-18 16:07:21 UTC"};

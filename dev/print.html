@@ -6940,8 +6940,8 @@ fig.savefig("kernel_warping_bias.png", dpi=300)
 </code></pre>
 </details>
 <div class="table-wrapper"><table><thead><tr><th>Tracker</th><th>Time (s)</th><th>Mean <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> error (px)</th><th>Std <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> error (px)</th><th>Max |<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">x</span></span></span></span> error| (px)</th></tr></thead><tbody>
-<tr><td><code>locate_subpixel</code></td><td>2.2</td><td>-0.0110</td><td>0.1091</td><td>0.3200</td></tr>
-<tr><td><code>locate_warp</code></td><td>2.7</td><td>-0.0000</td><td>0.0080</td><td>0.0234</td></tr>
+<tr><td><code>locate_subpixel</code></td><td>3.5</td><td>-0.0110</td><td>0.1091</td><td>0.3200</td></tr>
+<tr><td><code>locate_warp</code></td><td>4.2</td><td>-0.0000</td><td>0.0080</td><td>0.0234</td></tr>
 </tbody></table>
 </div><figure id="figure-9.3-6">
     <img src="prediction_improvement/kernel_warping_bias.png" alt="mean x error against the fractional part of true x for two trackers. locate_subpixel, circles, swings from about -0.14 to +0.12 px. locate_warp, squares, stays within about 0.01 px of zero across the whole pixel" />
@@ -14439,22 +14439,22 @@ compare the points that both kernels accept. We count the accepted
 points more than 1 px from the 45 px field, and the rejected points
 within 1 px of it. A gate that works makes both counts 0:</p>
 <div class="table-wrapper"><table><thead><tr><th>Host</th><th></th></tr></thead><tbody>
-<tr><td>Operating system</td><td>Linux 7.0.0-1021-aws</td></tr>
+<tr><td>Operating system</td><td>Linux 7.0.0-1024-azure</td></tr>
 <tr><td>Architecture</td><td>x86_64</td></tr>
-<tr><td>CPU</td><td>Intel(R) Xeon(R) 6975P-C</td></tr>
+<tr><td>CPU</td><td>AMD EPYC 7763 64-Core Processor</td></tr>
 <tr><td>Logical CPU cores</td><td>4</td></tr>
-<tr><td>Memory</td><td>15.3 GiB</td></tr>
+<tr><td>Memory</td><td>15.6 GiB</td></tr>
 <tr><td>Python</td><td>3.11.18</td></tr>
 <tr><td>NumPy</td><td>2.4.6</td></tr>
 <tr><td>Worker threads per kernel</td><td>4</td></tr>
 </tbody></table>
 </div><div class="table-wrapper"><table><thead><tr><th>Kernel width</th><th><code>kernel_margin_width</code></th><th>Points tracked</th><th>Failed fits</th><th>ZNSSD above 0.3</th><th>Accepted</th><th>Median ZNSSD</th><th>Wall time</th></tr></thead><tbody>
-<tr><td>15 px</td><td>7</td><td>22701</td><td>298</td><td>21597</td><td>806</td><td>1.276</td><td>90 s</td></tr>
-<tr><td>31 px</td><td>15</td><td>22701</td><td>0</td><td>5244</td><td>17457</td><td>0.103</td><td>73 s</td></tr>
-<tr><td>45 px</td><td>22</td><td>22701</td><td>0</td><td>141</td><td>22560</td><td>0.101</td><td>50 s</td></tr>
+<tr><td>15 px</td><td>7</td><td>22701</td><td>285</td><td>21611</td><td>805</td><td>1.276</td><td>146 s</td></tr>
+<tr><td>31 px</td><td>15</td><td>22701</td><td>0</td><td>5244</td><td>17457</td><td>0.103</td><td>143 s</td></tr>
+<tr><td>45 px</td><td>22</td><td>22701</td><td>0</td><td>141</td><td>22560</td><td>0.101</td><td>89 s</td></tr>
 </tbody></table>
 </div><div class="table-wrapper"><table><thead><tr><th>Kernel width</th><th>Accepted, more than 1 px from the 45 px field</th><th>Rejected, within 1 px of the 45 px field</th><th>Median distance, accepted</th></tr></thead><tbody>
-<tr><td>15 px</td><td>535 of 802</td><td>1 of 21465</td><td>34.351 px</td></tr>
+<tr><td>15 px</td><td>534 of 801</td><td>1 of 21479</td><td>34.346 px</td></tr>
 <tr><td>31 px</td><td>0 of 17441</td><td>0 of 5119</td><td>0.062 px</td></tr>
 </tbody></table>
 </div>

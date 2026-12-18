@@ -13,41 +13,47 @@
 <p>Informational only: pylint runs alongside ruff (which gates CI) purely to
 produce this report and the README's pylint score badge. See
 <a href="https://github.com/hovey/dictk/blob/main/CONTRIBUTING.md#running-pylint-informational">CONTRIBUTING.md</a>.</p>
-<pre>************* Module dictk.translation
+<pre>************* Module dictk.warp
+src/dictk/warp.py:38:0: R0913: Too many arguments (11/5) (too-many-arguments)
+src/dictk/warp.py:38:0: R0914: Too many local variables (41/15) (too-many-locals)
+src/dictk/warp.py:63:13: E1101: Instance of &#x27;tuple&#x27; has no &#x27;astype&#x27; member (no-member)
+src/dictk/warp.py:95:49: E1101: Instance of &#x27;finfo&#x27; has no &#x27;eps&#x27; member (no-member)
+src/dictk/warp.py:97:4: W0632: Possible unbalanced tuple unpacking with sequence defined at line 2 of : left side has 2 labels, right side has 1 value (unbalanced-tuple-unpacking)
+src/dictk/warp.py:131:0: R0913: Too many arguments (9/5) (too-many-arguments)
+src/dictk/warp.py:131:0: R0914: Too many local variables (30/15) (too-many-locals)
+src/dictk/warp.py:172:13: E1101: Instance of &#x27;tuple&#x27; has no &#x27;astype&#x27; member (no-member)
+src/dictk/warp.py:131:0: R0911: Too many return statements (7/6) (too-many-return-statements)
+src/dictk/warp.py:242:0: R0913: Too many arguments (11/5) (too-many-arguments)
+src/dictk/warp.py:359:0: R0913: Too many arguments (11/5) (too-many-arguments)
+src/dictk/warp.py:405:0: R0913: Too many arguments (11/5) (too-many-arguments)
+************* Module dictk.kernel_size
+src/dictk/kernel_size.py:48:0: R0913: Too many arguments (6/5) (too-many-arguments)
+src/dictk/kernel_size.py:48:0: R0914: Too many local variables (16/15) (too-many-locals)
+src/dictk/kernel_size.py:133:0: R0914: Too many local variables (23/15) (too-many-locals)
+************* Module dictk.translation
 src/dictk/translation.py:4:0: E0611: No name &#x27;phase_cross_correlation&#x27; in module &#x27;skimage.registration&#x27; (no-name-in-module)
 src/dictk/translation.py:10:0: R0913: Too many arguments (9/5) (too-many-arguments)
 src/dictk/translation.py:10:0: R0914: Too many local variables (23/15) (too-many-locals)
 src/dictk/translation.py:202:0: R0913: Too many arguments (10/5) (too-many-arguments)
 src/dictk/translation.py:202:0: R0914: Too many local variables (24/15) (too-many-locals)
-************* Module dictk.grid
-src/dictk/grid.py:222:0: C0301: Line too long (107/100) (line-too-long)
-src/dictk/grid.py:48:0: R0913: Too many arguments (8/5) (too-many-arguments)
-src/dictk/grid.py:80:0: R0913: Too many arguments (9/5) (too-many-arguments)
-src/dictk/grid.py:110:0: R0913: Too many arguments (12/5) (too-many-arguments)
-src/dictk/grid.py:110:0: R0914: Too many local variables (19/15) (too-many-locals)
-src/dictk/grid.py:142:33: W0212: Access to a protected member _refine of a client class (protected-access)
-src/dictk/grid.py:147:21: W0212: Access to a protected member _translation_warp of a client class (protected-access)
-src/dictk/grid.py:271:0: R0913: Too many arguments (11/5) (too-many-arguments)
-src/dictk/grid.py:387:0: R0913: Too many arguments (12/5) (too-many-arguments)
-src/dictk/grid.py:497:0: R0913: Too many arguments (13/5) (too-many-arguments)
-src/dictk/grid.py:497:0: R0914: Too many local variables (19/15) (too-many-locals)
-src/dictk/grid.py:599:28: W0212: Access to a protected member _gradients of a client class (protected-access)
-src/dictk/grid.py:600:29: W0212: Access to a protected member _spline_coefficients of a client class (protected-access)
-src/dictk/grid.py:622:0: R0913: Too many arguments (12/5) (too-many-arguments)
-src/dictk/grid.py:622:0: R0914: Too many local variables (40/15) (too-many-locals)
-src/dictk/grid.py:769:26: W0212: Access to a protected member _gradients of a client class (protected-access)
-src/dictk/grid.py:770:29: W0212: Access to a protected member _spline_coefficients of a client class (protected-access)
-src/dictk/grid.py:771:27: W0212: Access to a protected member _spline_coefficients of a client class (protected-access)
-src/dictk/grid.py:774:15: W0212: Access to a protected member _refine of a client class (protected-access)
-src/dictk/grid.py:833:16: W0212: Access to a protected member _shape_seeds of a client class (protected-access)
-src/dictk/grid.py:622:0: R0912: Too many branches (18/12) (too-many-branches)
-src/dictk/grid.py:622:0: R0915: Too many statements (74/50) (too-many-statements)
-************* Module dictk.cli
-src/dictk/cli.py:20:0: R0913: Too many arguments (6/5) (too-many-arguments)
-src/dictk/cli.py:20:0: R0917: Too many positional arguments (6/5) (too-many-positional-arguments)
-************* Module dictk.correlation
-src/dictk/correlation.py:46:0: C0301: Line too long (140/100) (line-too-long)
-src/dictk/correlation.py:493:10: E1101: Instance of &#x27;finfo&#x27; has no &#x27;eps&#x27; member (no-member)
+************* Module dictk.element
+src/dictk/element.py:146:0: C0301: Line too long (115/100) (line-too-long)
+src/dictk/element.py:187:0: C0301: Line too long (116/100) (line-too-long)
+src/dictk/element.py:233:0: C0301: Line too long (105/100) (line-too-long)
+src/dictk/element.py:248:0: C0301: Line too long (121/100) (line-too-long)
+src/dictk/element.py:182:32: W0621: Redefining name &#x27;jacobian&#x27; from outer scope (line 164) (redefined-outer-name)
+src/dictk/element.py:232:28: W0621: Redefining name &#x27;displacement_gradient&#x27; from outer scope (line 211) (redefined-outer-name)
+src/dictk/element.py:247:29: W0621: Redefining name &#x27;deformation_gradient&#x27; from outer scope (line 232) (redefined-outer-name)
+src/dictk/element.py:262:18: W0621: Redefining name &#x27;deformation_gradient&#x27; from outer scope (line 232) (redefined-outer-name)
+************* Module dictk.discontinuity
+src/dictk/discontinuity.py:135:0: C0301: Line too long (102/100) (line-too-long)
+src/dictk/discontinuity.py:226:0: C0301: Line too long (118/100) (line-too-long)
+src/dictk/discontinuity.py:231:0: C0301: Line too long (130/100) (line-too-long)
+src/dictk/discontinuity.py:120:0: R0913: Too many arguments (12/5) (too-many-arguments)
+src/dictk/discontinuity.py:120:0: R0914: Too many local variables (20/15) (too-many-locals)
+src/dictk/discontinuity.py:253:0: R0913: Too many arguments (12/5) (too-many-arguments)
+src/dictk/discontinuity.py:253:0: R0914: Too many local variables (18/15) (too-many-locals)
+src/dictk/discontinuity.py:325:7: R1714: Consider merging these comparisons with &#x27;in&#x27; by using &#x27;i in (0, len(ratios) - 1)&#x27;. Use a set instead if elements are hashable. (consider-using-in)
 ************* Module dictk.plot
 src/dictk/plot.py:1085:0: C0301: Line too long (101/100) (line-too-long)
 src/dictk/plot.py:1834:0: C0301: Line too long (116/100) (line-too-long)
@@ -76,45 +82,39 @@ src/dictk/plot.py:1653:0: R0914: Too many local variables (19/15) (too-many-loca
 src/dictk/plot.py:1768:0: R0913: Too many arguments (16/5) (too-many-arguments)
 src/dictk/plot.py:1768:0: R0914: Too many local variables (29/15) (too-many-locals)
 src/dictk/plot.py:1950:0: R0913: Too many arguments (6/5) (too-many-arguments)
-************* Module dictk.element
-src/dictk/element.py:146:0: C0301: Line too long (115/100) (line-too-long)
-src/dictk/element.py:187:0: C0301: Line too long (116/100) (line-too-long)
-src/dictk/element.py:233:0: C0301: Line too long (105/100) (line-too-long)
-src/dictk/element.py:248:0: C0301: Line too long (121/100) (line-too-long)
-src/dictk/element.py:182:32: W0621: Redefining name &#x27;jacobian&#x27; from outer scope (line 164) (redefined-outer-name)
-src/dictk/element.py:232:28: W0621: Redefining name &#x27;displacement_gradient&#x27; from outer scope (line 211) (redefined-outer-name)
-src/dictk/element.py:247:29: W0621: Redefining name &#x27;deformation_gradient&#x27; from outer scope (line 232) (redefined-outer-name)
-src/dictk/element.py:262:18: W0621: Redefining name &#x27;deformation_gradient&#x27; from outer scope (line 232) (redefined-outer-name)
-************* Module dictk.discontinuity
-src/dictk/discontinuity.py:135:0: C0301: Line too long (102/100) (line-too-long)
-src/dictk/discontinuity.py:226:0: C0301: Line too long (118/100) (line-too-long)
-src/dictk/discontinuity.py:231:0: C0301: Line too long (130/100) (line-too-long)
-src/dictk/discontinuity.py:120:0: R0913: Too many arguments (12/5) (too-many-arguments)
-src/dictk/discontinuity.py:120:0: R0914: Too many local variables (20/15) (too-many-locals)
-src/dictk/discontinuity.py:253:0: R0913: Too many arguments (12/5) (too-many-arguments)
-src/dictk/discontinuity.py:253:0: R0914: Too many local variables (18/15) (too-many-locals)
-src/dictk/discontinuity.py:325:7: R1714: Consider merging these comparisons with &#x27;in&#x27; by using &#x27;i in (0, len(ratios) - 1)&#x27;. Use a set instead if elements are hashable. (consider-using-in)
-************* Module dictk.warp
-src/dictk/warp.py:38:0: R0913: Too many arguments (11/5) (too-many-arguments)
-src/dictk/warp.py:38:0: R0914: Too many local variables (41/15) (too-many-locals)
-src/dictk/warp.py:63:13: E1101: Instance of &#x27;tuple&#x27; has no &#x27;astype&#x27; member (no-member)
-src/dictk/warp.py:95:49: E1101: Instance of &#x27;finfo&#x27; has no &#x27;eps&#x27; member (no-member)
-src/dictk/warp.py:97:4: W0632: Possible unbalanced tuple unpacking with sequence defined at line 2 of : left side has 2 labels, right side has 1 value (unbalanced-tuple-unpacking)
-src/dictk/warp.py:131:0: R0913: Too many arguments (9/5) (too-many-arguments)
-src/dictk/warp.py:131:0: R0914: Too many local variables (30/15) (too-many-locals)
-src/dictk/warp.py:172:13: E1101: Instance of &#x27;tuple&#x27; has no &#x27;astype&#x27; member (no-member)
-src/dictk/warp.py:131:0: R0911: Too many return statements (7/6) (too-many-return-statements)
-src/dictk/warp.py:242:0: R0913: Too many arguments (11/5) (too-many-arguments)
-src/dictk/warp.py:359:0: R0913: Too many arguments (11/5) (too-many-arguments)
-src/dictk/warp.py:405:0: R0913: Too many arguments (11/5) (too-many-arguments)
-************* Module dictk.kernel_size
-src/dictk/kernel_size.py:48:0: R0913: Too many arguments (6/5) (too-many-arguments)
-src/dictk/kernel_size.py:48:0: R0914: Too many local variables (16/15) (too-many-locals)
-src/dictk/kernel_size.py:133:0: R0914: Too many local variables (23/15) (too-many-locals)
 ************* Module dictk.rosta
 src/dictk/rosta.py:99:0: R0913: Too many arguments (6/5) (too-many-arguments)
-src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
-==dictk.grid:[729:743]
+************* Module dictk.grid
+src/dictk/grid.py:222:0: C0301: Line too long (107/100) (line-too-long)
+src/dictk/grid.py:48:0: R0913: Too many arguments (8/5) (too-many-arguments)
+src/dictk/grid.py:80:0: R0913: Too many arguments (9/5) (too-many-arguments)
+src/dictk/grid.py:110:0: R0913: Too many arguments (12/5) (too-many-arguments)
+src/dictk/grid.py:110:0: R0914: Too many local variables (19/15) (too-many-locals)
+src/dictk/grid.py:142:33: W0212: Access to a protected member _refine of a client class (protected-access)
+src/dictk/grid.py:147:21: W0212: Access to a protected member _translation_warp of a client class (protected-access)
+src/dictk/grid.py:271:0: R0913: Too many arguments (11/5) (too-many-arguments)
+src/dictk/grid.py:387:0: R0913: Too many arguments (12/5) (too-many-arguments)
+src/dictk/grid.py:497:0: R0913: Too many arguments (13/5) (too-many-arguments)
+src/dictk/grid.py:497:0: R0914: Too many local variables (19/15) (too-many-locals)
+src/dictk/grid.py:599:28: W0212: Access to a protected member _gradients of a client class (protected-access)
+src/dictk/grid.py:600:29: W0212: Access to a protected member _spline_coefficients of a client class (protected-access)
+src/dictk/grid.py:622:0: R0913: Too many arguments (12/5) (too-many-arguments)
+src/dictk/grid.py:622:0: R0914: Too many local variables (40/15) (too-many-locals)
+src/dictk/grid.py:769:26: W0212: Access to a protected member _gradients of a client class (protected-access)
+src/dictk/grid.py:770:29: W0212: Access to a protected member _spline_coefficients of a client class (protected-access)
+src/dictk/grid.py:771:27: W0212: Access to a protected member _spline_coefficients of a client class (protected-access)
+src/dictk/grid.py:774:15: W0212: Access to a protected member _refine of a client class (protected-access)
+src/dictk/grid.py:833:16: W0212: Access to a protected member _shape_seeds of a client class (protected-access)
+src/dictk/grid.py:622:0: R0912: Too many branches (18/12) (too-many-branches)
+src/dictk/grid.py:622:0: R0915: Too many statements (74/50) (too-many-statements)
+************* Module dictk.correlation
+src/dictk/correlation.py:46:0: C0301: Line too long (140/100) (line-too-long)
+src/dictk/correlation.py:493:10: E1101: Instance of &#x27;finfo&#x27; has no &#x27;eps&#x27; member (no-member)
+************* Module dictk.cli
+src/dictk/cli.py:20:0: R0913: Too many arguments (6/5) (too-many-arguments)
+src/dictk/cli.py:20:0: R0917: Too many positional arguments (6/5) (too-many-positional-arguments)
+src/dictk/cli.py:1:0: R0801: Similar lines in 2 files
+==dictk.discontinuity:[103:179]
 ==dictk.translation:[94:109]
     if kernel_margin_width &lt; 1:
         raise ValueError(f&quot;kernel_margin_width {kernel_margin_width} must be &gt;= 1&quot;)
@@ -131,8 +131,8 @@ src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
             f&quot;kernel_margin_height {kernel_margin_height}&quot;
         )
  (duplicate-code)
-src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
-==dictk.discontinuity:[103:179]
+src/dictk/cli.py:1:0: R0801: Similar lines in 2 files
+==dictk.grid:[729:743]
 ==dictk.translation:[277:291]
     if kernel_margin_width &lt; 1:
         raise ValueError(f&quot;kernel_margin_width {kernel_margin_width} must be &gt;= 1&quot;)
@@ -147,70 +147,8 @@ src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
         raise ValueError(
             f&quot;search_margin_height {search_margin_height} must be greater than &quot;
             f&quot;kernel_margin_height {kernel_margin_height}&quot;
-        )
-
-
-def sweep(
-    *,
-    reference_image: np.ndarray,
-    current_image: np.ndarray,
-    start: PixelCoordinate,
-    end: PixelCoordinate,
-    samples: int,
-    kernel_margin_width: int,
-    kernel_margin_height: int,
-    search_margin_width: int,
-    search_margin_height: int,
-    windowing: WindowingMethod | None = None,
-    height_threshold: float = 0.2,
-    distance: int = 2,
-) -&gt; DiscontinuitySweep:
-    &quot;&quot;&quot;Evaluate `peak_ratio` at `samples` window-center positions evenly spaced from `start` to `end`.
-
-    At each position, extracts a kernel from `reference_image` and a
-    search area from `current_image`, both centered on that position
-    (the same &quot;center a window here&quot; step [Synthetic
-    Dislocation](../../discontinuity/synthetic_dislocation.html#moving-the-window-off-the-crack)
-    does by hand at one fixed row), computes their ZNCC surface, and
-    reads its `peak_ratio`. A discontinuity crossing the `start`-`end`
-    line shows up as a rise in `peak_ratios` near the crossing, high on
-    an ambiguous, straddling window and low everywhere else -- see
-    [`locate`](#locate) to turn that rise into a single position.
-
-    Args:
-        reference_image: The reference (undeformed) 2D grayscale image.
-        current_image: The current (deformed) 2D grayscale image.
-        start: The first window-center position, in both images&#x27; shared
-            pixel reference frame.
-        end: The last window-center position.
-        samples: Number of window-center positions, evenly spaced from
-            `start` to `end` inclusive. Must be &gt;= 2.
-        kernel_margin_width: Half each kernel&#x27;s width, in pixels. Must be
-            &gt;= 1.
-        kernel_margin_height: Half each kernel&#x27;s height, in pixels. Must
-            be &gt;= 1.
-        search_margin_width: Half each search area&#x27;s width, in pixels.
-            Must be greater than `kernel_margin_width`.
-        search_margin_height: Half each search area&#x27;s height, in pixels.
-            Must be greater than `kernel_margin_height`.
-        windowing: Passed straight through to
-            [`dictk.correlation.window`](./correlation.html#window) for
-            both the kernel and search area at every position. Default
-            `None` applies no windowing.
-        height_threshold: Passed straight through to each position&#x27;s own
-            [`peak_ratio`](#peak_ratio) call.
-        distance: Passed straight through to each position&#x27;s own
-            `peak_ratio` call.
-
-    Returns:
-        A `DiscontinuitySweep` pairing each swept position with its own
-        `peak_ratio`, in sweep order.
-
-    Raises:
-        ValueError: If `samples` is less than 2, or the margin arguments
-            are invalid (see `kernel_margin_width`/etc. above).
-    &quot;&quot;&quot; (duplicate-code)
-src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
+        ) (duplicate-code)
+src/dictk/cli.py:1:0: R0801: Similar lines in 2 files
 ==dictk.grid:[67:94]
 ==dictk.warp:[380:390]
         reference_image=reference_image,
@@ -240,7 +178,7 @@ def _locate_subpixel_worker(
     &quot;&quot;&quot;One point&#x27;s worth of `translation.locate_subpixel` -- see
     `_locate_worker`&#x27;s own docstring for why this is a module-level
     function taking a single positional argument, not a closure.&quot;&quot;&quot; (duplicate-code)
-src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
+src/dictk/cli.py:1:0: R0801: Similar lines in 2 files
 ==dictk.grid:[67:76]
 ==dictk.warp:[343:352]
         reference_image=reference_image,
@@ -252,7 +190,7 @@ src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
         search_margin_width=search_margin_width,
         search_margin_height=search_margin_height,
         windowing=windowing, (duplicate-code)
-src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
+src/dictk/cli.py:1:0: R0801: Similar lines in 2 files
 ==dictk.grid:[96:105]
 ==dictk.warp:[380:389]
         reference_image=reference_image,
@@ -264,7 +202,7 @@ src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
         search_margin_width=search_margin_width,
         search_margin_height=search_margin_height,
         windowing=windowing, (duplicate-code)
-src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
+src/dictk/cli.py:1:0: R0801: Similar lines in 2 files
 ==dictk.grid:[131:140]
 ==dictk.warp:[446:455]
         reference_image=reference_image,
@@ -276,7 +214,7 @@ src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
         search_margin_width=search_margin_width,
         search_margin_height=search_margin_height,
         windowing=windowing, (duplicate-code)
-src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
+src/dictk/cli.py:1:0: R0801: Similar lines in 2 files
 ==dictk.grid:[600:608]
 ==dictk.warp:[347:355]
         kernel_margin_width=kernel_margin_width,
@@ -287,7 +225,7 @@ src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
         max_iterations=max_iterations,
         tolerance=tolerance,
     ) (duplicate-code)
-src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
+src/dictk/cli.py:1:0: R0801: Similar lines in 2 files
 ==dictk.grid:[373:379]
 ==dictk.warp:[384:390]
         kernel_margin_width=kernel_margin_width,
@@ -296,23 +234,15 @@ src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
         search_margin_height=search_margin_height,
         windowing=windowing,
     ) (duplicate-code)
-src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
+src/dictk/cli.py:1:0: R0801: Similar lines in 2 files
 ==dictk.discontinuity:[314:319]
-==dictk.grid:[71:76]
-        kernel_margin_width=kernel_margin_width,
-        kernel_margin_height=kernel_margin_height,
-        search_margin_width=search_margin_width,
-        search_margin_height=search_margin_height,
-        windowing=windowing, (duplicate-code)
-src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
-==dictk.grid:[373:378]
 ==dictk.warp:[347:352]
         kernel_margin_width=kernel_margin_width,
         kernel_margin_height=kernel_margin_height,
         search_margin_width=search_margin_width,
         search_margin_height=search_margin_height,
         windowing=windowing, (duplicate-code)
-src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
+src/dictk/cli.py:1:0: R0801: Similar lines in 2 files
 ==dictk.grid:[482:487]
 ==dictk.warp:[384:389]
         kernel_margin_width=kernel_margin_width,
@@ -320,7 +250,15 @@ src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
         search_margin_width=search_margin_width,
         search_margin_height=search_margin_height,
         windowing=windowing, (duplicate-code)
-src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
+src/dictk/cli.py:1:0: R0801: Similar lines in 2 files
+==dictk.grid:[373:378]
+==dictk.warp:[450:455]
+        kernel_margin_width=kernel_margin_width,
+        kernel_margin_height=kernel_margin_height,
+        search_margin_width=search_margin_width,
+        search_margin_height=search_margin_height,
+        windowing=windowing, (duplicate-code)
+src/dictk/cli.py:1:0: R0801: Similar lines in 2 files
 ==dictk.grid:[130:141]
 ==dictk.warp:[379:390]
     start = translation.locate(
@@ -334,7 +272,7 @@ src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
         search_margin_height=search_margin_height,
         windowing=windowing,
     ) (duplicate-code)
-src/dictk/rosta.py:1:0: R0801: Similar lines in 2 files
+src/dictk/cli.py:1:0: R0801: Similar lines in 2 files
 ==dictk.image:[72:78]
 ==dictk.plot:[79:86]
     if width &lt; 1:
@@ -456,13 +394,13 @@ Messages by category
 +--------------------+------+--------+---------+-----------+
 |dictk.plot          |0.00  |6.67    |32.39    |25.00      |
 +--------------------+------+--------+---------+-----------+
-|dictk.rosta         |0.00  |0.00    |19.72    |0.00       |
+|dictk.cli           |0.00  |0.00    |21.13    |0.00       |
 +--------------------+------+--------+---------+-----------+
 |dictk.discontinuity |0.00  |0.00    |7.04     |25.00      |
 +--------------------+------+--------+---------+-----------+
 |dictk.kernel_size   |0.00  |0.00    |4.23     |0.00       |
 +--------------------+------+--------+---------+-----------+
-|dictk.cli           |0.00  |0.00    |2.82     |0.00       |
+|dictk.rosta         |0.00  |0.00    |1.41     |0.00       |
 +--------------------+------+--------+---------+-----------+
 
 
