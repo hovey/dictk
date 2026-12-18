@@ -127,33 +127,52 @@ phase_correlation_quadrant_plot(
     <figcaption>Phase correlation's Correlation Surface panel shows the same pattern as <a href="../getting_started/correlation_visualization.html#phase-correlation">Phase Correlation</a>: flat except for one sharp pixel. Here, though, there are two sharp pixels, at (x=20, y=16) and (x=20, y=24), with heights 0.206 and 0.173, respectively. These are the same two locations ZNCC found.</figcaption>
 </figure>
 
-Two comparably-tall peaks appear, not one, because a single-peak
-correlation answer can't represent two different true displacements at
-once. Neither is a false match. Each is exactly right for its own half
-of the window. The peaks sit at `y=16` and `y=24`, straddling the
-window's own zero-shift center (`y=20`) by exactly ∓4 pixels. That's the
-same 4-pixel offset `crack_dislocation` applied. Their separation, 8
-pixels, is exactly twice it. ZNCC (spatial) and phase correlation (FFT)
-agree: both land on the same two peaks.
+The kernel straddles the crack, so each half of the kernel matches the
+current image at its own displacement, and the correlation surface has
+two peaks.
+The peak at (x=20, y=24) is the displacement of the left half,
+$\delta y = +4$ pixels.
+The peak at (x=20, y=16) is the displacement of the right half,
+$\delta y = -4$ pixels.
+Each peak sits 4 pixels from the zero-shift center at y=20, which is
+the `offset` that `crack_dislocation` applied.
+The two peaks are 8 pixels apart.
+This separation is the relative slip across the crack, twice the
+`offset`.
+Phase correlation finds its two peaks at the same locations.
 
-## Does This Hold in General?
+## Offset Sweep
 
-One offset proving the point isn't enough to trust it. Sweeping
-`crack_dislocation`'s offset from 1 to 32 pixels, and checking whether
-each surface's two-peak separation still equals twice the offset:
+We repeat the measurement at 12 values of `offset`, from 1 to 32
+pixels.
+Recall that `offset` is the number of pixels the left half of the
+current image moves down.
+The right half of the current image moves up by the same number of
+pixels.
+At each `offset`, the search window grows to
+`kernel_margin + offset + 10` pixels, so both peaks stay inside the
+correlation surface.
+We measure the separation between the two tallest peaks along the
+column of the maximum, for ZNCC and for phase correlation.
+The table compares each separation to twice the `offset`.
 
 <!-- cmdrun python3 synthetic_dislocation_sweep.py -->
 
 <figure>
     <img src="synthetic_dislocation_sweep.png" alt="scatter plot of peak separation vs dislocation offset, both ZNCC circles and phase-correlation crosses landing exactly on a dashed separation-equals-two-times-offset reference line from 2 to 32 pixels" />
-    <figcaption>Every offset from 2 to 32 pixels lands exactly on the separation = 2 x offset line, for both criteria. Only at offset=1 does ZNCC miss. There, the two peaks sit one pixel apart, too close for this integer-pixel surface to resolve as two separate local maxima. Phase correlation still resolves them at that offset.</figcaption>
+    <figcaption>Separation between the two tallest peaks against <code>offset</code>, for ZNCC (circles) and phase correlation (crosses). The dashed line is separation = 2 x <code>offset</code>.</figcaption>
 </figure>
 
-The encoding holds reliably across a 32x range of offsets, for both
-criteria. One exception sits at the low end: once the two true
-displacements are only a pixel apart, resolving them as two distinct
-peaks runs into the same integer-pixel resolution limit [Subpixel
-Accuracy](../prediction_improvement/subpixel_accuracy.md) already covers for a single peak.
+For every `offset` from 2 to 32 pixels, both criteria measure a
+separation of twice the `offset`.
+At `offset=1`, the two peaks should sit 2 pixels apart, at y=19 and
+y=21.
+Phase correlation resolves both peaks there.
+ZNCC finds only one.
+Each ZNCC peak spans several pixels, so two peaks 2 pixels apart merge
+into one.
+Each phase correlation peak is a single pixel, so the two stay
+separate.
 
 ## Moving the Window Off the Crack
 
@@ -422,48 +441,88 @@ ground truth isn't known in advance.
 
 ### `synthetic_dislocation_kernel.py`
 
+<details>
+<summary>Show the code</summary>
+
 ```python
 <!-- cmdrun cat synthetic_dislocation_kernel.py -->
 ```
 
+</details>
+
 ### `synthetic_dislocation_quadrant.py`
+
+<details>
+<summary>Show the code</summary>
 
 ```python
 <!-- cmdrun cat synthetic_dislocation_quadrant.py -->
 ```
 
+</details>
+
 ### `synthetic_dislocation_sweep.py`
+
+<details>
+<summary>Show the code</summary>
 
 ```python
 <!-- cmdrun cat synthetic_dislocation_sweep.py -->
 ```
 
+</details>
+
 ### `synthetic_dislocation_x_sweep.py`
+
+<details>
+<summary>Show the code</summary>
 
 ```python
 <!-- cmdrun cat synthetic_dislocation_x_sweep.py -->
 ```
 
+</details>
+
 ### `synthetic_dislocation_x_sweep_panels.py`
+
+<details>
+<summary>Show the code</summary>
 
 ```python
 <!-- cmdrun cat synthetic_dislocation_x_sweep_panels.py -->
 ```
 
+</details>
+
 ### `synthetic_dislocation_displacement_field.py`
+
+<details>
+<summary>Show the code</summary>
 
 ```python
 <!-- cmdrun cat synthetic_dislocation_displacement_field.py -->
 ```
 
+</details>
+
 ### `synthetic_dislocation_grid_kernel_panels.py`
+
+<details>
+<summary>Show the code</summary>
 
 ```python
 <!-- cmdrun cat synthetic_dislocation_grid_kernel_panels.py -->
 ```
 
+</details>
+
 ### `synthetic_dislocation_displacement_field_vic2d.py`
+
+<details>
+<summary>Show the code</summary>
 
 ```python
 <!-- cmdrun cat synthetic_dislocation_displacement_field_vic2d.py -->
 ```
+
+</details>

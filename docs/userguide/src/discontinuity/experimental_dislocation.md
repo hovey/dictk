@@ -113,7 +113,7 @@ diagnostic.
 
 The core finding survives: a window straddling a real discontinuity
 still shows two comparably-tall peaks, not one, matching [Synthetic
-Dislocation](./synthetic_dislocation.md#does-this-hold-in-general)'s
+Dislocation](./synthetic_dislocation.md#offset-sweep)'s
 result. What changes on real data is how cleanly the signature shows
 up. Here it's a bumpy, noisy background rather than a flat one, plus a
 real gap between the criteria that a synthetic, noise-free image can't
