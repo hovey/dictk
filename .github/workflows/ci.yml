@@ -167,6 +167,26 @@ jobs:
         # for why. Same skip-if-cached approach as mdbook-cmdrun.
         run: command -v mdbook-katex || cargo install mdbook-katex --version 0.9.4 --locked
 
+      - name: Write user guide build info
+        # build_footer.js reads these values to print the same
+        # "Generated ... from <branch> at commit <sha>" line the status
+        # dashboard ends with. json.dumps quotes each value as a valid
+        # JavaScript string.
+        env:
+          BUILD_REPOSITORY: ${{ github.repository }}
+          BUILD_REF_NAME: ${{ github.ref_name }}
+          BUILD_SHA: ${{ github.sha }}
+        run: |
+          python3 -c 'import json, os, time
+          info = {
+              "repository": os.environ["BUILD_REPOSITORY"],
+              "ref_name": os.environ["BUILD_REF_NAME"],
+              "sha": os.environ["BUILD_SHA"],
+              "timestamp": time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime()),
+          }
+          print("window.dictkBuild = " + json.dumps(info) + ";")' > docs/userguide/theme/build_info.js
+          cat docs/userguide/theme/build_info.js
+
       - name: Build user guide
         # book.toml lives at the repo root (src = "docs/userguide/src",
         # build-dir = "docs/userguide/book") so this runs from the repo

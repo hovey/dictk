@@ -106,3 +106,14 @@ main .table-caption {
 main .table-caption p {
     margin: 0;
 }
+
+/* The build footer that build_footer.js appends to every page. Same
+ * size as the status dashboard's footer. The dashboard's fixed gray is
+ * unreadable on the dark themes, so the color follows the theme's own
+ * muted icon color instead.
+ */
+main .build-footer {
+    margin-top: 2rem;
+    color: var(--icons);
+    font-size: 0.9rem;
+}

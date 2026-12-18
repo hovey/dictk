@@ -8,6 +8,8 @@ language = "en"
 [output.html]
 git-repository-url = "https://github.com/hovey/dictk"
 additional-css = ["docs/userguide/theme/custom.css"]
+# build_info.js must load first: build_footer.js reads the values it sets.
+additional-js = ["docs/userguide/theme/build_info.js", "docs/userguide/theme/build_footer.js"]
 
 # KaTeX renders $$...$$ math blocks; faster than MathJax, no local LaTeX
 # install needed. Same [preprocessor.katex] config hdic's userguide uses.
