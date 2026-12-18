@@ -1,0 +1,7 @@
+{#- Adds the build footer to the bottom of every module page. CI's docs
+    job overwrites build_footer.html.jinja2 before pdoc runs. -#}
+{% extends "default/module.html.jinja2" %}
+{% block module_contents %}
+    {{ super() }}
+    {% include "build_footer.html.jinja2" %}
+{% endblock %}

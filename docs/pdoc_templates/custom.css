@@ -20,3 +20,13 @@
   --code: #e3dfd7;
   --accent: #d7d3c9;
 }
+
+/* The build footer that module.html.jinja2 adds to every module page.
+ * Same size as the status dashboard's footer, in pdoc's muted text
+ * color.
+ */
+.pdoc .build-footer {
+  margin-top: 2em;
+  color: var(--muted);
+  font-size: 0.9em;
+}
